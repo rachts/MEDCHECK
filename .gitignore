@@ -357,6 +357,7 @@ Pods/
 # Large binaries that bloat the repo should live in Git LFS or cloud storage.
 # Uncomment the lines below if your hackathon pitch deck / demo video lands here.
 *.mp4
+!media/medcheck-walkthrough.mp4
 *.mov
 *.avi
 *.mkv
@@ -369,3 +370,9 @@ screenshots/
 design.md
 landing-design.html
 LANDING_REDESIGN_PROMPT_V2.md
+
+# ==============================================================================
+# 15. VIDEO PRODUCTION (kept locally; the finished walkthrough lives in media/)
+# ==============================================================================
+/reel/
+/reel-remotion/

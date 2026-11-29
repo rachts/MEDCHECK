@@ -10,6 +10,66 @@ MEDCHECK is a clinical safety intelligence platform designed to evaluate multidi
 
 ---
 
+## 🎬 See It in Action
+
+A 61-second walkthrough of the whole product, built with Remotion from real screens of the running app. Every number in it came out of the live backend during the demo. Nothing is mocked up.
+
+[![Watch the MEDCHECK walkthrough](media/walkthrough-poster.png)](media/medcheck-walkthrough.mp4)
+
+*Tap the poster to play the walkthrough (MP4, 61 seconds). The demo basket is Dolo 650, Ecosprin 75, Telma 40 and Glycomet 500, then Warfarin.*
+
+### The landing page
+
+![MEDCHECK landing page](media/landing-page.png)
+
+The registry-style landing page. Its hero scan runs against the real backend; if the API is unreachable it shows neutral labels and no numbers rather than inventing a result.
+
+### Build a basket
+
+![Safety dashboard with four medicines](media/dashboard-four-medicines.png)
+
+Four common Indian brands in the basket. Six pairs checked, no interactions, and the Stomach Guardian reads 47 out of 100, moderate.
+
+### The catch
+
+![Critical interaction card](media/critical-interaction.png)
+
+Add Warfarin and the same basket flags two interactions. Ecosprin 75 plus Warfarin is CRITICAL, with the mechanism and the evidence printed on the card, not just a colour.
+
+### A score that shows its workings
+
+![Stomach Guardian workings](media/stomach-guardian-workings.png)
+
+The Stomach Guardian score is a ledger, not a black box: the five per-medicine scores average 48, the anticoagulant and NSAID synergy adds 30, and the total is 78 out of 100, high.
+
+### The day plan
+
+![24-hour day plan](media/day-plan.png)
+
+![Warfarin food and alcohol rules](media/warfarin-food-rules.png)
+
+A 24-hour schedule anchored to the patient's wake time, plus the food and alcohol rules for each medicine: consistent Vitamin K intake and strict alcohol avoidance for Warfarin, with regular INR blood tests.
+
+### Made for India
+
+![CDSCO ban alert for Phenacetin](media/cdsco-ban-alert.png)
+
+Ask about a banned medicine and the Assistant answers with the official CDSCO record: Phenacetin, Prohibited, notification GSR 578(E) dated 23.07.1983.
+
+![Indian medicines catalogue entry for Ascoril LS Syrup](media/indian-catalogue.png)
+
+Ask about a catalogue medicine and the answer is labelled as catalogue reference data, with the disclaimer printed on it. It never gets a clinical profile or a Guardian score.
+
+### Take it to your doctor
+
+![Doctor and pharmacist clinical brief](media/doctor-brief.png)
+
+The Doctor and Pharmacist Clinical Brief: the whole check as a printable docket to take to an appointment.
+
+*All screenshots were captured from the real running app on 29 November 2026.*
+
+---
+
 ## 🎯 Features
 
 - **Drug Interaction Matrix**: Pairwise pharmacokinetic and pharmacodynamic analysis with high-contrast, severity-coded clinical cards backed by a **foundational set of 17 high-risk, evidence-cited interaction rules** (citing FDA Black Box, CHEST, and KDIGO guidelines) with live OpenFDA label cross-referencing.
