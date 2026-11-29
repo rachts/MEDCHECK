@@ -36,7 +36,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
         <div className="w-11 h-11 bg-[#f8f6f0] border border-[#b7b09d] flex items-center justify-center text-[#57534a] mb-3">
           <PillIcon size={20} />
         </div>
-        <h3 className="font-newsreader text-[20px] font-semibold text-[#1a1a18] mb-1">
+        <h3 className="font-newsreader text-[22px] font-semibold text-[#1a1a18] mb-1">
           Contextual Profile
         </h3>
         <p className="text-sm text-[#57534a] max-w-xs font-ibm-serif leading-relaxed">
@@ -49,7 +49,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
   if (profileLoading) {
     return (
       <div
-        className="ed-sheet p-6 flex flex-col gap-2"
+        className="ed-sheet p-6 flex flex-col gap-2 min-h-[320px]"
         role="status"
         aria-live="polite"
       >
@@ -75,7 +75,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
               <h2 className="font-newsreader text-[22px] font-semibold text-[#1a1a18] leading-tight">
                 {selectedMedicineName}
               </h2>
-              <p className="font-ibm-mono text-[11px] uppercase tracking-[0.06em] text-[#57534a] mt-0.5">
+              <p className="font-ibm-mono text-[11px] text-[#57534a] mt-0.5">
                 Profile unavailable
               </p>
             </div>
@@ -85,7 +85,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
               type="button"
               onClick={onCloseMobile}
               aria-label="Close medicine profile"
-              className="lg:hidden p-1.5 bg-[#f8f6f0] border border-[#b7b09d] hover:border-[#1a1a18] text-[#57534a] hover:text-[#1a1a18] transition-colors cursor-pointer"
+              className="md:hidden w-11 h-11 flex items-center justify-center bg-[#f8f6f0] border border-[#b7b09d] hover:border-[#1a1a18] text-[#57534a] hover:text-[#1a1a18] transition-colors cursor-pointer shrink-0"
             >
               <CloseIcon size={15} />
             </button>
@@ -108,16 +108,16 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
         </div>
 
         <div className="text-xs text-[#57534a] flex items-center justify-between pt-2 border-t border-[#d5cfc0] font-ibm-serif">
-          <span className="font-ibm-mono text-[11px] uppercase tracking-[0.06em]">Database status</span>
+          <span className="font-ibm-mono text-[11px]">Database status</span>
           {reportedMissing ? (
-            <span className="font-ibm-mono text-[11px] uppercase tracking-[0.06em] text-[#2d4a22] font-semibold">
+            <span className="font-ibm-mono text-[11px] text-[#2d4a22] font-semibold">
               Flagged for review
             </span>
           ) : (
             <button
               type="button"
               onClick={() => setReportedMissing(true)}
-              className="text-[#8b2500] hover:underline underline-offset-4 cursor-pointer font-ibm-mono text-[11px] uppercase tracking-[0.06em]"
+              className="text-[#8b2500] hover:underline underline-offset-4 cursor-pointer font-ibm-mono text-[11px] uppercase tracking-[0.06em] min-h-[44px] inline-flex items-center"
             >
               Report unrecognised medicine
             </button>
@@ -221,7 +221,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
             type="button"
             onClick={onCloseMobile}
             aria-label="Close medicine profile"
-            className="lg:hidden p-1.5 bg-[#f8f6f0] border border-[#b7b09d] hover:border-[#1a1a18] text-[#57534a] hover:text-[#1a1a18] transition-colors cursor-pointer shrink-0"
+            className="md:hidden w-11 h-11 flex items-center justify-center bg-[#f8f6f0] border border-[#b7b09d] hover:border-[#1a1a18] text-[#57534a] hover:text-[#1a1a18] transition-colors cursor-pointer shrink-0"
           >
             <CloseIcon size={15} />
           </button>
@@ -242,7 +242,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
               <WarningIcon size={15} />
             </div>
             <div>
-              <span className="font-ibm-mono text-[10px] font-semibold text-[#8b2500] uppercase tracking-[0.07em] block">
+              <span className="font-ibm-mono text-[11px] font-semibold text-[#8b2500] uppercase tracking-[0.07em] block">
                 FDA Black Box Warning (Highest Safety Escalation)
               </span>
               <p className="text-xs text-[#1a1a18] mt-1 leading-relaxed">
@@ -256,7 +256,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
               href={profile.fda_label_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="ed-btn-outline text-[10px] py-1.5 px-2.5 shrink-0 self-end sm:self-start"
+              className="ed-btn-outline text-[11px] py-2 px-3 min-h-[44px] shrink-0 self-end sm:self-start"
             >
               <span>FDA Label</span>
               <ExternalLinkIcon size={12} />
@@ -269,7 +269,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
       <div
         role="tablist"
         aria-label="Medicine profile sections"
-        className="flex flex-wrap bg-[#ece7d5] p-1 border border-[#b7b09d] gap-1"
+        className="flex flex-nowrap overflow-x-auto bg-[#ece7d5] p-1 border border-[#b7b09d] gap-1"
       >
         {[
           { id: 'overview', label: 'Overview' },
@@ -286,7 +286,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
             aria-controls={`panel-${tab.id}`}
             id={`tab-${tab.id}`}
             onClick={() => setActiveTab(tab.id)}
-            className={`flex items-center justify-center px-2.5 py-1.5 font-ibm-mono text-[10px] font-medium uppercase tracking-[0.06em] whitespace-nowrap min-h-[34px] transition-colors cursor-pointer border ${
+            className={`shrink-0 flex items-center justify-center px-3 py-2 font-ibm-mono text-[11px] font-medium uppercase tracking-[0.06em] whitespace-nowrap min-h-[44px] transition-colors cursor-pointer border ${
               activeTab === tab.id
                 ? 'bg-[#1a1a18] text-[#f8f6f0] border-[#1a1a18]'
                 : 'bg-transparent border-transparent text-[#2d2b26] hover:bg-[#f0ede1] hover:border-[#b7b09d]'
@@ -303,7 +303,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
         {activeTab === 'overview' && (
           <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" className="space-y-3.5">
             <div>
-              <span className="font-ibm-mono text-[10px] text-[#57534a] uppercase block font-medium tracking-[0.07em] mb-1.5">
+              <span className="font-ibm-mono text-[11px] text-[#57534a] uppercase block font-medium tracking-[0.07em] mb-1.5">
                 Indications &amp; Clinical Use
               </span>
               <p className="text-sm text-[#2d2b26] ed-inset p-3 leading-relaxed">
@@ -313,7 +313,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div className="ed-inset p-2.5">
-                <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] block">
+                <span className="font-ibm-mono text-[11px] text-[#57534a] block">
                   Pharmacological Class
                 </span>
                 <span className="text-sm font-semibold text-[#1a1a18] font-newsreader">
@@ -322,7 +322,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
               </div>
 
               <div className="ed-inset p-2.5">
-                <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] block">
+                <span className="font-ibm-mono text-[11px] text-[#57534a] block">
                   Regulatory Type
                 </span>
                 <span className="text-sm font-semibold text-[#1a1a18] font-newsreader capitalize">
@@ -331,7 +331,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
               </div>
 
               <div className="ed-inset p-2.5">
-                <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] block">
+                <span className="font-ibm-mono text-[11px] text-[#57534a] block">
                   Metabolic Pathway
                 </span>
                 <span className="text-sm font-semibold text-[#1a1a18] font-newsreader">
@@ -340,7 +340,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
               </div>
 
               <div className="ed-inset p-2.5">
-                <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] block">
+                <span className="font-ibm-mono text-[11px] text-[#57534a] block">
                   Food &amp; Lifestyle Cadence
                 </span>
                 <span className="text-sm font-semibold text-[#1a1a18] font-newsreader">
@@ -351,7 +351,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
 
             {profile.brand_names && profile.brand_names.length > 0 && (
               <div>
-                <span className="font-ibm-mono text-[10px] text-[#57534a] uppercase block font-medium tracking-[0.07em] mb-1.5">
+                <span className="font-ibm-mono text-[11px] text-[#57534a] uppercase block font-medium tracking-[0.07em] mb-1.5">
                   Common Brand Names
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -370,7 +370,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
         {activeTab === 'side-effects' && (
           <div id="panel-side-effects" role="tabpanel" aria-labelledby="tab-side-effects" className="space-y-3.5">
             <div>
-              <span className="font-ibm-mono text-[10px] text-[#57534a] uppercase block font-medium tracking-[0.07em] mb-1.5">
+              <span className="font-ibm-mono text-[11px] text-[#57534a] uppercase block font-medium tracking-[0.07em] mb-1.5">
                 Common Reported Side Effects ({commonSideEffects.length})
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -384,7 +384,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
                 <button
                   type="button"
                   onClick={() => setShowAllSideEffects(!showAllSideEffects)}
-                  className="font-ibm-mono text-[11px] uppercase tracking-[0.06em] text-[#8b2500] font-medium mt-2.5 hover:underline underline-offset-4 cursor-pointer block"
+                  className="font-ibm-mono text-[11px] uppercase tracking-[0.06em] text-[#8b2500] font-medium mt-2.5 hover:underline underline-offset-4 cursor-pointer min-h-[44px] inline-flex items-center"
                 >
                   {showAllSideEffects ? 'Show Less' : `+ ${commonSideEffects.length - 10} more side effects`}
                 </button>
@@ -393,7 +393,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
 
             {rareSideEffects.length > 0 && (
               <div className="pt-3 border-t border-[#d5cfc0]">
-                <span className="font-ibm-mono text-[10px] text-[#8b2500] uppercase font-semibold tracking-[0.07em] mb-1.5 flex items-center gap-1.5">
+                <span className="font-ibm-mono text-[11px] text-[#8b2500] uppercase font-semibold tracking-[0.07em] mb-1.5 flex items-center gap-1.5">
                   <WarningIcon size={13} />
                   <span>Rare but Severe Adverse Events</span>
                 </span>
@@ -424,7 +424,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
               }`}>
                 <WarningIcon size={15} className="shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-ibm-mono text-[10px] font-semibold uppercase tracking-[0.07em] block">
+                  <span className="font-ibm-mono text-[11px] font-semibold uppercase tracking-[0.07em] block">
                     Alcohol Interaction Warning
                   </span>
                   <p className="text-xs mt-1 leading-relaxed text-[#1a1a18]">{profile.alcohol_warning}</p>
@@ -473,7 +473,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
           <div id="panel-stomach" role="tabpanel" aria-labelledby="tab-stomach" className="space-y-3">
             <div className="ed-inset p-3.5 flex items-center justify-between gap-3">
               <div>
-                <span className="font-ibm-mono text-[10px] text-[#57534a] uppercase block font-medium tracking-[0.07em]">
+                <span className="font-ibm-mono text-[11px] text-[#57534a] uppercase block font-medium tracking-[0.07em]">
                   Individual GI Irritation Risk
                 </span>
                 <span className={`font-newsreader text-2xl font-semibold ${giTierColor}`}>
@@ -487,7 +487,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
             </div>
 
             <div className="ed-inset p-3">
-              <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] block mb-1">
+              <span className="font-ibm-mono text-[11px] text-[#57534a] block mb-1">
                 Gastric Erosion Mechanism
               </span>
               <p className="text-xs text-[#2d2b26] leading-relaxed">
@@ -496,7 +496,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
             </div>
 
             <div className="ed-inset p-3">
-              <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] block mb-1">
+              <span className="font-ibm-mono text-[11px] text-[#57534a] block mb-1">
                 Bleeding Risk Escalation
               </span>
               <p className="text-xs text-[#2d2b26] leading-relaxed">
@@ -506,7 +506,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
 
             {giProfile?.recommendations && giProfile.recommendations.length > 0 && (
               <div>
-                <span className="font-ibm-mono text-[10px] text-[#57534a] uppercase block font-medium tracking-[0.07em] mb-1.5">
+                <span className="font-ibm-mono text-[11px] text-[#57534a] uppercase block font-medium tracking-[0.07em] mb-1.5">
                   Protective Strategies
                 </span>
                 <div className="space-y-1.5">
@@ -525,7 +525,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
         {/* 5. NOTES TAB */}
         {activeTab === 'notes' && (
           <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" className="space-y-3">
-            <span className="font-ibm-mono text-[10px] text-[#57534a] uppercase block font-medium tracking-[0.07em]">
+            <span className="font-ibm-mono text-[11px] text-[#57534a] uppercase block font-medium tracking-[0.07em]">
               Personal Administration Notes
             </span>
             <p className="text-xs text-[#2d2b26] leading-relaxed">
@@ -538,7 +538,7 @@ function MedicineProfilePanelBase({ onCloseMobile }) {
               placeholder="e.g. Prescribed by Dr. Patel; take with breakfast. Caused mild drowsiness on day 1."
               className="w-full bg-[#f8f6f0] border border-[#1a1a18] p-3 text-sm text-[#1a1a18] placeholder-[#57534a] outline-none resize-none font-ibm-serif"
             />
-            <div className="flex items-center justify-between font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a]">
+            <div className="flex items-center justify-between font-ibm-mono text-[11px] text-[#57534a]">
               <span>Saved locally in browser session</span>
               <span>{currentNote.length} characters</span>
             </div>

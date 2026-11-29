@@ -21,7 +21,7 @@ function SideEffectRadarBase() {
             <WarningIcon size={15} />
           </div>
           <div>
-            <h3 className="font-newsreader text-[17px] font-semibold text-[#8b2500] leading-tight">
+            <h3 className="font-newsreader text-[18px] font-semibold text-[#8b2500] leading-tight">
               Side Effect Amplification Alert
             </h3>
             <p className="text-xs text-[#57534a] font-ibm-serif mt-0.5">
@@ -44,13 +44,13 @@ function SideEffectRadarBase() {
           >
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
-                <span className="font-newsreader font-semibold text-[15px] text-[#1a1a18]">{item.effect}</span>
+                <span className="font-newsreader font-semibold text-[16px] text-[#1a1a18]">{item.effect}</span>
                 <span className="ed-tag ed-tag-crit">
                   {item.severity}
                 </span>
               </div>
 
-              <div className="font-ibm-mono text-[11px] uppercase tracking-[0.05em] text-[#57534a]">
+              <div className="font-ibm-mono text-[11px] text-[#57534a]">
                 Sources: <span className="text-[#1a1a18] font-medium">{item.sources.join(' + ')}</span>
               </div>
             </div>

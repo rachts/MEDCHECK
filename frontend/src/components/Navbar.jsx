@@ -32,7 +32,7 @@ export function Navbar() {
   const canOpenDoctorReport = Boolean(results);
   const doctorReportHint = canOpenDoctorReport
     ? 'Export a clinical summary of this analysis'
-    : 'Run an analysis first to generate a report';
+    : 'Doctor Report: open Safety Dashboard to run an analysis';
 
   // Click outside to close preset dropdown
   useEffect(() => {
@@ -68,7 +68,7 @@ export function Navbar() {
           <span className="font-newsreader text-[22px] font-semibold tracking-[0.02em] text-[#1a1a18] leading-none">
             MEDCHECK
           </span>
-          <span className="font-ibm-mono text-[10px] font-medium uppercase tracking-[0.08em] py-0.5 px-1.5 border border-[#b7b09d] bg-[#f0ede1] text-[#57534a]">
+          <span className="font-ibm-mono text-[11px] font-medium uppercase tracking-[0.08em] py-0.5 px-1.5 border border-[#b7b09d] bg-[#f0ede1] text-[#57534a]">
             PRO
           </span>
         </div>
@@ -79,7 +79,7 @@ export function Navbar() {
         <Link
           to="/"
           aria-current={isActive('/') ? 'page' : undefined}
-          className={`px-2.5 lg:px-3 py-1.5 font-ibm-mono text-[11px] uppercase tracking-[0.08em] font-medium transition-colors min-h-[36px] flex items-center border focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2 ${
+          className={`px-2.5 lg:px-3 py-2 font-ibm-mono text-[11px] uppercase tracking-[0.08em] font-medium transition-colors min-h-[44px] flex items-center border focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2 ${
             isActive('/')
               ? 'bg-[#ece7d5] text-[#1a1a18] border-[#1a1a18]'
               : 'border-transparent text-[#2d2b26] hover:text-[#1a1a18] hover:border-[#b7b09d] hover:bg-[#f0ede1]'
@@ -91,7 +91,7 @@ export function Navbar() {
         <Link
           to="/app"
           aria-current={isActive('/app') ? 'page' : undefined}
-          className={`px-2.5 lg:px-3.5 py-1.5 font-ibm-mono text-[11px] uppercase tracking-[0.08em] font-medium transition-colors min-h-[36px] flex items-center border focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2 ${
+          className={`px-2.5 lg:px-3.5 py-2 font-ibm-mono text-[11px] uppercase tracking-[0.08em] font-medium transition-colors min-h-[44px] flex items-center border focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2 ${
             isActive('/app')
               ? 'bg-[#1a1a18] text-[#f8f6f0] border-[#1a1a18]'
               : 'border-[#b7b09d] bg-[#f8f6f0] text-[#1a1a18] hover:bg-[#f0ede1] hover:border-[#1a1a18]'
@@ -103,7 +103,7 @@ export function Navbar() {
         <Link
           to="/explorer"
           aria-current={isActive('/explorer') ? 'page' : undefined}
-          className={`px-2.5 lg:px-3 py-1.5 font-ibm-mono text-[11px] uppercase tracking-[0.08em] font-medium transition-colors flex items-center gap-1.5 min-h-[36px] border focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2 ${
+          className={`px-2.5 lg:px-3 py-2 font-ibm-mono text-[11px] uppercase tracking-[0.08em] font-medium transition-colors flex items-center gap-1.5 min-h-[44px] border focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2 ${
             isActive('/explorer')
               ? 'bg-[#1a1a18] text-[#f8f6f0] border-[#1a1a18]'
               : 'border-transparent text-[#2d2b26] hover:text-[#1a1a18] hover:border-[#b7b09d] hover:bg-[#f0ede1]'
@@ -116,7 +116,7 @@ export function Navbar() {
         <Link
           to="/assistant"
           aria-current={isActive('/assistant') ? 'page' : undefined}
-          className={`px-2.5 lg:px-3 py-1.5 font-ibm-mono text-[11px] uppercase tracking-[0.08em] font-medium transition-colors flex items-center gap-1.5 min-h-[36px] border focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2 ${
+          className={`px-2.5 lg:px-3 py-2 font-ibm-mono text-[11px] uppercase tracking-[0.08em] font-medium transition-colors flex items-center gap-1.5 min-h-[44px] border focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2 ${
             isActive('/assistant')
               ? 'bg-[#1a1a18] text-[#f8f6f0] border-[#1a1a18]'
               : 'border-transparent text-[#2d2b26] hover:text-[#1a1a18] hover:border-[#b7b09d] hover:bg-[#f0ede1]'
@@ -126,18 +126,29 @@ export function Navbar() {
           <span>Assistant</span>
         </Link>
 
-        {/* Doctor's Report Trigger */}
-        <button
-          type="button"
-          onClick={() => setDoctorReportOpen(true)}
-          disabled={!canOpenDoctorReport}
-          title={doctorReportHint}
-          aria-label={doctorReportHint}
-          className="flex items-center gap-1.5 px-3 py-1.5 font-ibm-mono text-[11px] uppercase tracking-[0.08em] font-medium text-[#1a1a18] bg-[#f8f6f0] hover:bg-[#f0ede1] border border-[#b7b09d] hover:border-[#1a1a18] transition-colors cursor-pointer min-h-[36px] disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-[#f8f6f0] disabled:hover:border-[#b7b09d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
-        >
-          <DocumentIcon size={14} />
-          <span>Doctor Report</span>
-        </button>
+        {/* Doctor's Report Trigger (never disabled: links to /app when no results yet) */}
+        {canOpenDoctorReport ? (
+          <button
+            type="button"
+            onClick={() => setDoctorReportOpen(true)}
+            title={doctorReportHint}
+            aria-label={doctorReportHint}
+            className="flex items-center gap-1.5 px-3 py-2 font-ibm-mono text-[11px] uppercase tracking-[0.08em] font-medium text-[#1a1a18] bg-[#f8f6f0] hover:bg-[#f0ede1] border border-[#b7b09d] hover:border-[#1a1a18] transition-colors cursor-pointer min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
+          >
+            <DocumentIcon size={14} />
+            <span>Doctor Report</span>
+          </button>
+        ) : (
+          <Link
+            to="/app"
+            title={doctorReportHint}
+            aria-label={doctorReportHint}
+            className="flex items-center gap-1.5 px-3 py-2 font-ibm-mono text-[11px] uppercase tracking-[0.08em] font-medium text-[#1a1a18] bg-[#f8f6f0] hover:bg-[#f0ede1] border border-[#b7b09d] hover:border-[#1a1a18] transition-colors min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
+          >
+            <DocumentIcon size={14} />
+            <span>Doctor Report</span>
+          </Link>
+        )}
 
         {/* Clinical Scenario Quick-Launcher */}
         <div className="relative" ref={presetsRef}>
@@ -147,7 +158,7 @@ export function Navbar() {
             aria-expanded={showPresetsMenu}
             aria-haspopup="menu"
             aria-controls="navbar-scenarios-menu"
-            className="flex items-center gap-1.5 px-3 py-1.5 font-ibm-mono text-[11px] uppercase tracking-[0.08em] font-medium bg-[#f0ede1] hover:bg-[#ece7d5] text-[#1a1a18] border border-[#b7b09d] hover:border-[#1a1a18] transition-colors cursor-pointer min-h-[36px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
+            className="flex items-center gap-1.5 px-3 py-2 font-ibm-mono text-[11px] uppercase tracking-[0.08em] font-medium bg-[#f0ede1] hover:bg-[#ece7d5] text-[#1a1a18] border border-[#b7b09d] hover:border-[#1a1a18] transition-colors cursor-pointer min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
           >
             <BookIcon size={14} className="text-[#8b2500]" />
             <span>Scenarios</span>
@@ -176,15 +187,15 @@ export function Navbar() {
                   className="text-left p-3 border-b border-[#d5cfc0] last:border-b-0 hover:bg-[#f0ede1] transition-colors flex flex-col gap-1 cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-[-2px]"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="font-newsreader text-[15px] font-semibold text-[#1a1a18] group-hover:text-[#8b2500] leading-snug">
+                    <span className="font-newsreader text-[16px] font-semibold text-[#1a1a18] group-hover:text-[#8b2500] leading-snug">
                       {preset.name}
                     </span>
-                    <span className="shrink-0 font-ibm-mono text-[10px] uppercase tracking-[0.06em] px-1.5 py-0.5 border border-[#b7b09d] bg-[#f0ede1] text-[#2d2b26]">
+                    <span className="shrink-0 font-ibm-mono text-[11px] uppercase tracking-[0.06em] px-1.5 py-0.5 border border-[#b7b09d] bg-[#f0ede1] text-[#2d2b26]">
                       {preset.badge}
                     </span>
                   </div>
                   <span className="font-ibm-serif text-xs text-[#57534a] line-clamp-2 leading-relaxed">
-                    {preset.description.replace(/\s*\u2014\s*/g, '; ')}
+                    {preset.description}
                   </span>
                 </button>
               ))}
@@ -196,7 +207,7 @@ export function Navbar() {
         <Link
           to="/auth"
           aria-label="Account Settings"
-          className="w-9 h-9 bg-[#f0ede1] hover:bg-[#ece7d5] border border-[#b7b09d] hover:border-[#1a1a18] flex items-center justify-center text-[#2d2b26] hover:text-[#1a1a18] transition-colors ml-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
+          className="w-11 h-11 bg-[#f0ede1] hover:bg-[#ece7d5] border border-[#b7b09d] hover:border-[#1a1a18] flex items-center justify-center text-[#2d2b26] hover:text-[#1a1a18] transition-colors ml-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
         >
           <UserIcon size={16} />
         </Link>
@@ -204,16 +215,26 @@ export function Navbar() {
 
       {/* Mobile Actions (< md) */}
       <div className="flex md:hidden items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() => setDoctorReportOpen(true)}
-          disabled={!canOpenDoctorReport}
-          aria-label={doctorReportHint}
-          title={doctorReportHint}
-          className="w-9 h-9 bg-[#f0ede1] border border-[#b7b09d] flex items-center justify-center text-[#1a1a18] disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
-        >
-          <DocumentIcon size={16} />
-        </button>
+        {canOpenDoctorReport ? (
+          <button
+            type="button"
+            onClick={() => setDoctorReportOpen(true)}
+            aria-label={doctorReportHint}
+            title={doctorReportHint}
+            className="w-11 h-11 bg-[#f0ede1] border border-[#b7b09d] hover:border-[#1a1a18] flex items-center justify-center text-[#1a1a18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
+          >
+            <DocumentIcon size={16} />
+          </button>
+        ) : (
+          <Link
+            to="/app"
+            aria-label={doctorReportHint}
+            title={doctorReportHint}
+            className="w-11 h-11 bg-[#f0ede1] border border-[#b7b09d] hover:border-[#1a1a18] flex items-center justify-center text-[#1a1a18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
+          >
+            <DocumentIcon size={16} />
+          </Link>
+        )}
 
         <button
           type="button"
@@ -221,7 +242,7 @@ export function Navbar() {
           aria-label="Toggle Navigation Menu"
           aria-expanded={mobileMenuOpen}
           aria-controls="navbar-mobile-menu"
-          className="w-9 h-9 bg-[#f0ede1] border border-[#1a1a18] flex items-center justify-center text-[#1a1a18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
+          className="w-11 h-11 bg-[#f0ede1] border border-[#1a1a18] flex items-center justify-center text-[#1a1a18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
         >
           {mobileMenuOpen ? <CloseIcon size={16} /> : <MenuIcon size={16} />}
         </button>
@@ -238,7 +259,7 @@ export function Navbar() {
             to="/"
             aria-current={isActive('/') ? 'page' : undefined}
             onClick={() => setMobileMenuOpen(false)}
-            className={`p-3 border font-ibm-mono text-xs uppercase tracking-[0.08em] font-medium ${
+            className={`p-3 min-h-[44px] flex items-center border font-ibm-mono text-xs uppercase tracking-[0.08em] font-medium ${
               isActive('/')
                 ? 'bg-[#ece7d5] border-[#1a1a18] text-[#1a1a18]'
                 : 'bg-[#f0ede1] border-[#d5cfc0] text-[#1a1a18]'
@@ -250,7 +271,7 @@ export function Navbar() {
             to="/app"
             aria-current={isActive('/app') ? 'page' : undefined}
             onClick={() => setMobileMenuOpen(false)}
-            className={`p-3 border font-ibm-mono text-xs uppercase tracking-[0.08em] font-medium ${
+            className={`p-3 min-h-[44px] flex items-center border font-ibm-mono text-xs uppercase tracking-[0.08em] font-medium ${
               isActive('/app')
                 ? 'bg-[#1a1a18] border-[#1a1a18] text-[#f8f6f0]'
                 : 'bg-[#f0ede1] border-[#d5cfc0] text-[#1a1a18]'
@@ -262,7 +283,7 @@ export function Navbar() {
             to="/explorer"
             aria-current={isActive('/explorer') ? 'page' : undefined}
             onClick={() => setMobileMenuOpen(false)}
-            className={`p-3 border font-ibm-mono text-xs uppercase tracking-[0.08em] font-medium flex items-center gap-2 ${
+            className={`p-3 min-h-[44px] border font-ibm-mono text-xs uppercase tracking-[0.08em] font-medium flex items-center gap-2 ${
               isActive('/explorer')
                 ? 'bg-[#1a1a18] border-[#1a1a18] text-[#f8f6f0]'
                 : 'bg-[#f0ede1] border-[#d5cfc0] text-[#1a1a18]'
@@ -275,7 +296,7 @@ export function Navbar() {
             to="/assistant"
             aria-current={isActive('/assistant') ? 'page' : undefined}
             onClick={() => setMobileMenuOpen(false)}
-            className={`p-3 border font-ibm-mono text-xs uppercase tracking-[0.08em] font-medium flex items-center gap-2 ${
+            className={`p-3 min-h-[44px] border font-ibm-mono text-xs uppercase tracking-[0.08em] font-medium flex items-center gap-2 ${
               isActive('/assistant')
                 ? 'bg-[#1a1a18] border-[#1a1a18] text-[#f8f6f0]'
                 : 'bg-[#f0ede1] border-[#d5cfc0] text-[#1a1a18]'
@@ -288,7 +309,7 @@ export function Navbar() {
             to="/auth"
             aria-current={isActive('/auth') ? 'page' : undefined}
             onClick={() => setMobileMenuOpen(false)}
-            className={`p-3 border font-ibm-mono text-xs uppercase tracking-[0.08em] font-medium flex items-center gap-2 ${
+            className={`p-3 min-h-[44px] border font-ibm-mono text-xs uppercase tracking-[0.08em] font-medium flex items-center gap-2 ${
               isActive('/auth')
                 ? 'bg-[#1a1a18] border-[#1a1a18] text-[#f8f6f0]'
                 : 'bg-[#f0ede1] border-[#d5cfc0] text-[#1a1a18]'

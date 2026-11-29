@@ -466,6 +466,13 @@ class DrugLabelResult(BaseModel):
     found: bool = False
     source: Literal["cache", "openfda", "fallback", "curated"] = "fallback"
 
+class GIContributor(BaseModel):
+    drug: str
+    score_impact: int
+    tier: str
+    mechanism_short: str
+    kind: Literal["base", "synergy"] = "base"
+
 class CheckResponse(BaseModel):
     medicines: List[str]
     interactions: List[InteractionItem]
@@ -474,7 +481,7 @@ class CheckResponse(BaseModel):
     analyzed_pairs_count: int = 0
     composite_gi_score: int = 20
     composite_gi_tier: str = "gentle"
-    composite_gi_contributors: List[Dict[str, Any]] = []
+    composite_gi_contributors: List[GIContributor] = []
     composite_gi_recommendations: List[str] = []
     food_conflicts: List[FoodConflictDetail] = []
     daily_food_timeline: List[TimelineSlot] = []

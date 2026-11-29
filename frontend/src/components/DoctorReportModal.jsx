@@ -44,7 +44,7 @@ export function ReportContent({
         <div>
           <label
             htmlFor={isPrint ? 'print-report-patient-name' : 'report-patient-name'}
-            className="font-ibm-mono text-[10px] text-[#57534a] uppercase block font-medium tracking-[0.07em]"
+            className="font-ibm-mono text-[11px] text-[#57534a] block font-medium"
           >
             Patient / Session
           </label>
@@ -66,7 +66,7 @@ export function ReportContent({
           )}
         </div>
         <div>
-          <span className="font-ibm-mono text-[10px] text-[#57534a] uppercase block font-medium tracking-[0.07em]">
+          <span className="font-ibm-mono text-[11px] text-[#57534a] block font-medium">
             Active Regimen
           </span>
           <span className="text-sm font-semibold text-[#1a1a18] font-newsreader block mt-0.5">
@@ -74,7 +74,7 @@ export function ReportContent({
           </span>
         </div>
         <div>
-          <span className="font-ibm-mono text-[10px] text-[#57534a] uppercase block font-medium tracking-[0.07em]">
+          <span className="font-ibm-mono text-[11px] text-[#57534a] block font-medium">
             Stomach Health Score
           </span>
           <div className="flex items-center gap-1.5 mt-0.5">
@@ -123,7 +123,7 @@ export function ReportContent({
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-newsreader font-semibold text-[15px] text-[#1a1a18]">
+                  <span className="font-newsreader font-semibold text-[16px] text-[#1a1a18]">
                     {i.drug_a} + {i.drug_b}
                   </span>
                   <span className={`ed-tag ${
@@ -256,7 +256,7 @@ export function ReportContent({
         </div>
       </div>
 
-      <div className="pt-3 border-t border-[#b7b09d] text-center font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#57534a]">
+      <div className="pt-3 border-t border-[#b7b09d] text-center font-ibm-mono text-[11px] text-[#57534a]">
         MEDCHECK Clinical Brief · Built on OpenFDA Prescribing Data · Informational Summary
       </div>
     </div>
@@ -394,11 +394,11 @@ export function DoctorReportModal() {
               <div>
                 <h2
                   id="doctor-report-title"
-                  className="font-newsreader text-[21px] font-semibold text-[#1a1a18] leading-tight"
+                  className="font-newsreader text-[22px] font-semibold text-[#1a1a18] leading-tight"
                 >
                   Doctor &amp; Pharmacist Clinical Brief
                 </h2>
-                <p className="font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#57534a] mt-0.5">
+                <p className="font-ibm-mono text-[11px] text-[#57534a] mt-0.5">
                   Exportable medication summary for clinical appointments
                 </p>
               </div>
@@ -408,7 +408,7 @@ export function DoctorReportModal() {
               <button
                 type="button"
                 onClick={handleCopySummary}
-                className="ed-btn-outline text-[11px] py-1.5 px-3 min-h-[36px]"
+                className="ed-btn-outline text-[11px] py-2 px-3 min-h-[44px]"
                 title="Copy markdown text for email or electronic health records"
               >
                 {copied ? (
@@ -427,7 +427,7 @@ export function DoctorReportModal() {
               <button
                 type="button"
                 onClick={handlePrint}
-                className="ed-btn-ink text-[11px] py-1.5 px-3.5 min-h-[36px]"
+                className="ed-btn-ink text-[11px] py-2 px-3.5 min-h-[44px]"
                 title="Print standard clinical summary sheet"
               >
                 <PrinterIcon size={13} />
@@ -438,7 +438,7 @@ export function DoctorReportModal() {
                 type="button"
                 onClick={closeModal}
                 aria-label="Close Doctor Report Modal"
-                className="w-8 h-8 border border-[#b7b09d] bg-[#f8f6f0] text-[#1a1a18] hover:border-[#1a1a18] hover:bg-[#ece7d5] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 border border-[#b7b09d] bg-[#f8f6f0] text-[#1a1a18] hover:border-[#1a1a18] hover:bg-[#ece7d5] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <CloseIcon size={15} />
               </button>

@@ -160,6 +160,14 @@ export interface MedicineSearchResult {
   brand_context?: string;
 }
 
+export interface GIContributor {
+  drug: string;
+  score_impact: number;
+  tier: string;
+  mechanism_short: string;
+  kind: 'base' | 'synergy';
+}
+
 export interface CheckResponse {
   medicines: string[];
   interactions: InteractionItem[];
@@ -168,12 +176,7 @@ export interface CheckResponse {
   analyzed_pairs_count: number;
   composite_gi_score: number;
   composite_gi_tier: string;
-  composite_gi_contributors: Array<{
-    drug: string;
-    score_impact: number;
-    tier: string;
-    mechanism_short: string;
-  }>;
+  composite_gi_contributors: GIContributor[];
   composite_gi_recommendations: string[];
   food_conflicts: FoodConflictDetail[];
   daily_food_timeline: TimelineSlot[];

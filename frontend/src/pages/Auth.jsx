@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { Disclaimer } from '../components/Disclaimer';
@@ -263,7 +263,7 @@ export function Auth() {
       <main className="flex-1 pt-28 pb-16 px-4 sm:px-8 flex flex-col items-center justify-center max-w-3xl mx-auto w-full gap-6">
         <section
           aria-labelledby="auth-heading"
-          className="ed-sheet w-full max-w-[540px] p-6 sm:p-8 flex flex-col gap-6"
+          className="ed-sheet w-full max-w-[540px] md:max-w-[640px] p-6 sm:p-8 flex flex-col gap-6"
         >
           {/* Registry Masthead */}
           <header className="border-b border-[#b7b09d] pb-5">
@@ -281,7 +281,7 @@ export function Auth() {
 
             <h1
               id="auth-heading"
-              className="font-newsreader text-[30px] sm:text-[34px] font-medium text-[#1a1a18] leading-tight mt-3"
+              className="font-newsreader text-[28px] sm:text-[36px] font-medium text-[#1a1a18] leading-tight mt-3"
             >
               MEDCHECK Access
             </h1>
@@ -307,7 +307,7 @@ export function Auth() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="ed-btn-outline text-[11px] py-1.5 px-3 min-h-[36px]"
+                className="ed-btn-outline text-[11px] py-2 px-3 min-h-[44px]"
               >
                 <LogOutIcon size={13} />
                 <span>Sign Out</span>
@@ -352,7 +352,7 @@ export function Auth() {
                       setErrorMsg('');
                       setPasswordInput('');
                     }}
-                    className="ed-btn-outline text-[11px] py-1.5 px-3 min-h-[36px]"
+                    className="ed-btn-outline text-[11px] py-2 px-3 min-h-[44px]"
                   >
                     Go to Sign In
                   </button>
@@ -435,7 +435,7 @@ export function Auth() {
                           setErrorMsg('');
                           setMode('forgot');
                         }}
-                        className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#1a1a18] underline underline-offset-4 hover:text-[#8b2500] transition-colors cursor-pointer"
+                        className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#1a1a18] underline underline-offset-4 hover:text-[#8b2500] transition-colors cursor-pointer min-h-[44px] inline-flex items-center"
                       >
                         Request a new reset link
                       </button>
@@ -450,7 +450,7 @@ export function Auth() {
               <div
                 role="group"
                 aria-label="Access mode"
-                className="grid grid-cols-1 sm:grid-cols-3 border border-[#1a1a18] bg-[#f8f6f0] divide-y sm:divide-y-0 sm:divide-x divide-[#1a1a18]"
+                className="flex flex-col sm:flex-row border border-[#1a1a18] bg-[#f8f6f0] divide-y sm:divide-y-0 sm:divide-x divide-[#1a1a18]"
               >
                 {ACCESS_MODES.map((item) => {
                   const active = mode === item.id;
@@ -464,30 +464,26 @@ export function Auth() {
                         setForgotMessage('');
                       }}
                       aria-pressed={active}
-                      className={`px-3 py-2.5 text-left transition-colors cursor-pointer flex items-center justify-between gap-2 min-h-[44px] ${
+                      className={`sm:flex-auto px-3 py-2.5 text-left transition-colors cursor-pointer flex items-center justify-start gap-2 min-h-[44px] border-b-[3px] ${
                         active
-                          ? 'bg-[#1a1a18] text-[#f8f6f0]'
-                          : 'bg-[#f8f6f0] text-[#2d2b26] hover:bg-[#ece7d5] hover:text-[#1a1a18]'
+                          ? 'bg-[#1a1a18] text-[#f8f6f0] border-b-[#8b2500]'
+                          : 'bg-[#f8f6f0] text-[#2d2b26] border-b-transparent hover:bg-[#ece7d5] hover:text-[#1a1a18]'
                       }`}
                     >
-                      <span className="flex items-center gap-2 min-w-0">
-                        <span
-                          className={`font-ibm-mono text-[10px] tracking-[0.06em] shrink-0 ${
-                            active ? 'text-[#d5cfc0]' : 'text-[#57534a]'
-                          }`}
-                        >
-                          {item.num}
-                        </span>
-                        <span className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] font-medium truncate">
-                          {item.label}
-                        </span>
+                      <span
+                        className={`font-ibm-mono text-[11px] tracking-[0.06em] shrink-0 ${
+                          active ? 'text-[#d5cfc0]' : 'text-[#57534a]'
+                        }`}
+                      >
+                        {item.num}
                       </span>
                       <span
-                        aria-hidden="true"
-                        className={`w-2 h-2 border shrink-0 ${
-                          active ? 'border-[#f8f6f0] bg-[#f8f6f0]' : 'border-[#57534a] bg-transparent'
+                        className={`font-ibm-mono text-[11px] uppercase tracking-[0.06em] leading-snug ${
+                          active ? 'font-semibold underline underline-offset-4' : 'font-medium'
                         }`}
-                      />
+                      >
+                        {item.label}
+                      </span>
                     </button>
                   );
                 })}
@@ -583,7 +579,7 @@ export function Auth() {
                         className={INPUT_CLASS}
                       />
                     </div>
-                    <div className="flex justify-end">
+                    <div className="flex justify-start mt-1">
                       <button
                         type="button"
                         onClick={() => {
@@ -592,7 +588,7 @@ export function Auth() {
                           setForgotMessage('');
                           setPasswordInput('');
                         }}
-                        className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#57534a] hover:text-[#8b2500] hover:underline underline-offset-4 transition-colors cursor-pointer"
+                        className="font-ibm-serif text-[12px] text-[#1a1a18] hover:text-[#8b2500] underline underline-offset-4 transition-colors cursor-pointer text-left"
                       >
                         Forgot password?
                       </button>
@@ -763,7 +759,7 @@ export function Auth() {
                         setErrorMsg('');
                         setForgotMessage('');
                       }}
-                      className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#1a1a18] underline underline-offset-4 hover:text-[#8b2500] transition-colors cursor-pointer"
+                      className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#1a1a18] underline underline-offset-4 hover:text-[#8b2500] transition-colors cursor-pointer min-h-[44px] inline-flex items-center"
                     >
                       Back to Sign In
                     </button>
@@ -773,51 +769,41 @@ export function Auth() {
             </>
           )}
 
-          {/* Quick Scenario Launchers */}
-          <div className="flex flex-col gap-3 pt-5 border-t border-[#b7b09d]">
-            <div className="inline-flex items-center gap-2 font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#57534a] font-medium">
-              <BookIcon size={13} className="text-[#8b2500]" />
-              <span>Preloaded Scenarios</span>
-            </div>
+          {/* Quick Scenario Launchers (Guest Access only) */}
+          {!resetToken && mode === 'guest' && (
+            <div className="flex flex-col gap-3 pt-5 border-t border-[#b7b09d]">
+              <div className="inline-flex items-center gap-2 font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#57534a] font-medium">
+                <BookIcon size={13} className="text-[#8b2500]" />
+                <span>Preloaded Scenarios</span>
+              </div>
 
-            <div className="border border-[#b7b09d] bg-[#f8f6f0] divide-y divide-[#d5cfc0]">
-              {QUICK_SCENARIOS.map((scenario) => (
-                <button
-                  key={scenario.key}
-                  type="button"
-                  onClick={() => handleProfileSelect(scenario.key)}
-                  className="w-full text-left px-3.5 py-3 bg-[#f8f6f0] hover:bg-[#ece7d5] transition-colors flex items-center justify-between gap-3 group cursor-pointer min-h-[52px]"
-                >
-                  <div className="min-w-0">
-                    <div
-                      className={`font-newsreader text-[16px] font-semibold text-[#1a1a18] ${scenario.hoverTitleClass} leading-snug`}
-                    >
-                      {scenario.title}
+              <div className="border border-[#b7b09d] bg-[#f8f6f0] divide-y divide-[#d5cfc0]">
+                {QUICK_SCENARIOS.map((scenario) => (
+                  <button
+                    key={scenario.key}
+                    type="button"
+                    onClick={() => handleProfileSelect(scenario.key)}
+                    className="w-full text-left px-3.5 py-3 bg-[#f8f6f0] hover:bg-[#ece7d5] transition-colors flex items-center justify-between gap-3 group cursor-pointer min-h-[52px]"
+                  >
+                    <div className="min-w-0">
+                      <div
+                        className={`font-newsreader text-[16px] font-semibold text-[#1a1a18] ${scenario.hoverTitleClass} leading-snug`}
+                      >
+                        {scenario.title}
+                      </div>
+                      <div className="text-xs text-[#57534a] font-ibm-serif mt-0.5">
+                        {scenario.medicines}
+                      </div>
                     </div>
-                    <div className="text-xs text-[#57534a] font-ibm-serif mt-0.5">
-                      {scenario.medicines}
-                    </div>
-                  </div>
-                  <span className={`ed-tag shrink-0 ${scenario.tagClass}`}>
-                    {scenario.severity}
-                  </span>
-                </button>
-              ))}
+                    <span className={`ed-tag shrink-0 ${scenario.tagClass}`}>
+                      {scenario.severity}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </section>
-
-        {/* Guest Footnote */}
-        <p className="max-w-[540px] w-full text-center font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#57534a] leading-relaxed">
-          Guest sessions require no sign-up:{' '}
-          <Link
-            to="/app"
-            className="text-[#1a1a18] underline underline-offset-4 hover:text-[#8b2500] transition-colors"
-          >
-            continue without an account
-          </Link>
-          .
-        </p>
 
         {/* Medical Disclaimer */}
         <Disclaimer />

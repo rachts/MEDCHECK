@@ -11,11 +11,19 @@ import {
   FoodIcon,
 } from '../pages/landing-icons';
 
+function contributorTagClass(tier) {
+  if (tier === 'high') return 'ed-tag-crit';
+  if (tier === 'moderate') return 'ed-tag-caut';
+  if (tier === 'gentle') return 'ed-tag-safe';
+  return '';
+}
+
 export function StomachGuardianModal() {
   const {
     stomachModalOpen,
     setStomachModalOpen,
     results,
+    resultsStale,
   } = useMedicine();
 
   const closeModal = useCallback(() => setStomachModalOpen(false), [setStomachModalOpen]);
@@ -23,10 +31,26 @@ export function StomachGuardianModal() {
 
   if (!stomachModalOpen) return null;
 
-  const giScore = results?.composite_gi_score || 0;
-  const giTier = results?.composite_gi_tier || 'gentle';
-  const contributors = results?.composite_gi_contributors || [];
-  const recommendations = results?.composite_gi_recommendations || [];
+  const activeResults = results && !resultsStale ? results : null;
+  const giScore = activeResults?.composite_gi_score ?? 0;
+  const giTier = activeResults?.composite_gi_tier || 'gentle';
+  const contributors = activeResults?.composite_gi_contributors || [];
+  const recommendations = activeResults?.composite_gi_recommendations || [];
+
+  const baseContributors = contributors.filter((c) =>
+    c.kind ? c.kind === 'base' : !/penalty|hazard|credit/i.test(c.drug || '')
+  );
+  const synergyContributors = contributors.filter((c) =>
+    c.kind ? c.kind === 'synergy' : /penalty|hazard|credit/i.test(c.drug || '')
+  );
+  const verifiedBase = baseContributors.filter((c) => c.tier !== 'unknown');
+  const hasUnknownBase = baseContributors.some((c) => c.tier === 'unknown');
+  const baseSum = verifiedBase.reduce((acc, c) => acc + (Number(c.score_impact) || 0), 0);
+  const baseAverage = verifiedBase.length > 0 ? Math.floor(baseSum / verifiedBase.length) : 0;
+  const synergySum = synergyContributors.reduce((acc, c) => acc + (Number(c.score_impact) || 0), 0);
+  const uncappedTotal = baseAverage + synergySum;
+  const isCappedAt100 = giTier !== 'unknown' && uncappedTotal > 100 && giScore === 100;
+  const isFloored = giTier !== 'unknown' && uncappedTotal < giScore;
 
   let scoreColor = '#2d4a22';
   let tierLabel = 'Gentle / Minimal Risk';
@@ -70,7 +94,7 @@ export function StomachGuardianModal() {
               >
                 Stomach Guardian Score Breakdown
               </h2>
-              <p id="stomach-modal-subtitle" className="font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#57534a] mt-0.5">
+              <p id="stomach-modal-subtitle" className="font-ibm-mono text-[11px] text-[#57534a] mt-0.5">
                 Your stomach stress score, explained
               </p>
             </div>
@@ -80,7 +104,7 @@ export function StomachGuardianModal() {
             type="button"
             onClick={closeModal}
             aria-label="Close Stomach Guardian score breakdown"
-            className="w-8 h-8 border border-[#b7b09d] bg-[#f8f6f0] text-[#1a1a18] hover:border-[#1a1a18] hover:bg-[#ece7d5] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-11 h-11 border border-[#b7b09d] bg-[#f8f6f0] text-[#1a1a18] hover:border-[#1a1a18] hover:bg-[#ece7d5] flex items-center justify-center transition-colors cursor-pointer shrink-0"
           >
             <CloseIcon size={15} />
           </button>
@@ -88,7 +112,7 @@ export function StomachGuardianModal() {
 
         {/* Modal Content */}
         <div className="flex-1 overflow-y-auto p-6 space-y-5 bg-[#f8f6f0] font-ibm-serif">
-          {!results ? (
+          {!activeResults ? (
             <div className="p-8 text-center flex flex-col items-center justify-center space-y-2.5 bg-[#f0ede1] border border-[#b7b09d]">
               <ShieldIcon size={24} className="text-[#57534a]" />
               <h3 className="font-newsreader text-lg font-semibold text-[#1a1a18]">
@@ -111,20 +135,20 @@ export function StomachGuardianModal() {
               {/* Main Score Hero Card */}
               <div className="bg-[#f0ede1] border border-[#b7b09d] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
-                  <span className="font-ibm-mono text-[10px] text-[#57534a] uppercase block font-medium tracking-[0.08em]">
+                  <span className="font-ibm-mono text-[11px] text-[#57534a] uppercase block font-medium tracking-[0.08em]">
                     Cumulative Stomach Score
                   </span>
-                  <div className="flex items-baseline gap-1.5 mt-1">
+                  <div className="flex items-baseline gap-1 mt-1">
                     {giTier === 'unknown' ? (
-                      <span className="font-newsreader text-3xl font-semibold text-[#57534a]">
+                      <span className="font-newsreader text-[28px] font-semibold text-[#57534a] leading-none">
                         --
                       </span>
                     ) : (
                       <>
-                        <span className="font-newsreader text-3xl font-semibold tabular-nums" style={{ color: scoreColor }}>
+                        <span className="font-newsreader text-[28px] font-semibold tabular-nums leading-none" style={{ color: scoreColor }}>
                           {giScore}
                         </span>
-                        <span className="font-ibm-mono text-xs text-[#57534a]">/ 100</span>
+                        <span className="font-ibm-mono text-[14px] text-[#57534a] leading-none">/ 100</span>
                       </>
                     )}
                   </div>
@@ -132,27 +156,30 @@ export function StomachGuardianModal() {
                 </div>
 
                 <div className="w-full sm:w-1/2 space-y-1.5">
-                  <div className="flex justify-between font-ibm-mono text-[10px] uppercase tracking-[0.05em] text-[#57534a]">
+                  <div className="flex justify-between font-ibm-mono text-[11px] text-[#57534a]">
                     <span>Gentle (0)</span>
                     <span>Moderate (30)</span>
                     <span>Critical (60+)</span>
                   </div>
                   <div className="h-2 bg-[#ece7d5] border border-[#b7b09d] overflow-hidden">
                     <div
-                      className="h-full"
-                      style={{ width: `${Math.min(giScore, 100)}%`, backgroundColor: scoreColor }}
+                      className="w-full h-full origin-left transition-transform duration-300"
+                      style={{
+                        transform: `scaleX(${Math.min(giScore, 100) / 100})`,
+                        backgroundColor: scoreColor,
+                      }}
                     />
                   </div>
-                  <span className="font-ibm-mono text-[10px] text-[#57534a] block text-right">
+                  <span className="font-ibm-mono text-[11px] text-[#57534a] block text-right">
                     Based on COX-1 inhibition &amp; gastric erosion kinetics
                   </span>
                 </div>
               </div>
 
-              {/* Individual Drug Contributor Breakdown */}
+              {/* Score Breakdown Ledger */}
               <div className="space-y-3">
                 <h3 className="font-newsreader text-[18px] font-semibold text-[#1a1a18] border-b border-[#b7b09d] pb-1.5">
-                  Individual Medicine GI Contributions
+                  How the Score Adds Up
                 </h3>
 
                 {contributors.length === 0 ? (
@@ -161,30 +188,103 @@ export function StomachGuardianModal() {
                   </div>
                 ) : (
                   <div className="border border-[#b7b09d] bg-[#f8f6f0] divide-y divide-[#d5cfc0]">
-                    {contributors.map((c, idx) => (
-                      <div key={`${c.drug}-${idx}`} className="p-3.5 flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2.5">
+                    {baseContributors.map((c, idx) => (
+                      <div key={`base-${c.drug}-${idx}`} className="p-3.5 flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-2.5 min-w-0">
                           <div className="w-7 h-7 bg-[#f0ede1] border border-[#b7b09d] flex items-center justify-center text-[#1a1a18] shrink-0">
                             <PillIcon size={14} />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <span className="font-newsreader font-semibold text-[16px] text-[#1a1a18]">{c.drug}</span>
-                            <span className="text-xs text-[#57534a] block capitalize">{c.mechanism_short || 'Stomach stress'}</span>
+                            <span className="text-xs text-[#57534a] block leading-relaxed">
+                              {c.mechanism_short || 'Stomach stress'}
+                            </span>
                           </div>
                         </div>
 
                         <div className="text-right shrink-0">
-                          <span className="font-ibm-mono text-xs text-[#1a1a18] block font-medium mb-1">
-                            {c.score_impact > 0 ? '+' : ''}{c.score_impact} pts
+                          <span className="font-ibm-mono text-xs text-[#1a1a18] block font-medium tabular-nums mb-1">
+                            {c.tier === 'unknown' ? '--' : `${c.score_impact} pts`}
                           </span>
-                          <span className={`ed-tag ${
-                            c.tier === 'high' ? 'ed-tag-crit' : c.tier === 'moderate' ? 'ed-tag-caut' : 'ed-tag-safe'
-                          }`}>
+                          <span className={`ed-tag ${contributorTagClass(c.tier)}`}>
                             {c.tier}
                           </span>
                         </div>
                       </div>
                     ))}
+
+                    {verifiedBase.length > 0 && giTier !== 'unknown' && (
+                      <div className="p-3.5 flex items-center justify-between gap-3 bg-[#f0ede1]">
+                        <div className="min-w-0">
+                          <span className="font-newsreader font-semibold text-[16px] text-[#1a1a18] block">
+                            Average stomach stress
+                          </span>
+                          <span className="text-xs text-[#57534a] block leading-relaxed">
+                            Mean of {verifiedBase.length} verified medicine{verifiedBase.length === 1 ? '' : 's'}
+                            {baseSum % verifiedBase.length !== 0 ? ', rounded down' : ''}
+                            {hasUnknownBase ? ' (unverified excluded)' : ''}
+                          </span>
+                        </div>
+
+                        <div className="text-right shrink-0">
+                          <span className="font-ibm-mono text-xs text-[#1a1a18] font-semibold tabular-nums">
+                            {baseAverage} pts
+                          </span>
+                        </div>
+                      </div>
+                    )}
+
+                    {synergyContributors.map((c, idx) => (
+                      <div key={`synergy-${c.drug}-${idx}`} className="p-3.5 flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="w-7 h-7 bg-[#f0ede1] border border-[#b7b09d] flex items-center justify-center text-[#1a1a18] shrink-0">
+                            <ShieldIcon size={14} />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="font-newsreader font-semibold text-[16px] text-[#1a1a18]">{c.drug}</span>
+                            <span className="text-xs text-[#57534a] block leading-relaxed">
+                              {c.mechanism_short || 'Combination adjustment'}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="text-right shrink-0">
+                          <span className="font-ibm-mono text-xs text-[#1a1a18] block font-medium tabular-nums mb-1">
+                            {c.score_impact > 0 ? `+${c.score_impact}` : c.score_impact} pts
+                          </span>
+                          <span className={`ed-tag ${contributorTagClass(c.tier)}`}>
+                            {c.tier}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+
+                    <div className="p-3.5 flex items-center justify-between gap-3 bg-[#ece7d5] border-t-2 border-t-[#1a1a18]">
+                      <div className="min-w-0">
+                        <span className="font-newsreader font-semibold text-[16px] text-[#1a1a18] block">
+                          Total Stomach Guardian Score
+                        </span>
+                        {isCappedAt100 && (
+                          <span className="font-ibm-mono text-[11px] text-[#8b2500] block mt-0.5">
+                            Uncapped total {uncappedTotal}, capped at 100
+                          </span>
+                        )}
+                        {isFloored && (
+                          <span className="font-ibm-mono text-[11px] text-[#57534a] block mt-0.5">
+                            Calculated total {uncappedTotal}, minimum score {giScore}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="text-right shrink-0">
+                        <span className="font-ibm-mono text-sm font-semibold tabular-nums block mb-1" style={{ color: scoreColor }}>
+                          {giTier === 'unknown' ? '--' : `${giScore} / 100`}
+                        </span>
+                        <span className={`ed-tag ${contributorTagClass(giTier)}`}>
+                          {giTier}
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
@@ -198,7 +298,7 @@ export function StomachGuardianModal() {
 
                 {recommendations.length > 0 && (
                   <div className="space-y-2">
-                    <span className="font-ibm-mono text-[10px] text-[#57534a] uppercase font-medium tracking-[0.07em] block">
+                    <span className="font-ibm-mono text-[11px] text-[#57534a] uppercase font-medium tracking-[0.07em] block">
                       For your current basket
                     </span>
                     <ul className="space-y-1.5">
@@ -226,7 +326,7 @@ export function StomachGuardianModal() {
                   </div>
                 )}
 
-                <span className="font-ibm-mono text-[10px] text-[#57534a] uppercase font-medium tracking-[0.07em] block pt-1">
+                <span className="font-ibm-mono text-[11px] text-[#57534a] uppercase font-medium tracking-[0.07em] block pt-1">
                   General guidance
                 </span>
 
@@ -237,17 +337,17 @@ export function StomachGuardianModal() {
                       <span>Meal Administration</span>
                     </div>
                     <p className="text-xs text-[#2d2b26] leading-relaxed">
-                      Take NSAIDs (Ibuprofen, Aspirin) during or immediately following meals to buffer stomach acid.
+                      Take stomach-irritating pain relievers (NSAIDs) during or immediately following meals when directed to buffer stomach acid.
                     </p>
                   </div>
 
                   <div className="p-3.5 bg-[#f0ede1] border border-[#b7b09d] text-xs space-y-1.5">
                     <div className="flex items-center gap-1.5 font-semibold text-[#1a1a18] font-newsreader text-sm">
                       <CheckIcon size={14} className="text-[#2d4a22]" />
-                      <span>PPI / H2 Co-therapy</span>
+                      <span>Acid-Reducing Co-therapy</span>
                     </div>
                     <p className="text-xs text-[#2d2b26] leading-relaxed">
-                      If dual NSAIDs or blood thinners are required, doctors frequently co-prescribe Omeprazole or Famotidine.
+                      When high-risk pain relievers or blood thinners are required, prescribers sometimes add a stomach protector (PPI or H2 blocker).
                     </p>
                   </div>
                 </div>

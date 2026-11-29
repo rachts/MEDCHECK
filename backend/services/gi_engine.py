@@ -79,7 +79,8 @@ def calculate_composite_gi_score(
                 "drug": med.capitalize(),
                 "score_impact": 0,
                 "tier": "unknown",
-                "mechanism_short": "Insufficient pharmacological data in active clinical indices"
+                "mechanism_short": "Insufficient pharmacological data in active clinical indices",
+                "kind": "base",
             })
         else:
             known_med_count += 1
@@ -92,7 +93,8 @@ def calculate_composite_gi_score(
                     "Direct stomach lining damage & COX inhibition" if med_score > 60
                     else "Metabolic / Mild GI burden" if med_score > 30
                     else "Gentle on the stomach"
-                )
+                ),
+                "kind": "base",
             })
 
             # Check for PPIs (protective) - only consider verified drugs
@@ -125,7 +127,8 @@ def calculate_composite_gi_score(
             "drug": "Dual NSAID Compounding Penalty",
             "score_impact": 25,
             "tier": "high",
-            "mechanism_short": "Simultaneous inhibition of gastroprotective COX-1 prostaglandins multiplies ulcer risk"
+            "mechanism_short": "Simultaneous inhibition of gastroprotective COX-1 prostaglandins multiplies ulcer risk",
+            "kind": "synergy",
         })
 
     # Anticoagulant + NSAID Synergistic Hemorrhagic Hazard (+30 pts)
@@ -135,7 +138,8 @@ def calculate_composite_gi_score(
             "drug": "Anticoagulant + NSAID Synergistic Bleeding Hazard",
             "score_impact": 30,
             "tier": "high",
-            "mechanism_short": "Breakdown of clotting and the stomach lining's defences multiplies major upper stomach bleeding events 3 to 5 times"
+            "mechanism_short": "Breakdown of clotting and the stomach lining's defences multiplies major upper stomach bleeding events 3 to 5 times",
+            "kind": "synergy",
         })
 
     # PPI Protective Mitigation Credit (-20 pts)
@@ -145,7 +149,8 @@ def calculate_composite_gi_score(
             "drug": "PPI Gastro-Protection Credit",
             "score_impact": -20,
             "tier": "gentle",
-            "mechanism_short": "Stomach acid reduction lowers stomach lining damage"
+            "mechanism_short": "Stomach acid reduction lowers stomach lining damage",
+            "kind": "synergy",
         })
 
     composite_score = min(100, max(5, composite))

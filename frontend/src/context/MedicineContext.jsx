@@ -34,7 +34,7 @@ export const DEMO_PRESETS = [
   {
     id: 'sarah-demo',
     name: "Sarah's Demo: Anticoagulant + Dual NSAID",
-    description: 'Warfarin + Aspirin + Ibuprofen — Compounded stomach bleeding & major ulceration hazard',
+    description: 'Warfarin + Aspirin + Ibuprofen: Compounded stomach bleeding & major ulceration hazard',
     medicines: ['Warfarin', 'Aspirin', 'Ibuprofen'],
     badge: 'Critical Triple Hazard'
   },
@@ -202,6 +202,9 @@ export function MedicineProvider({ children }) {
   // resolve the first request last, repainting the panel with a profile for a
   // medicine the user is no longer looking at.
   const profileRequestRef = useRef(0);
+  // Guards against out-of-order /api/check responses after basket edits or
+  // overlapping re-runs so stale results can never overwrite newer state.
+  const checkRequestRef = useRef(0);
 
   // Modals & Tools
   const [doctorReportOpen, setDoctorReportOpen] = useState(false);
@@ -230,7 +233,7 @@ export function MedicineProvider({ children }) {
   }, []);
 
   // Fetch individual profile whenever selected medicine changes
-  const selectMedicine = useCallback(async (medicineName) => {
+  const selectMedicine = useCallback(async (medicineName, opts) => {
     if (!medicineName) return;
     const cleanName = medicineName.trim();
     const requestId = profileRequestRef.current + 1;
@@ -239,8 +242,9 @@ export function MedicineProvider({ children }) {
     setSelectedMedicineName(cleanName);
     setProfileError(null);
 
+    const bypassResultsCache = Boolean(opts?.bypassResultsCache);
     // If profile already in current analysis results, use it instantly
-    if (results && results.profiles && results.profiles[cleanName.toLowerCase()]) {
+    if (!bypassResultsCache && results && !resultsStale && results.profiles && results.profiles[cleanName.toLowerCase()]) {
       setSelectedProfile(results.profiles[cleanName.toLowerCase()]);
       return;
     }
@@ -265,7 +269,7 @@ export function MedicineProvider({ children }) {
     } finally {
       if (profileRequestRef.current === requestId) setProfileLoading(false);
     }
-  }, [results]);
+  }, [results, resultsStale]);
 
   // Initial load of default medicine profile.
   // `!profileError` matters: without it a failed fetch leaves selectedProfile null,
@@ -300,33 +304,56 @@ export function MedicineProvider({ children }) {
       drugType: drugType || 'otc',
     };
 
+    checkRequestRef.current += 1;
+    setLoading(false);
+    setLoadingStage('');
     setMedicines((prev) => [...prev, newMed]);
-    setResultsStale(true);
-    selectMedicine(newMed.name);
+    setResults(null);
+    setResultsStale(false);
+    selectMedicine(newMed.name, { bypassResultsCache: true });
     return true;
   }, [medicines, selectMedicine]);
 
   const removeMedicine = useCallback((id) => {
-    setMedicines((prev) => {
-      const remaining = prev.filter((m) => m.id !== id);
-      if (remaining.length > 0) {
-        selectMedicine(remaining[0].name);
-      } else {
-        setSelectedProfile(null);
-      }
-      return remaining;
-    });
+    const remaining = medicines.filter((m) => m.id !== id);
+    checkRequestRef.current += 1;
+    setLoading(false);
+    setLoadingStage('');
+    setMedicines(remaining);
     setResults(null);
     setResultsStale(false);
     setError(null);
     setInputError(null);
-  }, [selectMedicine]);
+
+    if (remaining.length === 0) {
+      profileRequestRef.current += 1;
+      setSelectedMedicineName('');
+      setSelectedProfile(null);
+      setProfileError(null);
+      setProfileLoading(false);
+      return;
+    }
+
+    const stillPresent = remaining.some(
+      (m) => m.name.toLowerCase() === (selectedMedicineName || '').toLowerCase()
+    );
+    if (!stillPresent) {
+      selectMedicine(remaining[0].name, { bypassResultsCache: true });
+    }
+  }, [medicines, selectedMedicineName, selectMedicine]);
 
   const clearBasket = useCallback(() => {
+    checkRequestRef.current += 1;
+    profileRequestRef.current += 1;
+    setLoading(false);
+    setLoadingStage('');
     setMedicines([]);
     setResults(null);
     setResultsStale(false);
+    setSelectedMedicineName('');
     setSelectedProfile(null);
+    setProfileError(null);
+    setProfileLoading(false);
     setError(null);
     setInputError(null);
   }, []);
@@ -337,24 +364,34 @@ export function MedicineProvider({ children }) {
       name,
       drugType: PRESET_DRUG_TYPES[name.toLowerCase()] || DEFAULT_PRESET_DRUG_TYPE,
     }));
+    checkRequestRef.current += 1;
+    setLoading(false);
+    setLoadingStage('');
     setMedicines(newMeds);
     setResults(null);
     setResultsStale(false);
     setError(null);
     setInputError(null);
     if (newMeds.length > 0) {
-      selectMedicine(newMeds[0].name);
+      selectMedicine(newMeds[0].name, { bypassResultsCache: true });
+    } else {
+      profileRequestRef.current += 1;
+      setSelectedMedicineName('');
+      setSelectedProfile(null);
     }
   }, [selectMedicine]);
 
   const resetToDemo = useCallback(() => {
+    checkRequestRef.current += 1;
+    setLoading(false);
+    setLoadingStage('');
     setMedicines(DEFAULT_DEMO_BASKET);
     setResults(null);
     setResultsStale(false);
     setError(null);
     setInputError(null);
     if (DEFAULT_DEMO_BASKET.length > 0) {
-      selectMedicine(DEFAULT_DEMO_BASKET[0].name);
+      selectMedicine(DEFAULT_DEMO_BASKET[0].name, { bypassResultsCache: true });
     }
   }, [selectMedicine]);
 
@@ -378,6 +415,9 @@ export function MedicineProvider({ children }) {
       return;
     }
 
+    const requestId = checkRequestRef.current + 1;
+    checkRequestRef.current = requestId;
+
     const effectiveWakeTime = (opts && typeof opts === 'object' && typeof opts.wakeTime === 'string')
       ? opts.wakeTime
       : patientWakeTime;
@@ -385,32 +425,45 @@ export function MedicineProvider({ children }) {
     setLoading(true);
     setError(null);
     setInputError(null);
+    setResults(null);
+    setResultsStale(false);
 
     // Staged progress scanner
     setLoadingStage('Indexing medicine pharmacology...');
-    const t1 = setTimeout(() => setLoadingStage('Evaluating pairwise interaction matrix...'), 350);
-    const t2 = setTimeout(() => setLoadingStage('Calculating Stomach Guardian GI score...'), 700);
-    const t3 = setTimeout(() => setLoadingStage('Generating 24-hour food & dose timeline...'), 1050);
+    const t1 = setTimeout(() => {
+      if (checkRequestRef.current === requestId) setLoadingStage('Evaluating pairwise interaction matrix...');
+    }, 350);
+    const t2 = setTimeout(() => {
+      if (checkRequestRef.current === requestId) setLoadingStage('Calculating Stomach Guardian GI score...');
+    }, 700);
+    const t3 = setTimeout(() => {
+      if (checkRequestRef.current === requestId) setLoadingStage('Generating 24-hour food & dose timeline...');
+    }, 1050);
 
     try {
       const medNames = medicines.map((m) => m.name);
       const data = await checkMedicines(medNames, effectiveWakeTime);
+      if (checkRequestRef.current !== requestId) return;
       setResults(data);
       setResultsStale(false);
       if (selectedMedicineName && data.profiles && data.profiles[selectedMedicineName.toLowerCase()]) {
         setSelectedProfile(data.profiles[selectedMedicineName.toLowerCase()]);
       } else if (medNames.length > 0 && data.profiles && data.profiles[medNames[0].toLowerCase()]) {
+        setSelectedMedicineName(medNames[0]);
         setSelectedProfile(data.profiles[medNames[0].toLowerCase()]);
       }
     } catch (err) {
+      if (checkRequestRef.current !== requestId) return;
       setError(err.message || 'An error occurred while analyzing medicines.');
       setResults(null);
     } finally {
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
-      setLoading(false);
-      setLoadingStage('');
+      if (checkRequestRef.current === requestId) {
+        setLoading(false);
+        setLoadingStage('');
+      }
     }
   }, [medicines, selectedMedicineName, patientWakeTime]);
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
@@ -115,6 +115,25 @@ export function MedicineDetail() {
       ? 'ed-tag-safe'
       : '';
 
+  const getRiskColor = (value) => {
+    const v = (value || '').toLowerCase();
+    if (v === 'high' || v === 'severe' || v === 'critical') return '#8b2500';
+    if (v === 'moderate' || v === 'caution' || v === 'warning') return '#8a5300';
+    if (v === 'unknown') return '#57534a';
+    return '#2d4a22';
+  };
+
+  const groupedSideEffects = useMemo(() => {
+    const list = profile?.side_effects || [];
+    const groups = new Map();
+    list.forEach((se) => {
+      const cat = (se.category || 'General').trim();
+      if (!groups.has(cat)) groups.set(cat, []);
+      groups.get(cat).push(se);
+    });
+    return Array.from(groups.entries());
+  }, [profile?.side_effects]);
+
   return (
     <div className="ed-app min-h-screen flex flex-col bg-[#f8f6f0] text-[#1a1a18]">
       <Navbar />
@@ -125,7 +144,7 @@ export function MedicineDetail() {
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="ed-btn-outline text-[11px] py-2 px-3.5 min-h-[38px]"
+            className="ed-btn-outline text-[11px] py-2 px-3.5 min-h-[44px]"
           >
             <ArrowLeftIcon size={14} />
             <span>Back</span>
@@ -133,7 +152,7 @@ export function MedicineDetail() {
 
           <Link
             to="/explorer"
-            className="font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#1a1a18] hover:text-[#8b2500] hover:underline underline-offset-4 inline-flex items-center gap-1.5"
+            className="font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#1a1a18] hover:text-[#8b2500] hover:underline underline-offset-4 inline-flex items-center gap-1.5 min-h-[44px]"
           >
             <span>Browse all medicines</span>
             <ArrowRightIcon size={13} />
@@ -142,10 +161,18 @@ export function MedicineDetail() {
 
         {/* Loading state */}
         {loading && (
-          <div className="ed-sheet p-6" role="status" aria-live="polite">
-            <p className="font-ibm-mono text-xs uppercase tracking-[0.09em] text-[#1a1a18] font-medium">
-              READING THE LABEL
-            </p>
+          <div className="ed-sheet p-6 min-h-[640px] flex flex-col justify-between gap-4" role="status" aria-live="polite">
+            <div className="space-y-2 pb-3 border-b border-[#d5cfc0]">
+              <p className="font-ibm-mono text-xs uppercase tracking-[0.09em] text-[#8b2500] font-medium">
+                READING THE LABEL
+              </p>
+              <p className="font-ibm-serif text-sm text-[#57534a] leading-relaxed">
+                Retrieving prescribing label sections, stomach safety metrics, and food interactions.
+              </p>
+            </div>
+            <div className="pt-4 border-t border-[#d5cfc0] font-ibm-mono text-[11px] text-[#57534a]">
+              Full clinical monograph will display here once loaded.
+            </div>
           </div>
         )}
 
@@ -156,7 +183,7 @@ export function MedicineDetail() {
               <WarningIcon size={16} />
             </div>
             <div className="flex-1">
-              <h3 className="font-newsreader text-[19px] font-semibold text-[#1a1a18] leading-snug">
+              <h3 className="font-newsreader text-[18px] font-semibold text-[#1a1a18] leading-snug">
                 Could not load this medicine
               </h3>
               <p className="text-xs sm:text-sm mt-1 text-[#2d2b26] font-ibm-serif leading-relaxed">
@@ -165,7 +192,7 @@ export function MedicineDetail() {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="ed-btn-outline text-[11px] py-1.5 px-3.5 mt-3 min-h-[36px]"
+                className="ed-btn-outline text-[11px] py-2 px-3.5 mt-3 min-h-[44px]"
               >
                 Retry
               </button>
@@ -186,7 +213,7 @@ export function MedicineDetail() {
                     {profile.is_fdc ? ' · Combination medicine' : ''}
                   </p>
 
-                  <h1 className="font-newsreader text-[34px] sm:text-[42px] font-medium text-[#1a1a18] leading-[1.08] tracking-[-0.015em]">
+                  <h1 className="font-newsreader text-[36px] sm:text-[44px] font-medium text-[#1a1a18] leading-[1.08] tracking-[-0.015em]">
                     {profile.name}
                   </h1>
                 </div>
@@ -198,7 +225,7 @@ export function MedicineDetail() {
                     disabled={added}
                     className={
                       added
-                        ? 'inline-flex items-center justify-center gap-2 px-[18px] py-[10px] border border-[#2d4a22] bg-[#2d4a22] text-[#f8f6f0] font-ibm-mono text-[0.72rem] tracking-[0.08em] uppercase font-medium min-h-[44px] cursor-default whitespace-nowrap'
+                        ? 'inline-flex items-center justify-center gap-2 px-[18px] py-[10px] border border-[#2d4a22] bg-[#2d4a22] text-[#f8f6f0] font-ibm-mono text-[12px] tracking-[0.08em] uppercase font-medium min-h-[44px] cursor-default whitespace-nowrap'
                         : 'ed-btn-ink min-h-[44px] whitespace-nowrap'
                     }
                   >
@@ -220,7 +247,7 @@ export function MedicineDetail() {
               {/* Ruled Compound & Brand Rows */}
               <dl className="border-t border-[#d5cfc0] divide-y divide-[#d5cfc0]">
                 <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[240px_1fr] gap-1 sm:gap-4 items-baseline">
-                  <dt className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#57534a]">
+                  <dt className="font-ibm-mono text-[11px] text-[#57534a]">
                     Main ingredient (generic name):
                   </dt>
                   <dd className="font-ibm-serif text-sm font-medium text-[#1a1a18] capitalize">
@@ -230,7 +257,7 @@ export function MedicineDetail() {
 
                 {profile.brand_names && profile.brand_names.length > 0 && (
                   <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[240px_1fr] gap-1 sm:gap-4 items-baseline">
-                    <dt className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#57534a]">
+                    <dt className="font-ibm-mono text-[11px] text-[#57534a]">
                       Also sold as:
                     </dt>
                     <dd className="font-ibm-serif text-sm text-[#2d2b26] leading-relaxed">
@@ -260,7 +287,7 @@ export function MedicineDetail() {
                   </p>
                   {profile.fdc_ingredients?.length > 0 && (
                     <div className="flex items-center gap-1.5 mt-2.5 flex-wrap">
-                      <span className="font-ibm-mono text-[10px] uppercase tracking-[0.07em] font-semibold text-[#1a1a18] mr-1">
+                      <span className="font-ibm-mono text-[11px] font-semibold text-[#1a1a18] mr-1">
                         Ingredients checked:
                       </span>
                       {profile.fdc_ingredients.map((ing) => (
@@ -274,8 +301,8 @@ export function MedicineDetail() {
               </div>
             )}
 
-            {/* Grid of Clinical Dimensions */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            {/* Stacked Full-Width Ledger Sections */}
+            <div className="flex flex-col gap-6">
               {/* Gastrointestinal Safety Profile */}
               <section className="ed-sheet p-5 flex flex-col gap-4" aria-label="Stomach safety">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#b7b09d]">
@@ -283,7 +310,7 @@ export function MedicineDetail() {
                     <div className="w-7 h-7 border border-[#1a1a18] bg-[#f8f6f0] text-[#1a1a18] flex items-center justify-center shrink-0">
                       <ShieldIcon size={15} />
                     </div>
-                    <h2 className="font-newsreader font-semibold text-[20px] text-[#1a1a18] leading-tight">
+                    <h2 className="font-newsreader font-semibold text-[22px] text-[#1a1a18] leading-tight">
                       Stomach safety
                     </h2>
                   </div>
@@ -293,61 +320,64 @@ export function MedicineDetail() {
                 </div>
 
                 <div className="flex items-baseline justify-between gap-4 py-1">
-                  <span className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#57534a] font-medium">
+                  <span className="font-ibm-mono text-[11px] text-[#57534a] font-medium">
                     Stomach stress score
                   </span>
-                  <span className="font-newsreader text-2xl font-semibold text-[#1a1a18] tabular-nums">
-                    {giScore != null ? (
-                      <>
-                        {giScore}
-                        <span className="font-ibm-mono text-xs font-normal text-[#57534a] ml-0.5">/100</span>
-                      </>
-                    ) : (
-                      <span className="text-base font-medium text-[#57534a]">Not available</span>
-                    )}
-                  </span>
+                  {giScore != null ? (
+                    <span className="inline-flex items-baseline gap-0.5 font-newsreader text-[28px] font-semibold text-[#1a1a18] tabular-nums leading-none">
+                      <span>{giScore}</span>
+                      <span className="font-ibm-mono text-[14px] font-normal text-[#57534a] leading-none">/100</span>
+                    </span>
+                  ) : (
+                    <span className="font-newsreader text-[16px] font-medium text-[#57534a]">Not available</span>
+                  )}
                 </div>
 
-                <div className="w-full bg-[#ece7d5] h-2 border border-[#b7b09d]">
+                <div className="w-full bg-[#ece7d5] h-2 border border-[#b7b09d] overflow-hidden">
                   <div
-                    className="h-full transition-all duration-300"
+                    className="w-full h-full origin-left transition-transform duration-300"
                     style={{
-                      width: `${Math.min(100, giScore ?? 0)}%`,
+                      transform: `scaleX(${Math.min(100, giScore ?? 0) / 100})`,
                       backgroundColor: giBarColor,
                     }}
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 border border-[#b7b09d] bg-[#f8f6f0] divide-y sm:divide-y-0 sm:divide-x divide-[#d5cfc0] text-center">
-                  <div className="p-2.5">
-                    <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] block">
-                      Feeling sick (nausea)
-                    </span>
-                    <strong className="font-newsreader text-[15px] font-semibold capitalize text-[#1a1a18] mt-0.5 block">
-                      {profile.gi_profile?.nausea_risk || 'Low'}
-                    </strong>
-                  </div>
-                  <div className="p-2.5">
-                    <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] block">
-                      Ulcer risk
-                    </span>
-                    <strong className="font-newsreader text-[15px] font-semibold capitalize text-[#1a1a18] mt-0.5 block">
-                      {profile.gi_profile?.ulcer_risk || 'Low'}
-                    </strong>
-                  </div>
-                  <div className="p-2.5">
-                    <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] block">
-                      Bleeding risk
-                    </span>
-                    <strong className="font-newsreader text-[15px] font-semibold capitalize text-[#1a1a18] mt-0.5 block">
-                      {profile.gi_profile?.bleeding_risk || 'None'}
-                    </strong>
-                  </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  {[
+                    { label: 'Feeling sick (nausea)', value: profile.gi_profile?.nausea_risk || 'Low' },
+                    { label: 'Ulcer risk', value: profile.gi_profile?.ulcer_risk || 'Low' },
+                    { label: 'Bleeding risk', value: profile.gi_profile?.bleeding_risk || 'None' },
+                  ].map((item) => {
+                    const color = getRiskColor(item.value);
+                    return (
+                      <div
+                        key={item.label}
+                        className="p-3 bg-[#f8f6f0] border border-[#b7b09d] flex flex-col gap-1"
+                        style={{ borderLeftWidth: '3px', borderLeftColor: color }}
+                      >
+                        <span className="font-ibm-mono text-[11px] text-[#57534a] block">
+                          {item.label}
+                        </span>
+                        <strong
+                          className="inline-flex items-center gap-1.5 font-newsreader text-[16px] font-semibold capitalize"
+                          style={{ color }}
+                        >
+                          <span
+                            className="w-2 h-2 shrink-0"
+                            style={{ backgroundColor: color }}
+                            aria-hidden="true"
+                          />
+                          <span>{item.value}</span>
+                        </strong>
+                      </div>
+                    );
+                  })}
                 </div>
 
                 {profile.gi_profile?.recommendations?.length > 0 && (
                   <div className="space-y-2 pt-2 border-t border-[#d5cfc0]">
-                    <span className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] font-medium text-[#1a1a18] block">
+                    <span className="font-ibm-mono text-[11px] font-medium text-[#1a1a18] block">
                       How to protect your stomach:
                     </span>
                     <ul className="text-xs text-[#2d2b26] font-ibm-serif space-y-1.5 leading-relaxed">
@@ -369,12 +399,12 @@ export function MedicineDetail() {
                     <div className="w-7 h-7 border border-[#1a1a18] bg-[#f8f6f0] text-[#1a1a18] flex items-center justify-center shrink-0">
                       <FoodIcon size={15} />
                     </div>
-                    <h2 className="font-newsreader font-semibold text-[20px] text-[#1a1a18] leading-tight">
+                    <h2 className="font-newsreader font-semibold text-[22px] text-[#1a1a18] leading-tight">
                       Food and timing rules
                     </h2>
                   </div>
-                  <span className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#57534a]">
-                    {profile.food_interactions?.length || 0} Rule{(profile.food_interactions?.length || 0) !== 1 ? 's' : ''}
+                  <span className="font-ibm-mono text-[11px] text-[#57534a]">
+                    {profile.food_interactions?.length || 0} rule{(profile.food_interactions?.length || 0) !== 1 ? 's' : ''}
                   </span>
                 </div>
 
@@ -387,11 +417,11 @@ export function MedicineDetail() {
                       >
                         {getFoodIcon(food.type)}
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <h3 className="font-newsreader font-semibold text-[16px] text-[#1a1a18] leading-snug">
+                          <div className="flex items-start justify-between gap-3">
+                            <h3 className="font-newsreader font-semibold text-[16px] text-[#1a1a18] leading-snug min-w-0">
                               {food.title}
                             </h3>
-                            <span className={`ed-tag ${
+                            <span className={`ed-tag shrink-0 whitespace-nowrap ${
                               food.severity === 'critical'
                                 ? 'ed-tag-crit'
                                 : food.severity === 'warning'
@@ -416,7 +446,7 @@ export function MedicineDetail() {
 
                 {profile.lifestyle_warnings?.length > 0 && (
                   <div className="pt-2 border-t border-[#d5cfc0] space-y-2">
-                    <span className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] font-medium text-[#1a1a18] block">
+                    <span className="font-ibm-mono text-[11px] font-medium text-[#1a1a18] block">
                       Everyday cautions:
                     </span>
                     <ul className="text-xs text-[#2d2b26] font-ibm-serif space-y-1.5 leading-relaxed">
@@ -439,81 +469,99 @@ export function MedicineDetail() {
                   <div className="w-7 h-7 border border-[#1a1a18] bg-[#f8f6f0] text-[#1a1a18] flex items-center justify-center shrink-0">
                     <PulseIcon size={15} />
                   </div>
-                  <h2 className="font-newsreader font-semibold text-[20px] text-[#1a1a18] leading-tight">
+                  <h2 className="font-newsreader font-semibold text-[22px] text-[#1a1a18] leading-tight">
                     Side effects
                   </h2>
                 </div>
-                <span className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#57534a]">
+                <span className="font-ibm-mono text-[11px] text-[#57534a]">
                   From the official FDA label
                 </span>
               </div>
 
-              {profile.side_effects && profile.side_effects.length > 0 ? (
+              {groupedSideEffects.length > 0 ? (
                 <>
                   {/* Desktop Ruled Ledger Table */}
                   <div className="hidden md:block overflow-x-auto border border-[#b7b09d] bg-[#f8f6f0]">
-                    <table className="ed-docket-table">
+                    <table className="ed-docket-table table-fixed w-full">
+                      <colgroup>
+                        <col className="w-[56%]" />
+                        <col className="w-[22%]" />
+                        <col className="w-[22%]" />
+                      </colgroup>
                       <thead>
                         <tr>
-                          <th scope="col">Category</th>
                           <th scope="col">Side effect</th>
                           <th scope="col">Severity</th>
-                          <th scope="col">Frequency</th>
+                          <th scope="col" className="text-right">Frequency</th>
                         </tr>
                       </thead>
                       <tbody className="font-ibm-serif text-sm">
-                        {profile.side_effects.map((se, i) => (
-                          <tr key={i}>
-                            <td className="font-ibm-mono text-[11px] uppercase tracking-[0.06em] text-[#57534a]">
-                              {se.category || 'General'}
-                            </td>
-                            <td className="font-newsreader text-[16px] font-semibold text-[#1a1a18]">
-                              {se.effect}
-                            </td>
-                            <td>
-                              <span className={`ed-tag ${
-                                se.severity === 'severe'
-                                  ? 'ed-tag-crit'
-                                  : se.severity === 'moderate'
-                                  ? 'ed-tag-caut'
-                                  : 'ed-tag-safe'
-                              }`}>
-                                {se.severity}
-                              </span>
-                            </td>
-                            <td className="font-ibm-mono text-xs text-[#2d2b26] tabular-nums">
-                              {se.frequency_percentage || se.frequency}
-                            </td>
-                          </tr>
+                        {groupedSideEffects.map(([category, items]) => (
+                          <React.Fragment key={category}>
+                            <tr className="ed-group-row">
+                              <th
+                                scope="colgroup"
+                                colSpan={3}
+                                className="font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#1a1a18] font-semibold bg-[#ece7d5] py-2 px-4 border-b border-[#b7b09d]"
+                              >
+                                {category}
+                              </th>
+                            </tr>
+                            {items.map((se, i) => (
+                              <tr key={`${category}-${se.effect}-${i}`}>
+                                <td className="font-newsreader text-[16px] font-semibold text-[#1a1a18]">
+                                  {se.effect}
+                                </td>
+                                <td>
+                                  <span className={`ed-tag ${
+                                    se.severity === 'severe'
+                                      ? 'ed-tag-crit'
+                                      : se.severity === 'moderate'
+                                      ? 'ed-tag-caut'
+                                      : 'ed-tag-safe'
+                                  }`}>
+                                    {se.severity}
+                                  </span>
+                                </td>
+                                <td className="text-right font-ibm-mono text-xs text-[#2d2b26] tabular-nums">
+                                  {se.frequency_percentage || se.frequency}
+                                </td>
+                              </tr>
+                            ))}
+                          </React.Fragment>
                         ))}
                       </tbody>
                     </table>
                   </div>
 
-                  {/* Mobile Ruled Ledger Rows */}
-                  <div className="md:hidden border border-[#b7b09d] bg-[#f8f6f0] divide-y divide-[#d5cfc0]">
-                    {profile.side_effects.map((se, i) => (
-                      <div key={i} className="p-3.5 flex flex-col gap-1.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#57534a] font-medium">
-                            {se.category || 'General'}
-                          </span>
-                          <span className={`ed-tag ${
-                            se.severity === 'severe'
-                              ? 'ed-tag-crit'
-                              : se.severity === 'moderate'
-                              ? 'ed-tag-caut'
-                              : 'ed-tag-safe'
-                          }`}>
-                            {se.severity}
-                          </span>
+                  {/* Mobile Ruled Ledger Rows grouped by category */}
+                  <div className="md:hidden border border-[#b7b09d] bg-[#f8f6f0] divide-y divide-[#b7b09d]">
+                    {groupedSideEffects.map(([category, items]) => (
+                      <div key={`mob-${category}`} className="divide-y divide-[#d5cfc0]">
+                        <div className="px-3.5 py-2 bg-[#ece7d5] font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#1a1a18] font-semibold">
+                          {category}
                         </div>
-                        <h3 className="font-newsreader font-semibold text-[16px] text-[#1a1a18] leading-snug">
-                          {se.effect}
-                        </h3>
-                        <span className="font-ibm-mono text-[11px] text-[#57534a]">
-                          Frequency: {se.frequency_percentage || se.frequency}
-                        </span>
+                        {items.map((se, i) => (
+                          <div key={`mob-${category}-${se.effect}-${i}`} className="p-3.5 flex items-start justify-between gap-3">
+                            <div className="min-w-0">
+                              <h3 className="font-newsreader font-semibold text-[16px] text-[#1a1a18] leading-snug">
+                                {se.effect}
+                              </h3>
+                              <span className="font-ibm-mono text-[11px] text-[#57534a] block mt-0.5 tabular-nums">
+                                Frequency: {se.frequency_percentage || se.frequency}
+                              </span>
+                            </div>
+                            <span className={`ed-tag shrink-0 ${
+                              se.severity === 'severe'
+                                ? 'ed-tag-crit'
+                                : se.severity === 'moderate'
+                                ? 'ed-tag-caut'
+                                : 'ed-tag-safe'
+                            }`}>
+                              {se.severity}
+                            </span>
+                          </div>
+                        ))}
                       </div>
                     ))}
                   </div>

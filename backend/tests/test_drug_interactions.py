@@ -160,6 +160,39 @@ def test_stomach_guardian_ppi_mitigation():
 
     assert score_with_ppi < score_without_ppi
 
+
+def test_stomach_guardian_contributor_kinds_and_ledger_math():
+    """Every GI contributor must carry a kind ('base' | 'synergy') and reconcile to composite_gi_score."""
+    for drugs, expected_score in [
+        (["aspirin", "warfarin"], 92),
+        (["warfarin", "aspirin", "ibuprofen"], 100),
+    ]:
+        profiles = {d: get_or_build_medicine_profile(d) for d in drugs}
+        composite, _, contributors, _ = calculate_composite_gi_score(drugs, profiles)
+        assert composite == expected_score
+        assert all(c.get("kind") in ("base", "synergy") for c in contributors)
+
+        base_scores = [c["score_impact"] for c in contributors if c["kind"] == "base" and c["tier"] != "unknown"]
+        synergy_impacts = [c["score_impact"] for c in contributors if c["kind"] == "synergy"]
+        reconciled = min(100, (sum(base_scores) // len(base_scores)) + sum(synergy_impacts))
+        assert reconciled == composite
+
+        # Also verify the serialized /api/check response threads `kind` on every contributor.
+        resp = client.post(
+            "/api/check",
+            json={"medicines": drugs},
+            headers=get_auth_headers(),
+        )
+        assert resp.status_code == 200
+        payload = resp.json()
+        assert payload["composite_gi_score"] == expected_score
+        api_contributors = payload["composite_gi_contributors"]
+        assert len(api_contributors) == len(contributors)
+        assert all(c.get("kind") in ("base", "synergy") for c in api_contributors)
+        api_base = [c["score_impact"] for c in api_contributors if c["kind"] == "base" and c["tier"] != "unknown"]
+        api_synergy = [c["score_impact"] for c in api_contributors if c["kind"] == "synergy"]
+        assert min(100, (sum(api_base) // len(api_base)) + sum(api_synergy)) == payload["composite_gi_score"]
+
 # =============================================================================
 # 5. Side Effect Amplification Tests
 # =============================================================================
@@ -192,6 +225,41 @@ def test_food_conflict_and_timeline():
     assert len(conflicts) >= 1
     assert "empty stomach" in conflicts[0].conflict.lower()
     assert len(timeline) >= 3
+
+
+def test_schedule_gates_antibiotic_note_to_baskets_with_antibiotic():
+    """
+    Fix 2:
+    (a) Aspirin + Warfarin schedule must contain no mention of augmentin/antibiotic.
+    (b) A basket containing a twice-daily antibiotic (e.g. Augmentin) still receives the mid-day antibiotic note.
+    """
+    resp_no_abx = client.post(
+        "/api/check",
+        json={"medicines": ["Aspirin", "Warfarin"]},
+        headers=get_auth_headers(),
+    )
+    assert resp_no_abx.status_code == 200
+    timeline_no_abx = resp_no_abx.json()["daily_food_timeline"]
+    serialized_no_abx = " ".join(
+        f"{slot.get('title', '')} {slot.get('note', '')} {slot.get('medicine', '')}".lower()
+        for slot in timeline_no_abx
+    )
+    assert "augmentin" not in serialized_no_abx
+    assert "antibiotic" not in serialized_no_abx
+    assert "if taking" not in serialized_no_abx
+
+    resp_with_abx = client.post(
+        "/api/check",
+        json={"medicines": ["Paracetamol", "Augmentin"]},
+        headers=get_auth_headers(),
+    )
+    assert resp_with_abx.status_code == 200
+    timeline_with_abx = resp_with_abx.json()["daily_food_timeline"]
+    lunch_slots = [s for s in timeline_with_abx if "lunch" in (s.get("title") or "").lower()]
+    assert len(lunch_slots) == 1
+    assert "twice-daily antibiotic" in lunch_slots[0]["note"].lower()
+    assert "augmentin" in lunch_slots[0]["note"].lower()
+    assert "if taking" not in lunch_slots[0]["note"].lower()
 
 # =============================================================================
 # 7. Search Autocomplete Tests

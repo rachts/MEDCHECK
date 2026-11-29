@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMedicine } from '../context/MedicineContext';
 import { searchMedicines, checkMedicines } from '../lib/api';
+import { Disclaimer } from '../components/Disclaimer';
 import {
   ShieldCrossIcon,
   ShieldIcon,
@@ -424,7 +425,7 @@ export function Landing() {
         {/* 2. HERO */}
         <section className="ed-hero" aria-labelledby="hero-heading">
           <div className="ed-wrap ed-hero-grid">
-            <div>
+            <div className="ed-hero-main">
               <div className="ed-kicker ed-mono">
                 <DocumentIcon size={15} />
                 <span>Evidence-cited medication safety</span>
@@ -441,7 +442,7 @@ export function Landing() {
 
               <div className="ed-scan-wrap">
                 <form onSubmit={handleScanSubmit}>
-                  <label htmlFor="medInput" className="ed-scan-label ed-mono">
+                  <label htmlFor="medInput" className="ed-scan-label ed-meta">
                     Paste or type medicines (comma, semicolon, or line separated)
                   </label>
                   <div className="ed-scan-box">
@@ -578,7 +579,7 @@ export function Landing() {
                   </div>
                 )}
 
-                <p className="ed-scan-hint ed-mono" id="scanHint">
+                <p className="ed-scan-hint ed-meta" id="scanHint">
                   Free to run · No account · No card · Anonymous guest session
                 </p>
               </div>
@@ -672,8 +673,8 @@ export function Landing() {
               <button type="button" className="ed-text-link" onClick={handleRunExampleCase}>
                 Run this case in the dashboard
               </button>
-              <span className="ed-mono" style={{ color: 'var(--ink-muted)' }}>
-                Preset: Sarah&apos;s Demo (sarah-demo) · 2 Critical · 1 Caution · GI 100/100
+              <span className="ed-meta" style={{ color: 'var(--ink-muted)' }}>
+                Preset: Sarah&apos;s Demo (sarah-demo) · 2 Critical · 1 Caution
               </span>
             </div>
           </div>
@@ -733,16 +734,18 @@ export function Landing() {
 
                   <h3 className="ed-specimen-title">{currentTab.docketTitle}</h3>
 
-                  <table className="ed-specimen-table">
-                    <tbody>
-                      {currentTab.rows.map((r) => (
-                        <tr key={r.field}>
-                          <th scope="row">{r.field}</th>
-                          <td>{r.value}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                  <div className="ed-specimen-table-wrap">
+                    <table className="ed-specimen-table">
+                      <tbody>
+                        {currentTab.rows.map((r) => (
+                          <tr key={r.field}>
+                            <th scope="row">{r.field}</th>
+                            <td>{r.value}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
 
                   <p className="ed-specimen-foot">{currentTab.footerNote}</p>
                 </div>
@@ -761,12 +764,15 @@ export function Landing() {
             </div>
 
             <div className="ed-modes-grid">
-              <article className="ed-mode-sheet forest-top">
+              <article className="ed-mode-sheet forest-top ed-mode-primary">
                 <div className="ed-mode-head">
                   <span className="ed-mono" style={{ color: 'var(--forest)' }}>
                     Mode 01 · Hands-off
                   </span>
-                  <ShieldIcon size={18} />
+                  <div className="ed-mode-badges">
+                    <span className="ed-tag safe">Start here</span>
+                    <ShieldIcon size={18} />
+                  </div>
                 </div>
                 <h3>Guardian</h3>
                 <p className="ed-mode-lede">
@@ -890,15 +896,9 @@ export function Landing() {
         <section className="ed-final-section" aria-labelledby="final-heading">
           <div className="ed-wrap">
             <div className="ed-final-panel">
-              <div>
+              <div className="ed-final-content">
                 <div className="ed-mono">Ready to verify</div>
                 <h2 id="final-heading">Check your medicines against the label.</h2>
-                <p>
-                  Enter your prescriptions, over-the-counter pain relievers, or brand names to inspect interactions,
-                  Stomach Guardian score, and 24-hour timing in the Safety Dashboard.
-                </p>
-              </div>
-              <div>
                 <Link to="/app" className="ed-btn-parchment">
                   Check my medicines
                 </Link>
@@ -928,12 +928,7 @@ export function Landing() {
             </nav>
           </div>
 
-          <p className="ed-footer-disclaimer">
-            <strong>Clinical Safety Disclaimer:</strong> MEDCHECK provides informational clinical pharmacology data
-            synthesized from OpenFDA prescribing labels and verified pharmacological rules. It is not a substitute for
-            clinical judgment or individualized medical advice. Always consult your prescribing physician before altering
-            any drug regimen.
-          </p>
+          <Disclaimer variant="footer" />
 
           <p className="ed-footer-meta">
             MEDCHECK v2.0 · OpenFDA Prescribing Labels and Curated Pharmacological Rules

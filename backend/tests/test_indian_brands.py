@@ -132,7 +132,7 @@ def test_fdc_detection_and_warning():
     prof = get_or_build_medicine_profile("Combiflam")
     assert prof.is_fdc is True
     # Updated expectation: FDC warning now accurately reflects that all mapped constituents are analyzed
-    assert prof.fdc_warning == "Combination product — all mapped active ingredients analyzed."
+    assert prof.fdc_warning == "Combination product: all mapped active ingredients analyzed."
     assert "ibuprofen" in prof.fdc_ingredients
 
     # Telma H (Telmisartan + Hydrochlorothiazide)

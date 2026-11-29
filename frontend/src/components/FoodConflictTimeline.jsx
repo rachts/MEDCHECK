@@ -33,7 +33,7 @@ function FoodConflictTimelineBase() {
             <ClockIcon size={15} />
           </div>
           <div>
-            <h3 className="font-newsreader text-[17px] font-semibold text-[#1a1a18] leading-tight">
+            <h3 className="font-newsreader text-[18px] font-semibold text-[#1a1a18] leading-tight">
               Food &amp; Timing Schedule
             </h3>
             <p className="text-xs text-[#57534a] font-ibm-serif mt-0.5">
@@ -45,7 +45,7 @@ function FoodConflictTimelineBase() {
         <div className="flex items-center gap-2 flex-wrap">
           <label
             htmlFor="patient-wake-time"
-            className="font-ibm-mono text-[11px] text-[#57534a] font-medium uppercase tracking-[0.07em]"
+            className="font-ibm-mono text-[11px] text-[#57534a] font-medium"
           >
             I wake at
           </label>
@@ -55,7 +55,7 @@ function FoodConflictTimelineBase() {
             value={patientWakeTime}
             onChange={handleWakeTimeChange}
             disabled={loading}
-            className="bg-[#f8f6f0] border border-[#1a1a18] px-2.5 py-1 text-xs font-ibm-mono text-[#1a1a18] outline-none min-h-[32px] disabled:opacity-50"
+            className="bg-[#f8f6f0] border border-[#1a1a18] px-2.5 py-1 text-xs font-ibm-mono text-[#1a1a18] outline-none min-h-[44px] disabled:opacity-50"
             aria-label="Your usual wake-up time, used to anchor the medication schedule"
           />
 
@@ -116,22 +116,22 @@ function FoodConflictTimelineBase() {
             return (
               <div
                 key={`${slot.time}-${slot.action_type}-${idx}`}
-                className="grid grid-cols-[74px_1fr] items-start hover:bg-[#f0ede1] transition-colors"
+                className="grid grid-cols-[104px_1fr] items-stretch hover:bg-[#f0ede1] transition-colors"
               >
-                <div className="p-3 border-r border-[#d5cfc0] flex items-center justify-end gap-2 h-full bg-[#f0ede1]">
-                  <span className="font-ibm-mono text-xs font-medium text-[#1a1a18] tabular-nums">
+                <div className="p-3 border-r border-[#d5cfc0] flex items-baseline justify-end gap-2 bg-[#f0ede1]">
+                  <span className="font-ibm-mono text-xs leading-5 font-medium text-[#1a1a18] whitespace-nowrap tabular-nums">
                     {slot.time}
                   </span>
                   <span
-                    className="w-2 h-2 shrink-0"
+                    className="w-2 h-2 shrink-0 self-start mt-[6px]"
                     style={{ backgroundColor: markerColor }}
                     aria-hidden="true"
                   />
                 </div>
 
                 <div className="p-3">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className={`text-sm font-ibm-serif ${isMeal ? 'text-[#57534a] font-normal' : 'text-[#1a1a18] font-semibold'}`}>
+                  <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                    <span className={`text-sm leading-5 font-ibm-serif ${isMeal ? 'text-[#57534a] font-normal' : 'text-[#1a1a18] font-semibold'}`}>
                       {slot.title}
                     </span>
                     {slot.action_type !== 'meal' && (

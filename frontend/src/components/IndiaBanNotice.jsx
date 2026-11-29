@@ -20,7 +20,7 @@ export function IndiaBanNotice({ info, className = '' }) {
           <WarningIcon size={14} />
         </div>
         <div className="space-y-1 min-w-0 flex-1">
-          <span className="font-ibm-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8b2500] block">
+          <span className="font-ibm-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8b2500] block">
             CDSCO · GOVERNMENT OF INDIA
           </span>
           <h3 className="font-newsreader text-[18px] font-semibold text-[#8b2500] leading-snug">
@@ -29,7 +29,7 @@ export function IndiaBanNotice({ info, className = '' }) {
           <p className="text-xs sm:text-[13px] text-[#1a1a18] leading-relaxed">
             {info.message}
           </p>
-          <p className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] pt-0.5 break-words">
+          <p className="font-ibm-mono text-[11px] text-[#57534a] pt-0.5 break-words">
             Official entry: {info.entry_name}
             {info.notification ? ` · ${info.notification}` : ''}
             {' · '}Source: CDSCO Data Bank

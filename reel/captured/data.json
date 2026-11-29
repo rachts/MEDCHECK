@@ -1,0 +1,1565 @@
+{
+  "check_3": {
+    "medicines": [
+      "warfarin",
+      "aspirin",
+      "ibuprofen"
+    ],
+    "interactions": [
+      {
+        "drug_a": "warfarin",
+        "drug_b": "aspirin",
+        "severity": "high",
+        "explanation": "Concurrent use of Warfarin and Aspirin creates a dangerous synergistic hemorrhagic risk by combining anticoagulant factor depletion with irreversible platelet inhibition.",
+        "mechanism": "Warfarin inhibits Vitamin K clotting factors while Aspirin irreversibly inhibits platelet COX-1 thromboxane A2, leading to dual-pathway breakdown of normal hemostasis.",
+        "clinical_impact": "Substantially increases major gastrointestinal bleeding, intracranial hemorrhage, and occult microvascular blood loss.",
+        "stomach_impact": "Aspirin induces direct gastric mucosal erosion; any ulceration will bleed severely under warfarin anticoagulation.",
+        "food_consideration": "Strictly avoid alcohol. Maintain consistent dietary Vitamin K intake.",
+        "action_guidance": "Requires strict physician oversight, precise INR monitoring, and potential PPI gastro-protection.",
+        "evidence_source": "FDA Black Box Warning & CHEST Antithrombotic Guidelines",
+        "confidence": "established",
+        "last_reviewed": "2026-08-23"
+      },
+      {
+        "drug_a": "warfarin",
+        "drug_b": "ibuprofen",
+        "severity": "high",
+        "explanation": "Concurrent use of Warfarin and Ibuprofen creates a severe risk of major gastrointestinal hemorrhage and acute INR destabilization.",
+        "mechanism": "Ibuprofen competitively displaces Warfarin from plasma protein binding sites, inhibits CYP2C9 metabolism, and causes reversible platelet dysfunction combined with gastric mucosal erosion.",
+        "clinical_impact": "Multiplies gastrointestinal bleeding events 3- to 5-fold and causes acute spikes in prothrombin time (INR).",
+        "stomach_impact": "High ulcer and mucosal bleeding hazard.",
+        "food_consideration": "Take with meals if unavoidable; avoid alcohol completely.",
+        "action_guidance": "Substitute Ibuprofen with Paracetamol (under 2g/day) or consult physician for alternative analgesics.",
+        "evidence_source": "FDA Black Box Warning & Lexicomp Drug Interactions",
+        "confidence": "established",
+        "last_reviewed": "2026-08-23"
+      },
+      {
+        "drug_a": "aspirin",
+        "drug_b": "ibuprofen",
+        "severity": "moderate",
+        "explanation": "Ibuprofen competitively interferes with the irreversible antiplatelet cardioprotective effect of low-dose Aspirin, and compounds gastric irritation.",
+        "mechanism": "Ibuprofen reversibly binds to the COX-1 catalytic channel, sterically hindering Aspirin from acetylating Serine 529 on platelet COX-1.",
+        "clinical_impact": "Diminishes Aspirin's cardioprotective efficacy and increases cumulative gastric ulceration risk.",
+        "stomach_impact": "Additive mucosal stress from dual NSAID COX-1 inhibition.",
+        "food_consideration": "Take with meals.",
+        "action_guidance": "Dose Timing Rule: Take immediate-release Ibuprofen at least 8 hours before or at least 30 minutes after low-dose Aspirin.",
+        "evidence_source": "FDA Drug Safety Communication & Circulation Journal",
+        "confidence": "established",
+        "last_reviewed": "2026-08-23"
+      }
+    ],
+    "safe": false,
+    "summary": "Identified 3 potential interactions across 3 analyzed pairs.",
+    "analyzed_pairs_count": 3,
+    "composite_gi_score": 100,
+    "composite_gi_tier": "high",
+    "composite_gi_contributors": [
+      {
+        "drug": "Warfarin",
+        "score_impact": 50,
+        "tier": "moderate",
+        "mechanism_short": "Metabolic / Mild GI burden",
+        "kind": "base"
+      },
+      {
+        "drug": "Aspirin",
+        "score_impact": 75,
+        "tier": "high",
+        "mechanism_short": "Direct stomach lining damage & COX inhibition",
+        "kind": "base"
+      },
+      {
+        "drug": "Ibuprofen",
+        "score_impact": 85,
+        "tier": "high",
+        "mechanism_short": "Direct stomach lining damage & COX inhibition",
+        "kind": "base"
+      },
+      {
+        "drug": "Dual NSAID Compounding Penalty",
+        "score_impact": 25,
+        "tier": "high",
+        "mechanism_short": "Simultaneous inhibition of gastroprotective COX-1 prostaglandins multiplies ulcer risk",
+        "kind": "synergy"
+      },
+      {
+        "drug": "Anticoagulant + NSAID Synergistic Bleeding Hazard",
+        "score_impact": 30,
+        "tier": "high",
+        "mechanism_short": "Breakdown of clotting and the stomach lining's defences multiplies major upper stomach bleeding events 3 to 5 times",
+        "kind": "synergy"
+      }
+    ],
+    "composite_gi_recommendations": [
+      "Critical Anticoagulant + NSAID combination: consult prescriber immediately regarding PPI gastro-protection or alternative analgesics.",
+      "Administer NSAID medications with meals or a glass of milk to buffer gastric acid.",
+      "Dual NSAID regimen detected: discuss co-prescribing a gastroprotective agent (PPI) with your physician."
+    ],
+    "food_conflicts": [],
+    "daily_food_timeline": [
+      {
+        "time": "8:00 AM",
+        "title": "Breakfast Meal Window",
+        "medicine": "Aspirin, Ibuprofen",
+        "action_type": "meal",
+        "icon": "utensils",
+        "note": "Substantial meal buffers stomach acid. Administer Aspirin, Ibuprofen with meal."
+      },
+      {
+        "time": "1:00 PM",
+        "title": "Lunch Meal Window",
+        "medicine": null,
+        "action_type": "meal",
+        "icon": "utensils",
+        "note": "Mid-day meal window; maintain steady hydration between scheduled doses."
+      },
+      {
+        "time": "7:00 PM",
+        "title": "Dinner Meal & Evening Dosing",
+        "medicine": "Warfarin",
+        "action_type": "med_with_food",
+        "icon": "utensils",
+        "note": "Take Warfarin with dinner to maximize tolerance and maintain stable overnight levels."
+      },
+      {
+        "time": "10:00 PM",
+        "title": "Bedtime Review",
+        "medicine": null,
+        "action_type": "bedtime_med",
+        "icon": "moon",
+        "note": "Ensure at least 30 minutes of upright posture after taking any final pills before lying down."
+      }
+    ],
+    "aggregated_side_effects": [
+      {
+        "effect": "Compounded Bleeding & Hemorrhage Risk",
+        "sources": [
+          "Warfarin",
+          "Aspirin",
+          "Ibuprofen"
+        ],
+        "severity": "severe",
+        "amplified": true,
+        "clinical_note": "Multiple antiplatelet/anticoagulant agents (Warfarin, Aspirin, Ibuprofen) compound microvascular and major bleeding hazards."
+      },
+      {
+        "effect": "Combined stomach stress",
+        "sources": [
+          "Aspirin",
+          "Ibuprofen"
+        ],
+        "severity": "moderate",
+        "amplified": true,
+        "clinical_note": "Multiple gastrointestinal irritants (Aspirin, Ibuprofen) increase dyspepsia, nausea, and ulcer risk."
+      }
+    ],
+    "profiles": {
+      "warfarin": {
+        "name": "Warfarin",
+        "generic_name": "warfarin",
+        "brand_names": [
+          "Coumadin",
+          "Jantoven"
+        ],
+        "category": "Vitamin K Antagonist Anticoagulant",
+        "drug_type": "prescription",
+        "dosage_forms": [
+          "Oral Tablet 1mg/2mg/2.5mg/3mg/4mg/5mg/6mg/7.5mg/10mg"
+        ],
+        "description": "Potent oral anticoagulant that inhibits vitamin K epoxide reductase, depleting clotting factors II, VII, IX, and X. Requires precise INR monitoring.",
+        "side_effects": [
+          {
+            "effect": "Minor Bleeding (Gums, Nosebleeds, Bruising)",
+            "frequency": "very_common",
+            "frequency_percentage": ">10%",
+            "severity": "moderate",
+            "category": "Hematologic",
+            "is_amplified": false
+          },
+          {
+            "effect": "Major Hemorrhagic Events",
+            "frequency": "uncommon",
+            "frequency_percentage": "0.1-1%",
+            "severity": "severe",
+            "category": "Hematologic",
+            "is_amplified": false
+          },
+          {
+            "effect": "Nausea & Abdominal Pain",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Skin Necrosis / Purple Toes Syndrome",
+            "frequency": "rare",
+            "frequency_percentage": "<0.1%",
+            "severity": "severe",
+            "category": "Dermatologic",
+            "is_amplified": false
+          }
+        ],
+        "food_interactions": [
+          {
+            "type": "avoid_alcohol",
+            "title": "Consistent Vitamin K Intake & Strict Alcohol Avoidance",
+            "description": "Large changes in dietary Vitamin K (spinach, kale, broccoli) counteract Warfarin. Acute alcohol binge raises INR dangerously.",
+            "severity": "critical",
+            "icon": "wine"
+          },
+          {
+            "type": "avoid_cranberry",
+            "title": "Avoid Cranberry Juice & St. John's Wort",
+            "description": "Cranberry inhibits CYP2C9 and potentiates Warfarin bleeding; St. John's Wort induces CYP enzymes and decreases efficacy.",
+            "severity": "warning",
+            "icon": "citrus"
+          }
+        ],
+        "gi_profile": {
+          "stomach_health_score": 50,
+          "risk_tier": "moderate",
+          "nausea_risk": "low",
+          "ulcer_risk": "low",
+          "bleeding_risk": "high",
+          "reflux_aggravation": false,
+          "constipation_diarrhea": "none",
+          "recommendations": [
+            "Does not directly erode gastric mucosa, but any preexisting ulcer will bleed profusely.",
+            "Avoid co-administration with OTC NSAIDs (Advil, Aleve, Aspirin) without physician oversight."
+          ]
+        },
+        "lifestyle_warnings": [
+          "Regular INR blood tests required.",
+          "Wear a medical alert bracelet indicating anticoagulant therapy."
+        ],
+        "data_source": "curated_kb",
+        "disclaimer": null,
+        "is_fdc": false,
+        "fdc_warning": null,
+        "fdc_ingredients": [],
+        "india_ban": null
+      },
+      "aspirin": {
+        "name": "Aspirin",
+        "generic_name": "aspirin",
+        "brand_names": [
+          "Bayer",
+          "Ecotrin",
+          "Disprin",
+          "Bufferin",
+          "Ecosprin",
+          "Loprin"
+        ],
+        "category": "Salicylate NSAID & Antiplatelet Agent",
+        "drug_type": "otc",
+        "dosage_forms": [
+          "Baby Aspirin 81mg (Enteric Coated)",
+          "Adult Tablet 325mg/500mg"
+        ],
+        "description": "Irreversible platelet COX-1 inhibitor used for cardiovascular protection, stroke prevention, pain relief, and acute myocardial infarction management.",
+        "side_effects": [
+          {
+            "effect": "Gastric Irritation & Heartburn",
+            "frequency": "very_common",
+            "frequency_percentage": ">10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Prolonged Bleeding Time & Easy Bruising",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "moderate",
+            "category": "Hematologic",
+            "is_amplified": false
+          },
+          {
+            "effect": "Tinnitus (Ringing in Ears at High Doses)",
+            "frequency": "uncommon",
+            "frequency_percentage": "0.1-1%",
+            "severity": "moderate",
+            "category": "Auditory",
+            "is_amplified": false
+          },
+          {
+            "effect": "Gastrointestinal Hemorrhage",
+            "frequency": "rare",
+            "frequency_percentage": "<0.1%",
+            "severity": "severe",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          }
+        ],
+        "food_interactions": [
+          {
+            "type": "take_with_food",
+            "title": "Take with Food and Full Glass of Water",
+            "description": "Reduces localized esophageal and gastric mucosal irritation.",
+            "severity": "recommended",
+            "icon": "utensils"
+          },
+          {
+            "type": "avoid_alcohol",
+            "title": "Avoid Heavy Alcohol Intake",
+            "description": "Combined use significantly increases the incidence of severe upper gastrointestinal hemorrhage.",
+            "severity": "critical",
+            "icon": "wine"
+          }
+        ],
+        "gi_profile": {
+          "stomach_health_score": 75,
+          "risk_tier": "high",
+          "nausea_risk": "low",
+          "ulcer_risk": "high",
+          "bleeding_risk": "high",
+          "reflux_aggravation": true,
+          "constipation_diarrhea": "none",
+          "recommendations": [
+            "Take with a full glass of water and sit upright for 15-30 minutes.",
+            "Enteric-coated formulations (e.g. Ecotrin) protect stomach lining.",
+            "Do not discontinue cardioprotective baby aspirin without doctor guidance."
+          ]
+        },
+        "lifestyle_warnings": [
+          "Inform dentists and surgeons of aspirin use prior to procedures.",
+          "Do not give to children or teenagers recovering from viral infections (Reye's syndrome risk)."
+        ],
+        "data_source": "curated_kb",
+        "disclaimer": null,
+        "is_fdc": false,
+        "fdc_warning": null,
+        "fdc_ingredients": [],
+        "india_ban": null
+      },
+      "ibuprofen": {
+        "name": "Ibuprofen",
+        "generic_name": "ibuprofen",
+        "brand_names": [
+          "Advil",
+          "Motrin",
+          "Nurofen",
+          "Combiflam",
+          "Brufen"
+        ],
+        "category": "NSAID (Non-Steroidal Anti-Inflammatory Drug)",
+        "drug_type": "otc",
+        "dosage_forms": [
+          "Oral Tablet 200mg/400mg",
+          "Oral Capsule",
+          "Liquid Gel"
+        ],
+        "description": "Nonsteroidal anti-inflammatory drug (NSAID) that inhibits COX-1 and COX-2 enzymes to relieve pain, reduce fever, and alleviate inflammation. Chronic or high-dose use carries gastric mucosal and renal risks.",
+        "side_effects": [
+          {
+            "effect": "Dyspepsia / Stomach Upset",
+            "frequency": "very_common",
+            "frequency_percentage": ">10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Nausea & Abdominal Cramps",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Dizziness & Headache",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Neurological",
+            "is_amplified": false
+          },
+          {
+            "effect": "Fluid Retention & Mild Edema",
+            "frequency": "uncommon",
+            "frequency_percentage": "0.1-1%",
+            "severity": "moderate",
+            "category": "Cardiovascular",
+            "is_amplified": false
+          },
+          {
+            "effect": "Gastric Mucosal Ulceration & Occult Bleeding",
+            "frequency": "rare",
+            "frequency_percentage": "<0.1%",
+            "severity": "severe",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          }
+        ],
+        "food_interactions": [
+          {
+            "type": "take_with_food",
+            "title": "Always Administer with Food or Milk",
+            "description": "Food slows mucosal absorption kinetics and buffers stomach acid, dramatically reducing acute gastric irritation.",
+            "severity": "recommended",
+            "icon": "utensils"
+          },
+          {
+            "type": "avoid_alcohol",
+            "title": "Avoid or Strictly Limit Alcohol",
+            "description": "Alcohol exponentially amplifies gastric mucosal erosion and microvascular bleeding risk when paired with NSAIDs.",
+            "severity": "critical",
+            "icon": "wine"
+          }
+        ],
+        "gi_profile": {
+          "stomach_health_score": 85,
+          "risk_tier": "high",
+          "nausea_risk": "moderate",
+          "ulcer_risk": "high",
+          "bleeding_risk": "moderate",
+          "reflux_aggravation": true,
+          "constipation_diarrhea": "diarrhea",
+          "recommendations": [
+            "Take with a full meal or glass of milk.",
+            "Do not exceed 1200mg/day for OTC use without physician supervision.",
+            "If taken with daily Aspirin, take Ibuprofen at least 8 hours before or 30 minutes after Aspirin."
+          ]
+        },
+        "lifestyle_warnings": [
+          "Maintain optimal hydration to protect renal perfusion.",
+          "Avoid concurrent use of other OTC pain relievers (Naproxen, Aspirin) without consult."
+        ],
+        "data_source": "curated_kb",
+        "disclaimer": null,
+        "is_fdc": false,
+        "fdc_warning": null,
+        "fdc_ingredients": [],
+        "india_ban": null
+      }
+    },
+    "limited_data_warnings": [],
+    "analysis_coverage": "full",
+    "verified_medicines_count": 3,
+    "total_medicines_count": 3,
+    "india_ban_alerts": []
+  },
+  "check_4": {
+    "medicines": [
+      "dolo 650",
+      "ecosprin 75",
+      "telma 40",
+      "glycomet 500"
+    ],
+    "interactions": [],
+    "safe": true,
+    "summary": "No known interactions detected between the selected medicines in verified clinical databases.",
+    "analyzed_pairs_count": 6,
+    "composite_gi_score": 47,
+    "composite_gi_tier": "moderate",
+    "composite_gi_contributors": [
+      {
+        "drug": "Dolo 650",
+        "score_impact": 10,
+        "tier": "gentle",
+        "mechanism_short": "Gentle on the stomach",
+        "kind": "base"
+      },
+      {
+        "drug": "Ecosprin 75",
+        "score_impact": 75,
+        "tier": "high",
+        "mechanism_short": "Direct stomach lining damage & COX inhibition",
+        "kind": "base"
+      },
+      {
+        "drug": "Telma 40",
+        "score_impact": 45,
+        "tier": "moderate",
+        "mechanism_short": "Metabolic / Mild GI burden",
+        "kind": "base"
+      },
+      {
+        "drug": "Glycomet 500",
+        "score_impact": 60,
+        "tier": "moderate",
+        "mechanism_short": "Metabolic / Mild GI burden",
+        "kind": "base"
+      }
+    ],
+    "composite_gi_recommendations": [
+      "Administer NSAID medications with meals or a glass of milk to buffer gastric acid."
+    ],
+    "food_conflicts": [],
+    "daily_food_timeline": [
+      {
+        "time": "8:00 AM",
+        "title": "Breakfast Meal Window",
+        "medicine": "Ecosprin 75",
+        "action_type": "meal",
+        "icon": "utensils",
+        "note": "Substantial meal buffers stomach acid. Administer Ecosprin 75 with meal."
+      },
+      {
+        "time": "1:00 PM",
+        "title": "Lunch Meal Window",
+        "medicine": null,
+        "action_type": "meal",
+        "icon": "utensils",
+        "note": "Mid-day meal window; maintain steady hydration between scheduled doses."
+      },
+      {
+        "time": "7:00 PM",
+        "title": "Dinner Meal & Evening Dosing",
+        "medicine": "Glycomet 500",
+        "action_type": "med_with_food",
+        "icon": "utensils",
+        "note": "Take Glycomet 500 with dinner to maximize tolerance and maintain stable overnight levels."
+      },
+      {
+        "time": "10:00 PM",
+        "title": "Bedtime Review",
+        "medicine": null,
+        "action_type": "bedtime_med",
+        "icon": "moon",
+        "note": "Ensure at least 30 minutes of upright posture after taking any final pills before lying down."
+      }
+    ],
+    "aggregated_side_effects": [
+      {
+        "effect": "Combined stomach stress",
+        "sources": [
+          "Ecosprin 75",
+          "Glycomet 500"
+        ],
+        "severity": "moderate",
+        "amplified": true,
+        "clinical_note": "Multiple gastrointestinal irritants (Ecosprin 75, Glycomet 500) increase dyspepsia, nausea, and ulcer risk."
+      }
+    ],
+    "profiles": {
+      "dolo 650": {
+        "name": "Paracetamol (Acetaminophen)",
+        "generic_name": "paracetamol",
+        "brand_names": [
+          "Tylenol",
+          "Panadol",
+          "Calpol",
+          "Dolo 650",
+          "Dolo",
+          "Crocin",
+          "Pacimol",
+          "Mapap"
+        ],
+        "category": "Central Analgesic & Antipyretic",
+        "drug_type": "otc",
+        "dosage_forms": [
+          "Oral Tablet 325mg/500mg/650mg ER",
+          "Liquid Suspension"
+        ],
+        "description": "First-line analgesic and antipyretic agent acting primarily centrally in the CNS. Unlike NSAIDs, it does not inhibit peripheral COX enzymes, sparing gastric mucosa and platelet function.",
+        "side_effects": [
+          {
+            "effect": "Nausea & Mild Upset",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Rash & Urticaria",
+            "frequency": "uncommon",
+            "frequency_percentage": "0.1-1%",
+            "severity": "mild",
+            "category": "Dermatologic",
+            "is_amplified": false
+          },
+          {
+            "effect": "Hepatotoxicity & Acute Liver Failure (Overdose)",
+            "frequency": "rare",
+            "frequency_percentage": "<0.1%",
+            "severity": "severe",
+            "category": "Hepatic",
+            "is_amplified": false
+          }
+        ],
+        "food_interactions": [
+          {
+            "type": "avoid_alcohol",
+            "title": "Avoid Chronic Alcohol Consumption",
+            "description": "Chronic alcohol induces CYP2E1, converting paracetamol into the toxic metabolite NAPQI, accelerating liver damage.",
+            "severity": "critical",
+            "icon": "wine"
+          }
+        ],
+        "gi_profile": {
+          "stomach_health_score": 10,
+          "risk_tier": "gentle",
+          "nausea_risk": "low",
+          "ulcer_risk": "low",
+          "bleeding_risk": "none",
+          "reflux_aggravation": false,
+          "constipation_diarrhea": "none",
+          "recommendations": [
+            "Gentle on the stomach; can be taken with or without food.",
+            "Preferred analgesic for patients with peptic ulcers or GERD.",
+            "Never exceed 4,000mg/24hr (or 2,000mg in elderly/liver disease) to avoid hepatotoxicity."
+          ]
+        },
+        "lifestyle_warnings": [
+          "Check all multi-symptom cold/flu medications for hidden acetaminophen content."
+        ],
+        "data_source": "curated_kb",
+        "disclaimer": null,
+        "is_fdc": false,
+        "fdc_warning": null,
+        "fdc_ingredients": [],
+        "india_ban": null
+      },
+      "ecosprin 75": {
+        "name": "Aspirin",
+        "generic_name": "aspirin",
+        "brand_names": [
+          "Bayer",
+          "Ecotrin",
+          "Disprin",
+          "Bufferin",
+          "Ecosprin",
+          "Loprin"
+        ],
+        "category": "Salicylate NSAID & Antiplatelet Agent",
+        "drug_type": "otc",
+        "dosage_forms": [
+          "Baby Aspirin 81mg (Enteric Coated)",
+          "Adult Tablet 325mg/500mg"
+        ],
+        "description": "Irreversible platelet COX-1 inhibitor used for cardiovascular protection, stroke prevention, pain relief, and acute myocardial infarction management.",
+        "side_effects": [
+          {
+            "effect": "Gastric Irritation & Heartburn",
+            "frequency": "very_common",
+            "frequency_percentage": ">10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Prolonged Bleeding Time & Easy Bruising",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "moderate",
+            "category": "Hematologic",
+            "is_amplified": false
+          },
+          {
+            "effect": "Tinnitus (Ringing in Ears at High Doses)",
+            "frequency": "uncommon",
+            "frequency_percentage": "0.1-1%",
+            "severity": "moderate",
+            "category": "Auditory",
+            "is_amplified": false
+          },
+          {
+            "effect": "Gastrointestinal Hemorrhage",
+            "frequency": "rare",
+            "frequency_percentage": "<0.1%",
+            "severity": "severe",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          }
+        ],
+        "food_interactions": [
+          {
+            "type": "take_with_food",
+            "title": "Take with Food and Full Glass of Water",
+            "description": "Reduces localized esophageal and gastric mucosal irritation.",
+            "severity": "recommended",
+            "icon": "utensils"
+          },
+          {
+            "type": "avoid_alcohol",
+            "title": "Avoid Heavy Alcohol Intake",
+            "description": "Combined use significantly increases the incidence of severe upper gastrointestinal hemorrhage.",
+            "severity": "critical",
+            "icon": "wine"
+          }
+        ],
+        "gi_profile": {
+          "stomach_health_score": 75,
+          "risk_tier": "high",
+          "nausea_risk": "low",
+          "ulcer_risk": "high",
+          "bleeding_risk": "high",
+          "reflux_aggravation": true,
+          "constipation_diarrhea": "none",
+          "recommendations": [
+            "Take with a full glass of water and sit upright for 15-30 minutes.",
+            "Enteric-coated formulations (e.g. Ecotrin) protect stomach lining.",
+            "Do not discontinue cardioprotective baby aspirin without doctor guidance."
+          ]
+        },
+        "lifestyle_warnings": [
+          "Inform dentists and surgeons of aspirin use prior to procedures.",
+          "Do not give to children or teenagers recovering from viral infections (Reye's syndrome risk)."
+        ],
+        "data_source": "curated_kb",
+        "disclaimer": null,
+        "is_fdc": false,
+        "fdc_warning": null,
+        "fdc_ingredients": [],
+        "india_ban": null
+      },
+      "telma 40": {
+        "name": "Telma 40",
+        "generic_name": "telmisartan",
+        "brand_names": [
+          "telmisartan"
+        ],
+        "category": "Prescription Drug",
+        "drug_type": "prescription",
+        "dosage_forms": [
+          "Oral Formulation",
+          "Tablet"
+        ],
+        "description": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue telmisartan as soon as possible [see Warnings and Precautions (5.1) and Use in Specific Populations (8.1) ]. Drugs that act directly on the renin-angiotensin system can cause injury and death to the developing fetus [see Warnings and Pr...",
+        "side_effects": [
+          {
+            "effect": "Gastric Irritation & Dyspepsia",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Drowsiness & Dizziness",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Neurologic",
+            "is_amplified": false
+          },
+          {
+            "effect": "Nausea & Vomiting",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Hepatic Transaminase Elevation",
+            "frequency": "uncommon",
+            "frequency_percentage": "0.1-1%",
+            "severity": "moderate",
+            "category": "Hepatic",
+            "is_amplified": false
+          },
+          {
+            "effect": "Allergic Skin Rash / Pruritus",
+            "frequency": "uncommon",
+            "frequency_percentage": "0.1-1%",
+            "severity": "mild",
+            "category": "Dermatologic",
+            "is_amplified": false
+          }
+        ],
+        "food_interactions": [
+          {
+            "type": "hydration",
+            "title": "Take with Water",
+            "description": "Take with a full 8 oz glass of water as directed by prescribing label.",
+            "severity": "recommended",
+            "icon": "glass"
+          }
+        ],
+        "gi_profile": {
+          "stomach_health_score": 45,
+          "risk_tier": "moderate",
+          "nausea_risk": "moderate",
+          "ulcer_risk": "moderate",
+          "bleeding_risk": "none",
+          "reflux_aggravation": false,
+          "constipation_diarrhea": "none",
+          "recommendations": [
+            "Follow prescribing leaflet and consult pharmacist for personalized administration advice."
+          ]
+        },
+        "lifestyle_warnings": [
+          "Adhere to standard storage and dosage schedule guidelines."
+        ],
+        "data_source": "openfda_live",
+        "disclaimer": null,
+        "is_fdc": false,
+        "fdc_warning": null,
+        "fdc_ingredients": [],
+        "india_ban": null
+      },
+      "glycomet 500": {
+        "name": "Metformin",
+        "generic_name": "metformin",
+        "brand_names": [
+          "Glucophage",
+          "Glycomet",
+          "Gemer",
+          "Fortamet",
+          "Glumetza"
+        ],
+        "category": "Biguanide Oral Antidiabetic",
+        "drug_type": "prescription",
+        "dosage_forms": [
+          "Oral Tablet 500mg/850mg/1000mg",
+          "Extended Release (ER)"
+        ],
+        "description": "First-line oral antihyperglycemic medication that decreases hepatic glucose production and increases peripheral insulin sensitivity.",
+        "side_effects": [
+          {
+            "effect": "Diarrhea & Abdominal Cramping",
+            "frequency": "very_common",
+            "frequency_percentage": ">10%",
+            "severity": "moderate",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Nausea, Vomiting & Flatulence",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Metallic Taste in Mouth",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Neurological",
+            "is_amplified": false
+          },
+          {
+            "effect": "Lactic Acidosis",
+            "frequency": "rare",
+            "frequency_percentage": "<0.1%",
+            "severity": "severe",
+            "category": "Metabolic",
+            "is_amplified": false
+          }
+        ],
+        "food_interactions": [
+          {
+            "type": "take_with_food",
+            "title": "Always Take With or Immediately After Meals",
+            "description": "Food significantly blunts the common gastrointestinal side effects (nausea, osmotic diarrhea, cramps).",
+            "severity": "critical",
+            "icon": "utensils"
+          },
+          {
+            "type": "avoid_alcohol",
+            "title": "Avoid Excessive Alcohol Intake",
+            "description": "Alcohol potentiates metformin's effect on lactate metabolism, dramatically increasing fatal lactic acidosis risk.",
+            "severity": "critical",
+            "icon": "wine"
+          }
+        ],
+        "gi_profile": {
+          "stomach_health_score": 60,
+          "risk_tier": "moderate",
+          "nausea_risk": "high",
+          "ulcer_risk": "low",
+          "bleeding_risk": "none",
+          "reflux_aggravation": false,
+          "constipation_diarrhea": "diarrhea",
+          "recommendations": [
+            "Start with low doses and titrate gradually with physician guidance.",
+            "Take with the largest meal of the day.",
+            "Extended-release (ER) formulations greatly reduce diarrhea."
+          ]
+        },
+        "lifestyle_warnings": [
+          "Withhold metformin prior to iodinated radiocontrast imaging procedures."
+        ],
+        "data_source": "curated_kb",
+        "disclaimer": null,
+        "is_fdc": false,
+        "fdc_warning": null,
+        "fdc_ingredients": [],
+        "india_ban": null
+      }
+    },
+    "limited_data_warnings": [],
+    "analysis_coverage": "full",
+    "verified_medicines_count": 4,
+    "total_medicines_count": 4,
+    "india_ban_alerts": []
+  },
+  "check_5": {
+    "medicines": [
+      "dolo 650",
+      "ecosprin 75",
+      "telma 40",
+      "glycomet 500",
+      "warfarin"
+    ],
+    "interactions": [
+      {
+        "drug_a": "dolo 650",
+        "drug_b": "warfarin",
+        "severity": "moderate",
+        "explanation": "Chronic or high-dose Paracetamol (>2g/day for multiple days) elevates the International Normalized Ratio (INR) in patients on Warfarin.",
+        "mechanism": "Paracetamol metabolite NAPQI inhibits the gamma-glutamyl carboxylase cycle in vitamin K synthesis and decreases clotting factor production.",
+        "clinical_impact": "Increased bleeding tendency and unpredictable prothrombin time.",
+        "stomach_impact": "Gentle mucosal profile compared to NSAIDs.",
+        "food_consideration": "Avoid alcohol.",
+        "action_guidance": "Paracetamol remains the preferred mild analgesic over NSAIDs, but limit intake to <=2,000mg/day and check INR weekly if used regularly.",
+        "evidence_source": "CHEST Anticoagulation Guidelines & Pharmacotherapy Review",
+        "confidence": "established",
+        "last_reviewed": "2026-08-23"
+      },
+      {
+        "drug_a": "ecosprin 75",
+        "drug_b": "warfarin",
+        "severity": "high",
+        "explanation": "Concurrent use of Warfarin and Aspirin creates a dangerous synergistic hemorrhagic risk by combining anticoagulant factor depletion with irreversible platelet inhibition.",
+        "mechanism": "Warfarin inhibits Vitamin K clotting factors while Aspirin irreversibly inhibits platelet COX-1 thromboxane A2, leading to dual-pathway breakdown of normal hemostasis.",
+        "clinical_impact": "Substantially increases major gastrointestinal bleeding, intracranial hemorrhage, and occult microvascular blood loss.",
+        "stomach_impact": "Aspirin induces direct gastric mucosal erosion; any ulceration will bleed severely under warfarin anticoagulation.",
+        "food_consideration": "Strictly avoid alcohol. Maintain consistent dietary Vitamin K intake.",
+        "action_guidance": "Requires strict physician oversight, precise INR monitoring, and potential PPI gastro-protection.",
+        "evidence_source": "FDA Black Box Warning & CHEST Antithrombotic Guidelines",
+        "confidence": "established",
+        "last_reviewed": "2026-08-23"
+      }
+    ],
+    "safe": false,
+    "summary": "Identified 2 potential interactions across 10 analyzed pairs.",
+    "analyzed_pairs_count": 10,
+    "composite_gi_score": 78,
+    "composite_gi_tier": "high",
+    "composite_gi_contributors": [
+      {
+        "drug": "Dolo 650",
+        "score_impact": 10,
+        "tier": "gentle",
+        "mechanism_short": "Gentle on the stomach",
+        "kind": "base"
+      },
+      {
+        "drug": "Ecosprin 75",
+        "score_impact": 75,
+        "tier": "high",
+        "mechanism_short": "Direct stomach lining damage & COX inhibition",
+        "kind": "base"
+      },
+      {
+        "drug": "Telma 40",
+        "score_impact": 45,
+        "tier": "moderate",
+        "mechanism_short": "Metabolic / Mild GI burden",
+        "kind": "base"
+      },
+      {
+        "drug": "Glycomet 500",
+        "score_impact": 60,
+        "tier": "moderate",
+        "mechanism_short": "Metabolic / Mild GI burden",
+        "kind": "base"
+      },
+      {
+        "drug": "Warfarin",
+        "score_impact": 50,
+        "tier": "moderate",
+        "mechanism_short": "Metabolic / Mild GI burden",
+        "kind": "base"
+      },
+      {
+        "drug": "Anticoagulant + NSAID Synergistic Bleeding Hazard",
+        "score_impact": 30,
+        "tier": "high",
+        "mechanism_short": "Breakdown of clotting and the stomach lining's defences multiplies major upper stomach bleeding events 3 to 5 times",
+        "kind": "synergy"
+      }
+    ],
+    "composite_gi_recommendations": [
+      "Critical Anticoagulant + NSAID combination: consult prescriber immediately regarding PPI gastro-protection or alternative analgesics.",
+      "Administer NSAID medications with meals or a glass of milk to buffer gastric acid."
+    ],
+    "food_conflicts": [],
+    "daily_food_timeline": [
+      {
+        "time": "8:00 AM",
+        "title": "Breakfast Meal Window",
+        "medicine": "Ecosprin 75",
+        "action_type": "meal",
+        "icon": "utensils",
+        "note": "Substantial meal buffers stomach acid. Administer Ecosprin 75 with meal."
+      },
+      {
+        "time": "1:00 PM",
+        "title": "Lunch Meal Window",
+        "medicine": null,
+        "action_type": "meal",
+        "icon": "utensils",
+        "note": "Mid-day meal window; maintain steady hydration between scheduled doses."
+      },
+      {
+        "time": "7:00 PM",
+        "title": "Dinner Meal & Evening Dosing",
+        "medicine": "Glycomet 500, Warfarin",
+        "action_type": "med_with_food",
+        "icon": "utensils",
+        "note": "Take Glycomet 500, Warfarin with dinner to maximize tolerance and maintain stable overnight levels."
+      },
+      {
+        "time": "10:00 PM",
+        "title": "Bedtime Review",
+        "medicine": null,
+        "action_type": "bedtime_med",
+        "icon": "moon",
+        "note": "Ensure at least 30 minutes of upright posture after taking any final pills before lying down."
+      }
+    ],
+    "aggregated_side_effects": [
+      {
+        "effect": "Compounded Bleeding & Hemorrhage Risk",
+        "sources": [
+          "Ecosprin 75",
+          "Warfarin"
+        ],
+        "severity": "severe",
+        "amplified": true,
+        "clinical_note": "Multiple antiplatelet/anticoagulant agents (Ecosprin 75, Warfarin) compound microvascular and major bleeding hazards."
+      },
+      {
+        "effect": "Combined stomach stress",
+        "sources": [
+          "Ecosprin 75",
+          "Glycomet 500"
+        ],
+        "severity": "moderate",
+        "amplified": true,
+        "clinical_note": "Multiple gastrointestinal irritants (Ecosprin 75, Glycomet 500) increase dyspepsia, nausea, and ulcer risk."
+      }
+    ],
+    "profiles": {
+      "dolo 650": {
+        "name": "Paracetamol (Acetaminophen)",
+        "generic_name": "paracetamol",
+        "brand_names": [
+          "Tylenol",
+          "Panadol",
+          "Calpol",
+          "Dolo 650",
+          "Dolo",
+          "Crocin",
+          "Pacimol",
+          "Mapap"
+        ],
+        "category": "Central Analgesic & Antipyretic",
+        "drug_type": "otc",
+        "dosage_forms": [
+          "Oral Tablet 325mg/500mg/650mg ER",
+          "Liquid Suspension"
+        ],
+        "description": "First-line analgesic and antipyretic agent acting primarily centrally in the CNS. Unlike NSAIDs, it does not inhibit peripheral COX enzymes, sparing gastric mucosa and platelet function.",
+        "side_effects": [
+          {
+            "effect": "Nausea & Mild Upset",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Rash & Urticaria",
+            "frequency": "uncommon",
+            "frequency_percentage": "0.1-1%",
+            "severity": "mild",
+            "category": "Dermatologic",
+            "is_amplified": false
+          },
+          {
+            "effect": "Hepatotoxicity & Acute Liver Failure (Overdose)",
+            "frequency": "rare",
+            "frequency_percentage": "<0.1%",
+            "severity": "severe",
+            "category": "Hepatic",
+            "is_amplified": false
+          }
+        ],
+        "food_interactions": [
+          {
+            "type": "avoid_alcohol",
+            "title": "Avoid Chronic Alcohol Consumption",
+            "description": "Chronic alcohol induces CYP2E1, converting paracetamol into the toxic metabolite NAPQI, accelerating liver damage.",
+            "severity": "critical",
+            "icon": "wine"
+          }
+        ],
+        "gi_profile": {
+          "stomach_health_score": 10,
+          "risk_tier": "gentle",
+          "nausea_risk": "low",
+          "ulcer_risk": "low",
+          "bleeding_risk": "none",
+          "reflux_aggravation": false,
+          "constipation_diarrhea": "none",
+          "recommendations": [
+            "Gentle on the stomach; can be taken with or without food.",
+            "Preferred analgesic for patients with peptic ulcers or GERD.",
+            "Never exceed 4,000mg/24hr (or 2,000mg in elderly/liver disease) to avoid hepatotoxicity."
+          ]
+        },
+        "lifestyle_warnings": [
+          "Check all multi-symptom cold/flu medications for hidden acetaminophen content."
+        ],
+        "data_source": "curated_kb",
+        "disclaimer": null,
+        "is_fdc": false,
+        "fdc_warning": null,
+        "fdc_ingredients": [],
+        "india_ban": null
+      },
+      "ecosprin 75": {
+        "name": "Aspirin",
+        "generic_name": "aspirin",
+        "brand_names": [
+          "Bayer",
+          "Ecotrin",
+          "Disprin",
+          "Bufferin",
+          "Ecosprin",
+          "Loprin"
+        ],
+        "category": "Salicylate NSAID & Antiplatelet Agent",
+        "drug_type": "otc",
+        "dosage_forms": [
+          "Baby Aspirin 81mg (Enteric Coated)",
+          "Adult Tablet 325mg/500mg"
+        ],
+        "description": "Irreversible platelet COX-1 inhibitor used for cardiovascular protection, stroke prevention, pain relief, and acute myocardial infarction management.",
+        "side_effects": [
+          {
+            "effect": "Gastric Irritation & Heartburn",
+            "frequency": "very_common",
+            "frequency_percentage": ">10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Prolonged Bleeding Time & Easy Bruising",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "moderate",
+            "category": "Hematologic",
+            "is_amplified": false
+          },
+          {
+            "effect": "Tinnitus (Ringing in Ears at High Doses)",
+            "frequency": "uncommon",
+            "frequency_percentage": "0.1-1%",
+            "severity": "moderate",
+            "category": "Auditory",
+            "is_amplified": false
+          },
+          {
+            "effect": "Gastrointestinal Hemorrhage",
+            "frequency": "rare",
+            "frequency_percentage": "<0.1%",
+            "severity": "severe",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          }
+        ],
+        "food_interactions": [
+          {
+            "type": "take_with_food",
+            "title": "Take with Food and Full Glass of Water",
+            "description": "Reduces localized esophageal and gastric mucosal irritation.",
+            "severity": "recommended",
+            "icon": "utensils"
+          },
+          {
+            "type": "avoid_alcohol",
+            "title": "Avoid Heavy Alcohol Intake",
+            "description": "Combined use significantly increases the incidence of severe upper gastrointestinal hemorrhage.",
+            "severity": "critical",
+            "icon": "wine"
+          }
+        ],
+        "gi_profile": {
+          "stomach_health_score": 75,
+          "risk_tier": "high",
+          "nausea_risk": "low",
+          "ulcer_risk": "high",
+          "bleeding_risk": "high",
+          "reflux_aggravation": true,
+          "constipation_diarrhea": "none",
+          "recommendations": [
+            "Take with a full glass of water and sit upright for 15-30 minutes.",
+            "Enteric-coated formulations (e.g. Ecotrin) protect stomach lining.",
+            "Do not discontinue cardioprotective baby aspirin without doctor guidance."
+          ]
+        },
+        "lifestyle_warnings": [
+          "Inform dentists and surgeons of aspirin use prior to procedures.",
+          "Do not give to children or teenagers recovering from viral infections (Reye's syndrome risk)."
+        ],
+        "data_source": "curated_kb",
+        "disclaimer": null,
+        "is_fdc": false,
+        "fdc_warning": null,
+        "fdc_ingredients": [],
+        "india_ban": null
+      },
+      "telma 40": {
+        "name": "Telma 40",
+        "generic_name": "telmisartan",
+        "brand_names": [
+          "telmisartan"
+        ],
+        "category": "Prescription Drug",
+        "drug_type": "prescription",
+        "dosage_forms": [
+          "Oral Formulation",
+          "Tablet"
+        ],
+        "description": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue telmisartan as soon as possible [see Warnings and Precautions (5.1) and Use in Specific Populations (8.1) ]. Drugs that act directly on the renin-angiotensin system can cause injury and death to the developing fetus [see Warnings and Pr...",
+        "side_effects": [
+          {
+            "effect": "Gastric Irritation & Dyspepsia",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Drowsiness & Dizziness",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Neurologic",
+            "is_amplified": false
+          },
+          {
+            "effect": "Nausea & Vomiting",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Hepatic Transaminase Elevation",
+            "frequency": "uncommon",
+            "frequency_percentage": "0.1-1%",
+            "severity": "moderate",
+            "category": "Hepatic",
+            "is_amplified": false
+          },
+          {
+            "effect": "Allergic Skin Rash / Pruritus",
+            "frequency": "uncommon",
+            "frequency_percentage": "0.1-1%",
+            "severity": "mild",
+            "category": "Dermatologic",
+            "is_amplified": false
+          }
+        ],
+        "food_interactions": [
+          {
+            "type": "hydration",
+            "title": "Take with Water",
+            "description": "Take with a full 8 oz glass of water as directed by prescribing label.",
+            "severity": "recommended",
+            "icon": "glass"
+          }
+        ],
+        "gi_profile": {
+          "stomach_health_score": 45,
+          "risk_tier": "moderate",
+          "nausea_risk": "moderate",
+          "ulcer_risk": "moderate",
+          "bleeding_risk": "none",
+          "reflux_aggravation": false,
+          "constipation_diarrhea": "none",
+          "recommendations": [
+            "Follow prescribing leaflet and consult pharmacist for personalized administration advice."
+          ]
+        },
+        "lifestyle_warnings": [
+          "Adhere to standard storage and dosage schedule guidelines."
+        ],
+        "data_source": "openfda_live",
+        "disclaimer": null,
+        "is_fdc": false,
+        "fdc_warning": null,
+        "fdc_ingredients": [],
+        "india_ban": null
+      },
+      "glycomet 500": {
+        "name": "Metformin",
+        "generic_name": "metformin",
+        "brand_names": [
+          "Glucophage",
+          "Glycomet",
+          "Gemer",
+          "Fortamet",
+          "Glumetza"
+        ],
+        "category": "Biguanide Oral Antidiabetic",
+        "drug_type": "prescription",
+        "dosage_forms": [
+          "Oral Tablet 500mg/850mg/1000mg",
+          "Extended Release (ER)"
+        ],
+        "description": "First-line oral antihyperglycemic medication that decreases hepatic glucose production and increases peripheral insulin sensitivity.",
+        "side_effects": [
+          {
+            "effect": "Diarrhea & Abdominal Cramping",
+            "frequency": "very_common",
+            "frequency_percentage": ">10%",
+            "severity": "moderate",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Nausea, Vomiting & Flatulence",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Metallic Taste in Mouth",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Neurological",
+            "is_amplified": false
+          },
+          {
+            "effect": "Lactic Acidosis",
+            "frequency": "rare",
+            "frequency_percentage": "<0.1%",
+            "severity": "severe",
+            "category": "Metabolic",
+            "is_amplified": false
+          }
+        ],
+        "food_interactions": [
+          {
+            "type": "take_with_food",
+            "title": "Always Take With or Immediately After Meals",
+            "description": "Food significantly blunts the common gastrointestinal side effects (nausea, osmotic diarrhea, cramps).",
+            "severity": "critical",
+            "icon": "utensils"
+          },
+          {
+            "type": "avoid_alcohol",
+            "title": "Avoid Excessive Alcohol Intake",
+            "description": "Alcohol potentiates metformin's effect on lactate metabolism, dramatically increasing fatal lactic acidosis risk.",
+            "severity": "critical",
+            "icon": "wine"
+          }
+        ],
+        "gi_profile": {
+          "stomach_health_score": 60,
+          "risk_tier": "moderate",
+          "nausea_risk": "high",
+          "ulcer_risk": "low",
+          "bleeding_risk": "none",
+          "reflux_aggravation": false,
+          "constipation_diarrhea": "diarrhea",
+          "recommendations": [
+            "Start with low doses and titrate gradually with physician guidance.",
+            "Take with the largest meal of the day.",
+            "Extended-release (ER) formulations greatly reduce diarrhea."
+          ]
+        },
+        "lifestyle_warnings": [
+          "Withhold metformin prior to iodinated radiocontrast imaging procedures."
+        ],
+        "data_source": "curated_kb",
+        "disclaimer": null,
+        "is_fdc": false,
+        "fdc_warning": null,
+        "fdc_ingredients": [],
+        "india_ban": null
+      },
+      "warfarin": {
+        "name": "Warfarin",
+        "generic_name": "warfarin",
+        "brand_names": [
+          "Coumadin",
+          "Jantoven"
+        ],
+        "category": "Vitamin K Antagonist Anticoagulant",
+        "drug_type": "prescription",
+        "dosage_forms": [
+          "Oral Tablet 1mg/2mg/2.5mg/3mg/4mg/5mg/6mg/7.5mg/10mg"
+        ],
+        "description": "Potent oral anticoagulant that inhibits vitamin K epoxide reductase, depleting clotting factors II, VII, IX, and X. Requires precise INR monitoring.",
+        "side_effects": [
+          {
+            "effect": "Minor Bleeding (Gums, Nosebleeds, Bruising)",
+            "frequency": "very_common",
+            "frequency_percentage": ">10%",
+            "severity": "moderate",
+            "category": "Hematologic",
+            "is_amplified": false
+          },
+          {
+            "effect": "Major Hemorrhagic Events",
+            "frequency": "uncommon",
+            "frequency_percentage": "0.1-1%",
+            "severity": "severe",
+            "category": "Hematologic",
+            "is_amplified": false
+          },
+          {
+            "effect": "Nausea & Abdominal Pain",
+            "frequency": "common",
+            "frequency_percentage": "1-10%",
+            "severity": "mild",
+            "category": "Gastrointestinal",
+            "is_amplified": false
+          },
+          {
+            "effect": "Skin Necrosis / Purple Toes Syndrome",
+            "frequency": "rare",
+            "frequency_percentage": "<0.1%",
+            "severity": "severe",
+            "category": "Dermatologic",
+            "is_amplified": false
+          }
+        ],
+        "food_interactions": [
+          {
+            "type": "avoid_alcohol",
+            "title": "Consistent Vitamin K Intake & Strict Alcohol Avoidance",
+            "description": "Large changes in dietary Vitamin K (spinach, kale, broccoli) counteract Warfarin. Acute alcohol binge raises INR dangerously.",
+            "severity": "critical",
+            "icon": "wine"
+          },
+          {
+            "type": "avoid_cranberry",
+            "title": "Avoid Cranberry Juice & St. John's Wort",
+            "description": "Cranberry inhibits CYP2C9 and potentiates Warfarin bleeding; St. John's Wort induces CYP enzymes and decreases efficacy.",
+            "severity": "warning",
+            "icon": "citrus"
+          }
+        ],
+        "gi_profile": {
+          "stomach_health_score": 50,
+          "risk_tier": "moderate",
+          "nausea_risk": "low",
+          "ulcer_risk": "low",
+          "bleeding_risk": "high",
+          "reflux_aggravation": false,
+          "constipation_diarrhea": "none",
+          "recommendations": [
+            "Does not directly erode gastric mucosa, but any preexisting ulcer will bleed profusely.",
+            "Avoid co-administration with OTC NSAIDs (Advil, Aleve, Aspirin) without physician oversight."
+          ]
+        },
+        "lifestyle_warnings": [
+          "Regular INR blood tests required.",
+          "Wear a medical alert bracelet indicating anticoagulant therapy."
+        ],
+        "data_source": "curated_kb",
+        "disclaimer": null,
+        "is_fdc": false,
+        "fdc_warning": null,
+        "fdc_ingredients": [],
+        "india_ban": null
+      }
+    },
+    "limited_data_warnings": [],
+    "analysis_coverage": "full",
+    "verified_medicines_count": 5,
+    "total_medicines_count": 5,
+    "india_ban_alerts": []
+  },
+  "chat_Phenacetin": {
+    "found": false,
+    "medicine": "Phenacetin",
+    "profile": null,
+    "answer": "This medicine is banned in India. The Government of India has stopped its manufacture and sale. Notification: GSR 578(E) 23.07.1983. Please do not buy or use this medicine. If you are already taking it, please talk to your doctor before you stop, and ask for a safe alternative.",
+    "ai_available": false,
+    "ai_fallback": false,
+    "disclaimer": null,
+    "message": null,
+    "boxed_warning": null,
+    "known_interactions": [],
+    "label_interaction_notes": [],
+    "india_ban": {
+      "matched": true,
+      "heading": "BANNED IN INDIA",
+      "message": "This medicine is banned in India. The Government of India has stopped its manufacture and sale. Notification: GSR 578(E) 23.07.1983. Please do not buy or use this medicine. If you are already taking it, please talk to your doctor before you stop, and ask for a safe alternative.",
+      "entry_name": "Phenacetin",
+      "status": "Prohibited",
+      "notification": "GSR 578(E) 23.07.1983",
+      "date": "1983-07-23",
+      "source": "CDSCO consolidated list of drugs prohibited under Section 26A (status as on 22.11.2021)",
+      "qualified": false
+    },
+    "india_ban_overview": false,
+    "catalogue_match": false,
+    "catalogue": null
+  },
+  "chat_Ascoril LS Syrup": {
+    "found": false,
+    "medicine": "Ascoril LS Syrup",
+    "profile": null,
+    "answer": "What it is:\nascoril ls syrup is a brand product in the Indian medicines catalogue. Its therapeutic class is RESPIRATORY.\n\nWhat it is used for:\nTreatment of Cough with mucus.\n\nCommon side effects:\nNausea, Vomiting, Diarrhea, Upset stomach, Stomach pain, Allergic reaction, Dizziness, Headache, Rash, Hives, Tremors, Palpitations, Muscle cramp, Increased heart rate.\n\nOther brands with the same composition:\nSolvin LS Syrup, Ambrodil-LX Syrup, Zerotuss XP Syrup, Capex LS Syrup, Broxum LS Syrup.\n\nFor your own treatment, please ask your doctor or pharmacist.",
+    "ai_available": false,
+    "ai_fallback": false,
+    "disclaimer": "This is from the Indian medicines catalogue, not from the MEDCHECK clinical database. It has no interaction check and no stomach safety score. Kindly consult a pharmacist before use.",
+    "message": null,
+    "boxed_warning": null,
+    "known_interactions": [],
+    "label_interaction_notes": [],
+    "india_ban": null,
+    "india_ban_overview": false,
+    "catalogue_match": true,
+    "catalogue": {
+      "name": "ascoril ls syrup",
+      "substitutes": [
+        "Solvin LS Syrup",
+        "Ambrodil-LX Syrup",
+        "Zerotuss XP Syrup",
+        "Capex LS Syrup",
+        "Broxum LS Syrup"
+      ],
+      "side_effects": [
+        "Nausea",
+        "Vomiting",
+        "Diarrhea",
+        "Upset stomach",
+        "Stomach pain",
+        "Allergic reaction",
+        "Dizziness",
+        "Headache",
+        "Rash",
+        "Hives",
+        "Tremors",
+        "Palpitations",
+        "Muscle cramp",
+        "Increased heart rate"
+      ],
+      "no_common_side_effects": false,
+      "uses": [
+        "Treatment of Cough with mucus"
+      ],
+      "chemical_class": null,
+      "habit_forming": false,
+      "therapeutic_class": "RESPIRATORY",
+      "action_class": null
+    }
+  }
+}

@@ -14,10 +14,10 @@ export function Footer() {
           >
             <ShieldCrossIcon size={15} />
           </span>
-          <span className="font-newsreader text-[20px] font-semibold text-[#1a1a18] tracking-[0.02em] leading-none">
+          <span className="font-newsreader text-[22px] font-semibold text-[#1a1a18] tracking-[0.02em] leading-none">
             MEDCHECK
           </span>
-          <span className="font-ibm-mono text-[10px] font-medium uppercase tracking-[0.08em] py-0.5 px-1.5 bg-[#f8f6f0] text-[#57534a] border border-[#b7b09d]">
+          <span className="font-ibm-mono text-[11px] font-medium uppercase tracking-[0.08em] py-0.5 px-1.5 bg-[#f8f6f0] text-[#57534a] border border-[#b7b09d]">
             v2.0
           </span>
         </div>
@@ -34,19 +34,19 @@ export function Footer() {
         <div className="flex gap-5 font-ibm-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#1a1a18]">
           <Link
             to="/app"
-            className="hover:text-[#8b2500] hover:underline underline-offset-4 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
+            className="hover:text-[#8b2500] hover:underline underline-offset-4 transition-colors min-h-[44px] inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
           >
             Dashboard
           </Link>
           <Link
             to="/explorer"
-            className="hover:text-[#8b2500] hover:underline underline-offset-4 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
+            className="hover:text-[#8b2500] hover:underline underline-offset-4 transition-colors min-h-[44px] inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
           >
             Explorer
           </Link>
           <Link
             to="/auth"
-            className="hover:text-[#8b2500] hover:underline underline-offset-4 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
+            className="hover:text-[#8b2500] hover:underline underline-offset-4 transition-colors min-h-[44px] inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
           >
             Account
           </Link>

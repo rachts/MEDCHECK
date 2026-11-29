@@ -23,40 +23,11 @@ function MedicineChipBase({ medicine, onRemove }) {
   }[medicine.drugType] || { label: '--', cls: '' };
 
   const medProfile = results?.profiles?.[medicine.name.toLowerCase()];
-  const giTier = medProfile?.gi_profile?.risk_tier;
-
-  const hasCritical = results?.interactions?.some(
-    (i) => (i.drug_a.toLowerCase() === medicine.name.toLowerCase() || i.drug_b.toLowerCase() === medicine.name.toLowerCase()) && i.severity === 'high'
-  );
-  const hasModerate = results?.interactions?.some(
-    (i) => (i.drug_a.toLowerCase() === medicine.name.toLowerCase() || i.drug_b.toLowerCase() === medicine.name.toLowerCase()) && i.severity === 'moderate'
-  );
-
-  // Risk markers use top 3px border + full border, never left stripes
-  let topBorderColor = '#1a1a18';
-  let riskWord = null;
-  let riskTextColor = 'text-[#57534a]';
-
-  if (results) {
-    if (hasCritical || giTier === 'high') {
-      topBorderColor = '#8b2500';
-      riskWord = 'CRITICAL';
-      riskTextColor = 'text-[#8b2500]';
-    } else if (hasModerate || giTier === 'moderate') {
-      topBorderColor = '#8a5300';
-      riskWord = 'CAUTION';
-      riskTextColor = 'text-[#8a5300]';
-    } else {
-      topBorderColor = '#2d4a22';
-      riskWord = 'SAFE';
-      riskTextColor = 'text-[#2d4a22]';
-    }
-  }
 
   return (
     <div
       onClick={() => selectMedicine(medicine.name)}
-      style={{ borderTopColor: topBorderColor, borderTopWidth: '3px' }}
+      style={{ borderTopColor: '#1a1a18', borderTopWidth: '3px' }}
       className={`flex items-center justify-between px-3.5 py-3 border transition-colors cursor-pointer min-h-[52px] ${
         isSelected
           ? 'border-[#1a1a18] bg-[#ece7d5]'
@@ -83,16 +54,11 @@ function MedicineChipBase({ medicine, onRemove }) {
         </div>
 
         <div className="flex flex-col min-w-0">
-          <span className="font-newsreader text-[17px] font-semibold text-[#1a1a18] leading-snug truncate">
+          <span className="font-newsreader text-[18px] font-semibold text-[#1a1a18] leading-snug truncate">
             {medicine.name}
           </span>
           <span className="text-xs text-[#57534a] capitalize truncate font-ibm-serif">
             {medProfile?.generic_name || medicine.name.toLowerCase()}
-            {riskWord && (
-              <span className={`ml-1.5 font-ibm-mono text-[10px] uppercase tracking-[0.06em] font-semibold ${riskTextColor}`}>
-                · {riskWord}
-              </span>
-            )}
           </span>
           {medProfile?.is_fdc && (
             <span
@@ -128,7 +94,7 @@ function MedicineChipBase({ medicine, onRemove }) {
             onRemove(medicine.id);
           }}
           aria-label={`Remove ${medicine.name} from the basket`}
-          className="w-7 h-7 flex items-center justify-center text-[#57534a] hover:text-[#8b2500] hover:bg-[#f0ede1] border border-transparent hover:border-[#b7b09d] transition-colors cursor-pointer"
+          className="w-11 h-11 flex items-center justify-center text-[#57534a] hover:text-[#8b2500] hover:bg-[#f0ede1] border border-transparent hover:border-[#b7b09d] transition-colors cursor-pointer"
         >
           <CloseIcon size={13} />
         </button>

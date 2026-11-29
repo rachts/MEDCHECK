@@ -20,7 +20,6 @@ import {
   PillIcon,
   ShieldCrossIcon,
   LayersIcon,
-  DocumentIcon,
   WarningIcon,
   ArrowRightIcon,
 } from './landing-icons';
@@ -34,8 +33,6 @@ export function AppInterface() {
     loading,
     error,
     checkSafety,
-    setDoctorReportOpen,
-    selectedMedicineName
   } = useMedicine();
 
   const [mobileTab, setMobileTab] = useState('basket');
@@ -55,70 +52,76 @@ export function AppInterface() {
       <StomachGuardianModal />
       <DoctorReportModal />
 
-      {/* MOBILE BOTTOM NAVIGATION (< 768px) */}
-      <nav className="md:hidden ed-bottom-nav" aria-label="Analysis sections">
-        <button
-          type="button"
-          onClick={() => setMobileTab('basket')}
-          aria-current={mobileTab === 'basket' ? 'true' : undefined}
-          className={`ed-bottom-nav-item ${mobileTab === 'basket' ? 'active' : ''}`}
-        >
-          <PillIcon size={18} />
-          <span>Basket ({medicines.length})</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setMobileTab('matrix')}
-          aria-current={mobileTab === 'matrix' ? 'true' : undefined}
-          className={`ed-bottom-nav-item ${mobileTab === 'matrix' ? 'active' : ''}`}
-        >
-          <NetworkIcon size={18} />
-          <span>Matrix</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setMobileTab('profile')}
-          aria-current={mobileTab === 'profile' ? 'true' : undefined}
-          className={`ed-bottom-nav-item ${mobileTab === 'profile' ? 'active' : ''}`}
-        >
-          <LayersIcon size={18} />
-          <span>Profile</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setDoctorReportOpen(true)}
-          disabled={!results}
-          title={results ? 'Export a clinical summary of this analysis' : 'Run an analysis first to generate a report'}
-          className="ed-bottom-nav-item disabled:opacity-45 disabled:cursor-not-allowed"
-        >
-          <DocumentIcon size={18} />
-          <span>Report</span>
-        </button>
-      </nav>
-
       {/* MAIN DASHBOARD CONTENT */}
-      <main className="flex-1 pt-24 pb-24 md:pb-12 px-4 sm:px-6 md:px-8 max-w-[1440px] mx-auto w-full">
+      <main className="flex-1 pt-24 pb-12 px-4 sm:px-6 md:px-8 max-w-[1440px] mx-auto w-full">
         {/* Editorial Folio Header */}
         <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-5 border-b border-[#b7b09d]">
           <div>
             <span className="font-ibm-mono text-[11px] uppercase tracking-[0.09em] text-[#8b2500] font-medium block">
               Clinical Workspace · Safety Dashboard
             </span>
-            <h1 className="font-newsreader text-[28px] sm:text-[32px] font-medium text-[#1a1a18] leading-tight mt-0.5">
+            <h1 className="font-newsreader text-[28px] sm:text-[36px] font-medium text-[#1a1a18] leading-tight mt-0.5">
               Regimen Interaction &amp; Safety Audit
             </h1>
           </div>
           <Link
             to="/explorer"
-            className="font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#1a1a18] hover:text-[#8b2500] hover:underline underline-offset-4 inline-flex items-center gap-1.5 self-start sm:self-end"
+            className="font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#1a1a18] hover:text-[#8b2500] hover:underline underline-offset-4 inline-flex items-center gap-1.5 min-h-[44px] self-start sm:self-end"
           >
             <span>Browse Drug Explorer</span>
             <ArrowRightIcon size={13} />
           </Link>
         </header>
+
+        {/* Sticky Section Navigation (< 768px) */}
+        <nav
+          aria-label="Analysis sections"
+          className="md:hidden sticky top-20 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2 mb-5 bg-[#f8f6f0] border-b border-[#b7b09d]"
+        >
+          <div className="grid grid-cols-3 divide-x divide-[#b7b09d] border border-[#b7b09d] bg-[#f8f6f0]">
+            <button
+              type="button"
+              onClick={() => setMobileTab('basket')}
+              aria-current={mobileTab === 'basket' ? 'true' : undefined}
+              className={`flex flex-col items-center justify-center gap-1 py-2 px-1 min-h-[44px] font-ibm-mono text-[11px] uppercase tracking-[0.05em] transition-colors cursor-pointer ${
+                mobileTab === 'basket'
+                  ? 'bg-[#1a1a18] text-[#f8f6f0] font-semibold underline underline-offset-4'
+                  : 'bg-[#f8f6f0] text-[#2d2b26] font-medium hover:bg-[#ece7d5] hover:text-[#1a1a18]'
+              }`}
+            >
+              <PillIcon size={15} />
+              <span>Basket ({medicines.length})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileTab('matrix')}
+              aria-current={mobileTab === 'matrix' ? 'true' : undefined}
+              className={`flex flex-col items-center justify-center gap-1 py-2 px-1 min-h-[44px] font-ibm-mono text-[11px] uppercase tracking-[0.05em] transition-colors cursor-pointer ${
+                mobileTab === 'matrix'
+                  ? 'bg-[#1a1a18] text-[#f8f6f0] font-semibold underline underline-offset-4'
+                  : 'bg-[#f8f6f0] text-[#2d2b26] font-medium hover:bg-[#ece7d5] hover:text-[#1a1a18]'
+              }`}
+            >
+              <NetworkIcon size={15} />
+              <span>Matrix</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileTab('profile')}
+              aria-current={mobileTab === 'profile' ? 'true' : undefined}
+              className={`flex flex-col items-center justify-center gap-1 py-2 px-1 min-h-[44px] font-ibm-mono text-[11px] uppercase tracking-[0.05em] transition-colors cursor-pointer ${
+                mobileTab === 'profile'
+                  ? 'bg-[#1a1a18] text-[#f8f6f0] font-semibold underline underline-offset-4'
+                  : 'bg-[#f8f6f0] text-[#2d2b26] font-medium hover:bg-[#ece7d5] hover:text-[#1a1a18]'
+              }`}
+            >
+              <LayersIcon size={15} />
+              <span>Profile</span>
+            </button>
+          </div>
+        </nav>
 
         {/* Offline cached results warning */}
         {results?._offline && (
@@ -144,7 +147,7 @@ export function AppInterface() {
             role="alert"
             aria-label="India banned or halted medicines alert"
           >
-            <div className="flex items-center gap-2 font-ibm-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8b2500]">
+            <div className="flex items-center gap-2 font-ibm-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8b2500]">
               <WarningIcon size={14} className="shrink-0" />
               <span>CDSCO · GOVERNMENT OF INDIA REGULATORY ALERT</span>
             </div>
@@ -154,7 +157,7 @@ export function AppInterface() {
                   <p className="text-sm font-medium text-[#1a1a18] leading-relaxed">
                     {alert.medicine}: {alert.info.heading}. Please do not use it. Talk to your doctor for a safe alternative.
                   </p>
-                  <p className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a]">
+                  <p className="font-ibm-mono text-[11px] text-[#57534a]">
                     Official entry: {alert.info.entry_name}
                     {alert.info.notification ? ` · ${alert.info.notification}` : ''}
                   </p>
@@ -166,48 +169,24 @@ export function AppInterface() {
 
         {/* Top Summary Banner */}
         {results && (
-          <div className={`w-full mb-4 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
+          <div className={`w-full mb-4 p-4 sm:p-5 flex items-start gap-3 ${
             !isSafe ? 'ed-sheet-crit' : 'ed-sheet-safe'
           }`}>
-            <div className="flex items-start gap-3">
-              <div className={`w-9 h-9 border flex items-center justify-center shrink-0 mt-0.5 ${
-                !isSafe
-                  ? 'bg-[#f3e9e4] text-[#8b2500] border-[#8b2500]'
-                  : 'bg-[#e8eee3] text-[#2d4a22] border-[#2d4a22]'
-              }`}>
-                {!isSafe ? <WarningIcon size={17} /> : <ShieldCrossIcon size={17} />}
-              </div>
-              <div>
-                <h2 className="font-newsreader text-[20px] font-semibold text-[#1a1a18] leading-tight">
-                  {results.summary || 'Safety scan completed.'}
-                </h2>
-                <div className="flex items-center gap-2 flex-wrap mt-1.5 font-ibm-serif">
-                  <p className="font-ibm-mono text-[11px] uppercase tracking-[0.06em] text-[#57534a]">
-                    {results.total_medicines_count ?? medicines.length} medications analyzed · {results.analyzed_pairs_count} pair combinations checked
-                  </p>
-                  {results.analysis_coverage && (
-                    <span className={`ed-tag ${
-                      results.analysis_coverage === 'full'
-                        ? 'ed-tag-safe'
-                        : results.analysis_coverage === 'partial'
-                        ? 'ed-tag-caut'
-                        : ''
-                    }`}>
-                      Analysis covers {results.verified_medicines_count ?? (medicines.length - limitedDataWarnings.length)} of {results.total_medicines_count ?? medicines.length} medicines
-                    </span>
-                  )}
-                </div>
-              </div>
+            <div className={`w-9 h-9 border flex items-center justify-center shrink-0 mt-0.5 ${
+              !isSafe
+                ? 'bg-[#f3e9e4] text-[#8b2500] border-[#8b2500]'
+                : 'bg-[#e8eee3] text-[#2d4a22] border-[#2d4a22]'
+            }`}>
+              {!isSafe ? <WarningIcon size={17} /> : <ShieldCrossIcon size={17} />}
             </div>
-
-            <button
-              type="button"
-              onClick={() => setDoctorReportOpen(true)}
-              className="ed-btn-outline shrink-0 w-full sm:w-auto"
-            >
-              <DocumentIcon size={14} />
-              <span>Export Doctor&apos;s Summary</span>
-            </button>
+            <div>
+              <h2 className="font-newsreader text-[22px] font-semibold text-[#1a1a18] leading-tight">
+                {results.summary || 'Safety scan completed.'}
+              </h2>
+              <p className="font-ibm-mono text-[11px] text-[#57534a] mt-1.5">
+                {results.total_medicines_count ?? medicines.length} medications analyzed · {results.analyzed_pairs_count} pair combinations checked
+              </p>
+            </div>
           </div>
         )}
 
@@ -257,10 +236,10 @@ export function AppInterface() {
                 {results && !isSafe && interactions.length > 0 && (
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center justify-between pb-2 border-b border-[#b7b09d]">
-                      <h3 className="font-newsreader text-[21px] font-semibold text-[#1a1a18]">
+                      <h3 className="font-newsreader text-[22px] font-semibold text-[#1a1a18]">
                         Identified Drug Interactions ({interactions.length})
                       </h3>
-                      <span className="font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#57534a]">
+                      <span className="font-ibm-mono text-[11px] text-[#57534a]">
                         Sorted by clinical severity
                       </span>
                     </div>
@@ -348,17 +327,12 @@ export function AppInterface() {
           </div>
 
           {/* RIGHT PANEL: CONTEXTUAL MEDICINE PROFILE (3 cols on desktop) */}
-          <div className="hidden md:block lg:col-span-3">
+          <div className={`lg:col-span-3 ${
+            mobileTab === 'profile' ? 'block' : 'hidden md:block'
+          }`}>
             <MedicineProfilePanel onCloseMobile={closeMobileProfile} />
           </div>
         </div>
-
-        {/* MOBILE FULL-SCREEN / SHEET PROFILE OVERLAY */}
-        {selectedMedicineName && mobileTab === 'profile' && (
-          <div className="md:hidden fixed inset-0 z-50 bg-[#f8f6f0] overflow-y-auto p-4 flex flex-col gap-4">
-            <MedicineProfilePanel onCloseMobile={closeMobileProfile} />
-          </div>
-        )}
 
         {/* Disclaimer Footer */}
         <div className="mt-10 flex justify-center">

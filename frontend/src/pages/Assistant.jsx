@@ -41,7 +41,7 @@ function FormattedAnswer({ text }) {
   const blocks = sanitized.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
 
   return (
-    <div className="space-y-3 font-ibm-serif text-[14.5px] leading-relaxed text-[#1a1a18]">
+    <div className="space-y-3 font-ibm-serif text-[14px] leading-relaxed text-[#1a1a18]">
       {blocks.map((block, idx) => {
         const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
         return (
@@ -106,7 +106,7 @@ function MedicineDocket({ entry }) {
           </h3>
           <Link
             to={`/medicine/${encodeURIComponent(profile.name)}`}
-            className="font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#8b2500] hover:underline underline-offset-4 inline-flex items-center gap-1"
+            className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#8b2500] hover:underline underline-offset-4 inline-flex items-center gap-1 min-h-[44px]"
           >
             <span>Open Monograph Page</span>
             <ArrowRightIcon size={11} />
@@ -115,25 +115,25 @@ function MedicineDocket({ entry }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
           <div className="bg-[#f0ede1] border border-[#d5cfc0] p-2.5">
-            <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] block">
+            <span className="font-ibm-mono text-[11px] text-[#57534a] block">
               Generic Ingredient
             </span>
-            <span className="font-newsreader text-[15px] font-semibold text-[#1a1a18] capitalize">
+            <span className="font-newsreader text-[16px] font-semibold text-[#1a1a18] capitalize">
               {profile.generic_name}
             </span>
           </div>
 
           <div className="bg-[#f0ede1] border border-[#d5cfc0] p-2.5">
-            <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] block">
+            <span className="font-ibm-mono text-[11px] text-[#57534a] block">
               Pharmacological Class
             </span>
-            <span className="font-newsreader text-[15px] font-semibold text-[#1a1a18]">
+            <span className="font-newsreader text-[16px] font-semibold text-[#1a1a18]">
               {profile.category}
             </span>
           </div>
 
           <div className="bg-[#f0ede1] border border-[#d5cfc0] p-2.5">
-            <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] block">
+            <span className="font-ibm-mono text-[11px] text-[#57534a] block">
               Dosage Forms
             </span>
             <span className="font-ibm-serif text-xs text-[#1a1a18]">
@@ -144,8 +144,8 @@ function MedicineDocket({ entry }) {
 
         {profile.brand_names && profile.brand_names.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] mr-1">
-              Known Brands:
+            <span className="font-ibm-mono text-[11px] text-[#57534a] mr-1">
+              Known brands:
             </span>
             {profile.brand_names.map((brand) => (
               <span key={brand} className="ed-tag">
@@ -157,8 +157,8 @@ function MedicineDocket({ entry }) {
 
         {profile.is_fdc && profile.fdc_ingredients && profile.fdc_ingredients.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#8a5300] mr-1">
-              Active Combination Ingredients:
+            <span className="font-ibm-mono text-[11px] text-[#8a5300] mr-1">
+              Active combination ingredients:
             </span>
             {profile.fdc_ingredients.map((ing) => (
               <span key={ing} className="ed-tag ed-tag-caut">
@@ -192,7 +192,7 @@ function MedicineDocket({ entry }) {
                   <p className="font-ibm-serif text-sm font-medium text-[#1a1a18]">
                     {se.effect}
                   </p>
-                  <p className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] mt-0.5">
+                  <p className="font-ibm-mono text-[11px] text-[#57534a] mt-0.5">
                     {se.category || 'General'} · {formatFrequencyLabel(se.frequency, se.frequency_percentage)}
                   </p>
                 </div>
@@ -259,7 +259,7 @@ function MedicineDocket({ entry }) {
               <WarningIcon size={14} />
             </div>
             <div className="space-y-1">
-              <span className="font-ibm-mono text-[10px] font-semibold uppercase tracking-[0.07em] text-[#8b2500] block">
+              <span className="font-ibm-mono text-[11px] font-semibold uppercase tracking-[0.07em] text-[#8b2500] block">
                 Boxed Warning · Critical Escalation
               </span>
               <p className="font-ibm-serif text-xs text-[#1a1a18] leading-relaxed">
@@ -281,7 +281,7 @@ function MedicineDocket({ entry }) {
         {gi && (
           <div className="bg-[#f0ede1] border border-[#d5cfc0] p-3 space-y-2">
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="inline-flex items-center gap-1.5 font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#1a1a18] font-medium">
+              <div className="inline-flex items-center gap-1.5 font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#1a1a18] font-medium">
                 <ShieldIcon size={13} />
                 <span>Stomach Guardian Stomach Risk</span>
               </div>
@@ -294,7 +294,7 @@ function MedicineDocket({ entry }) {
                 </span>
               </div>
             </div>
-            <p className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a]">
+            <p className="font-ibm-mono text-[11px] text-[#57534a]">
               Nausea: {gi.nausea_risk} · Ulcer: {gi.ulcer_risk} · Bleeding: {gi.bleeding_risk}
             </p>
             {gi.recommendations && gi.recommendations.length > 0 && (
@@ -330,7 +330,7 @@ function MedicineDocket({ entry }) {
           </h3>
           <Link
             to="/app"
-            className="font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#1a1a18] hover:text-[#8b2500] hover:underline underline-offset-4 inline-flex items-center gap-1"
+            className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#1a1a18] hover:text-[#8b2500] hover:underline underline-offset-4 inline-flex items-center gap-1 min-h-[44px]"
           >
             <BalanceIcon size={12} />
             <span>Check Multi-Drug Basket</span>
@@ -363,14 +363,14 @@ function MedicineDocket({ entry }) {
                 </p>
                 {ix.action_guidance && (
                   <p className="font-ibm-serif text-xs text-[#2d2b26] leading-relaxed">
-                    <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] mr-1">
+                    <span className="font-ibm-mono text-[11px] text-[#57534a] mr-1">
                       Guidance:
                     </span>
                     {ix.action_guidance}
                   </p>
                 )}
                 {ix.evidence_source && (
-                  <p className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a]">
+                  <p className="font-ibm-mono text-[11px] text-[#57534a]">
                     Source: {ix.evidence_source}
                   </p>
                 )}
@@ -543,20 +543,20 @@ export function Assistant() {
   };
 
   return (
-    <div className="ed-app min-h-screen flex flex-col bg-[#f8f6f0] text-[#1a1a18]">
+    <div className="ed-app flex flex-col bg-[#f8f6f0] text-[#1a1a18]">
       <Navbar />
 
-      <main className="flex-1 pt-28 pb-16 px-4 sm:px-8 max-w-[980px] mx-auto w-full flex flex-col gap-6">
+      <main className="pt-28 pb-12 px-4 sm:px-8 max-w-[980px] mx-auto w-full flex flex-col gap-5">
         {/* Editorial Masthead */}
         <header className="border-b border-[#b7b09d] pb-5 space-y-2.5">
           <div className="inline-flex items-center gap-2 font-ibm-mono text-[11px] uppercase tracking-[0.09em] text-[#8b2500] font-medium">
             <MessageIcon size={14} />
             <span>Medicine Label Assistant</span>
           </div>
-          <h1 className="font-newsreader text-[34px] sm:text-[42px] font-medium text-[#1a1a18] leading-[1.08] tracking-[-0.015em]">
+          <h1 className="font-newsreader text-[36px] sm:text-[44px] font-medium text-[#1a1a18] leading-[1.08] tracking-[-0.015em]">
             Plain-Language Label Reader
           </h1>
-          <p className="text-[15px] text-[#2d2b26] leading-relaxed font-ibm-serif max-w-2xl">
+          <p className="text-[16px] text-[#2d2b26] leading-relaxed font-ibm-serif max-w-2xl">
             Enter the name of a medicine you are taking to read a plain-language summary alongside its complete label profile, grounded strictly in MEDCHECK clinical records.
           </p>
         </header>
@@ -564,31 +564,15 @@ export function Assistant() {
         {/* Ruled Conversation Ledger */}
         <section aria-label="Medicine conversation ledger" className="flex flex-col gap-5">
           {entries.length === 0 && !loading && !requestError && (
-            <div className="ed-sheet p-5 sm:p-6 flex flex-col gap-4">
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#d5cfc0]">
+            <div className="ed-sheet p-4 sm:p-5 flex flex-col gap-2.5">
+              <div className="pb-2 border-b border-[#d5cfc0]">
                 <span className="font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#1a1a18] font-medium">
                   Consultation Ledger
                 </span>
-                <span className="ed-tag">Profile-Grounded</span>
               </div>
               <p className="font-ibm-serif text-sm text-[#2d2b26] leading-relaxed">
-                Start by naming a brand or generic medicine (such as Dolo 650, Crocin, Ecosprin, Warfarin, or Metformin). Once a medicine is open, you can ask follow-up questions against its label data.
+                Name a medicine below to open its record (such as Dolo 650, Crocin, Ecosprin, Warfarin, or Metformin). Once a medicine is open, you can ask follow-up questions against its label data.
               </p>
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="font-ibm-mono text-[10px] uppercase tracking-[0.08em] text-[#57534a] mr-1">
-                  Try an example:
-                </span>
-                {EXAMPLE_MEDICINES.map((med) => (
-                  <button
-                    key={med}
-                    type="button"
-                    onClick={() => submitQuery({ medicine: med, question: null, displayText: med })}
-                    className="ed-btn-outline text-[11px] py-1.5 px-3"
-                  >
-                    {med}
-                  </button>
-                ))}
-              </div>
             </div>
           )}
 
@@ -599,12 +583,12 @@ export function Assistant() {
                   key={entry.id}
                   className="bg-[#1a1a18] text-[#f8f6f0] border border-[#1a1a18] p-4 sm:p-5 flex flex-col gap-1.5"
                 >
-                  <span className="font-ibm-mono text-[10px] uppercase tracking-[0.08em] text-[#d5cfc0]">
+                  <span className="font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#d5cfc0]">
                     {entry.isFollowUp
                       ? `Visitor Follow-Up · ${entry.medicine}`
                       : 'Visitor Medicine Inquiry'}
                   </span>
-                  <p className="font-ibm-serif text-[15px] leading-relaxed text-[#f8f6f0]">
+                  <p className="font-ibm-serif text-[16px] leading-relaxed text-[#f8f6f0]">
                     {entry.text}
                   </p>
                 </article>
@@ -624,10 +608,10 @@ export function Assistant() {
                         <BookIcon size={17} />
                       </div>
                       <div>
-                        <h2 className="font-newsreader text-[24px] font-semibold text-[#1a1a18] leading-tight">
+                        <h2 className="font-newsreader text-[22px] font-semibold text-[#1a1a18] leading-tight">
                           Banned and Halted Medicines in India
                         </h2>
-                        <p className="font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#57534a] mt-0.5">
+                        <p className="font-ibm-mono text-[11px] text-[#57534a] mt-0.5">
                           CDSCO · Government of India Overview
                         </p>
                       </div>
@@ -681,10 +665,10 @@ export function Assistant() {
                       <PillIcon size={17} />
                     </div>
                     <div>
-                      <h2 className="font-newsreader text-[24px] font-semibold text-[#1a1a18] leading-tight">
+                      <h2 className="font-newsreader text-[22px] font-semibold text-[#1a1a18] leading-tight">
                         {entry.catalogue?.name || entry.medicine}
                       </h2>
-                      <p className="font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#57534a] mt-0.5">
+                      <p className="font-ibm-mono text-[11px] text-[#57534a] mt-0.5">
                         {entry.isFollowUp
                           ? 'Follow-up response · Catalogue reference entry'
                           : 'Catalogue reference entry'}
@@ -759,10 +743,10 @@ export function Assistant() {
                       <PillIcon size={17} />
                     </div>
                     <div>
-                      <h2 className="font-newsreader text-[24px] font-semibold text-[#1a1a18] leading-tight">
+                      <h2 className="font-newsreader text-[22px] font-semibold text-[#1a1a18] leading-tight">
                         {entry.medicine}
                       </h2>
-                      <p className="font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#57534a] mt-0.5">
+                      <p className="font-ibm-mono text-[11px] text-[#57534a] mt-0.5">
                         {entry.isFollowUp
                           ? 'Follow-up response · General AI overview'
                           : 'Not in MEDCHECK database · General AI overview'}
@@ -773,13 +757,13 @@ export function Assistant() {
                   {/* General AI Answer Prose */}
                   <div className="ed-inset p-4 sm:p-5 space-y-2.5">
                     <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#d5cfc0] flex-wrap">
-                      <span className="font-ibm-mono text-[10px] uppercase tracking-[0.08em] text-[#8a5300] font-semibold">
+                      <span className="font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#8a5300] font-semibold">
                         {entry.isFollowUp
                           ? 'General AI Answer'
                           : 'General AI Overview'}
                       </span>
-                      <span className="font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#57534a]">
-                        Outside MEDCHECK Label Database
+                      <span className="font-ibm-mono text-[11px] text-[#57534a]">
+                        Outside MEDCHECK label database
                       </span>
                     </div>
                     <FormattedAnswer text={entry.answer} />
@@ -803,10 +787,10 @@ export function Assistant() {
                         <PillIcon size={17} />
                       </div>
                       <div>
-                        <h2 className="font-newsreader text-[24px] font-semibold text-[#1a1a18] leading-tight">
+                        <h2 className="font-newsreader text-[22px] font-semibold text-[#1a1a18] leading-tight">
                           {entry.medicine}
                         </h2>
-                        <p className="font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#57534a] mt-0.5">
+                        <p className="font-ibm-mono text-[11px] text-[#57534a] mt-0.5">
                           {entry.isFollowUp
                             ? 'Follow-up response · CDSCO regulatory record'
                             : 'CDSCO regulatory record'}
@@ -865,10 +849,10 @@ export function Assistant() {
                       <PillIcon size={17} />
                     </div>
                     <div>
-                      <h2 className="font-newsreader text-[24px] font-semibold text-[#1a1a18] leading-tight">
+                      <h2 className="font-newsreader text-[22px] font-semibold text-[#1a1a18] leading-tight">
                         {entry.medicine}
                       </h2>
-                      <p className="font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#57534a] mt-0.5">
+                      <p className="font-ibm-mono text-[11px] text-[#57534a] mt-0.5">
                         {entry.profile?.name && entry.profile.name !== entry.medicine
                           ? `${entry.profile.name} · `
                           : ''}
@@ -903,23 +887,23 @@ export function Assistant() {
                 {entry.ai_available && entry.answer ? (
                   <div className="ed-inset p-4 sm:p-5 space-y-2.5">
                     <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#d5cfc0] flex-wrap">
-                      <span className="font-ibm-mono text-[10px] uppercase tracking-[0.08em] text-[#8b2500] font-medium">
+                      <span className="font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#8b2500] font-medium">
                         {entry.isFollowUp
                           ? 'Plain-Language Answer'
                           : 'Plain-Language Summary'}
                       </span>
-                      <span className="font-ibm-mono text-[10px] uppercase tracking-[0.07em] text-[#57534a]">
-                        Grounded Strictly in Label Data
+                      <span className="font-ibm-mono text-[11px] text-[#57534a]">
+                        Grounded strictly in label data
                       </span>
                     </div>
                     <FormattedAnswer text={entry.answer} />
                   </div>
                 ) : (
                   <div
-                    className="bg-[#f4eee0] border border-[#8a5300] px-3.5 py-2.5 font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#8a5300] font-medium"
+                    className="bg-[#f4eee0] border border-[#8a5300] px-3.5 py-2.5 font-ibm-mono text-[11px] text-[#8a5300] font-medium"
                     role="status"
                   >
-                    PLAIN-LANGUAGE SUMMARY UNAVAILABLE; SHOWING THE LABEL PROFILE
+                    Plain-language summary unavailable; showing the label profile.
                   </div>
                 )}
 
@@ -989,20 +973,20 @@ export function Assistant() {
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#d5cfc0]">
               <div className="inline-flex items-center gap-2 font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#1a1a18] font-medium">
                 <PillIcon size={14} className="text-[#8b2500]" />
-                <span>ASKING ABOUT: {activeMedicine.toUpperCase()}</span>
+                <span>Asking about: {activeMedicine}</span>
               </div>
               <button
                 type="button"
                 onClick={handleNewMedicine}
                 disabled={loading}
-                className="ed-btn-outline text-[11px] py-1 px-2.5 min-h-[32px]"
+                className="ed-btn-outline text-[11px] py-2 px-3 min-h-[44px]"
               >
                 New medicine
               </button>
             </div>
           ) : (
             <div className="flex flex-wrap items-center gap-2 pb-2.5 border-b border-[#d5cfc0]">
-              <span className="font-ibm-mono text-[10px] uppercase tracking-[0.08em] text-[#57534a]">
+              <span className="font-ibm-mono text-[11px] text-[#57534a]">
                 Examples:
               </span>
               {EXAMPLE_MEDICINES.map((med) => (
@@ -1011,7 +995,7 @@ export function Assistant() {
                   type="button"
                   onClick={() => submitQuery({ medicine: med, question: null, displayText: med })}
                   disabled={loading}
-                  className="ed-btn-outline text-[11px] py-1 px-2.5 min-h-[32px]"
+                  className="ed-btn-outline text-[11px] py-2 px-3 min-h-[44px]"
                 >
                   {med}
                 </button>
@@ -1033,6 +1017,7 @@ export function Assistant() {
               onChange={(e) => setInputValue(e.target.value)}
               disabled={loading}
               maxLength={activeMedicine ? 500 : 100}
+              aria-describedby={!inputValue.trim() && !loading ? 'assistant-empty-hint' : undefined}
               placeholder={
                 activeMedicine
                   ? `Ask a follow-up question about ${activeMedicine} (e.g. food rules, side effects)...`
@@ -1049,6 +1034,13 @@ export function Assistant() {
               <ArrowRightIcon size={14} />
             </button>
           </form>
+          {!inputValue.trim() && !loading && (
+            <p id="assistant-empty-hint" className="font-ibm-serif text-xs text-[#57534a]">
+              {activeMedicine
+                ? `Enter a question about ${activeMedicine} to enable Ask.`
+                : 'Enter a medicine name to enable Ask.'}
+            </p>
+          )}
         </section>
 
         {/* Always-Visible Educational Disclaimer Strip */}
@@ -1058,7 +1050,7 @@ export function Assistant() {
         >
           <WarningIcon size={16} className="text-[#8b2500] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <span className="font-ibm-mono text-[10px] uppercase tracking-[0.08em] text-[#8b2500] font-semibold block">
+            <span className="font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#8b2500] font-semibold block">
               Educational Label Information Only
             </span>
             <p className="font-ibm-serif text-xs text-[#2d2b26] leading-relaxed">

@@ -756,7 +756,7 @@ async def _execute_check_pipeline(
                     drug_a=drug_a,
                     drug_b=drug_b,
                     severity=Severity.HIGH,
-                    explanation=f"Therapeutic duplication — same active ingredient: Concurrent use of {drug_a} and {drug_b} leads to duplicate dosing of {shared_names}. Increases risk of cumulative toxicity and adverse events.",
+                    explanation=f"Therapeutic duplication: same active ingredient. Concurrent use of {drug_a} and {drug_b} leads to duplicate dosing of {shared_names}. Increases risk of cumulative toxicity and adverse events.",
                     mechanism=f"Both medications contain or deliver the same active compound ({shared_names}), resulting in additive pharmacological exposure without increased therapeutic efficacy.",
                     clinical_impact=f"Substantially increases the hazard of concentration-dependent adverse effects, organ toxicity, and accidental overdose of {shared_names}.",
                     action_guidance=f"Avoid concurrent use of {drug_a} and {drug_b}. Use only one product containing {shared_names} unless explicitly directed by a physician.",

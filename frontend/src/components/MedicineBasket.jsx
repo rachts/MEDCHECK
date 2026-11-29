@@ -185,39 +185,21 @@ export function MedicineBasket({ onSeeTimeline }) {
   return (
     <div className="ed-sheet p-5 flex flex-col gap-4" role="region" aria-label="Medicine Basket">
       {/* Header */}
-      <div className="flex items-start justify-between gap-2 border-b border-[#b7b09d] pb-3.5">
-        <div className="flex items-start gap-2.5">
-          <div className="w-8 h-8 border border-[#1a1a18] bg-[#f8f6f0] text-[#1a1a18] flex items-center justify-center shrink-0 mt-0.5">
+      <div className="flex items-center justify-between gap-2 border-b border-[#b7b09d] pb-3.5">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 border border-[#1a1a18] bg-[#f8f6f0] text-[#1a1a18] flex items-center justify-center shrink-0">
             <PillIcon size={16} />
           </div>
-          <div>
-            <h2 className="font-newsreader text-[21px] font-semibold text-[#1a1a18] leading-tight">
-              Medicine Basket
-            </h2>
-            <div className="flex items-center gap-1.5 flex-wrap mt-1">
-              <p className="font-ibm-mono text-[11px] uppercase tracking-[0.06em] text-[#57534a]">
-                {medicines.length} medication{medicines.length !== 1 ? 's' : ''} loaded
-              </p>
-              {results?.analysis_coverage && (
-                <span className={`ed-tag ${
-                  results.analysis_coverage === 'full'
-                    ? 'ed-tag-safe'
-                    : results.analysis_coverage === 'partial'
-                    ? 'ed-tag-caut'
-                    : ''
-                }`}>
-                  Covers {results.verified_medicines_count ?? medicines.length} of {results.total_medicines_count ?? medicines.length}
-                </span>
-              )}
-            </div>
-          </div>
+          <h2 className="font-newsreader text-[22px] font-semibold text-[#1a1a18] leading-tight">
+            Medicine Basket
+          </h2>
         </div>
 
         {medicines.length > 0 && (
           <button
             type="button"
             onClick={clearBasket}
-            className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#57534a] hover:text-[#8b2500] hover:underline underline-offset-4 flex items-center gap-1 transition-colors cursor-pointer py-1 px-1 shrink-0"
+            className="font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#57534a] hover:text-[#8b2500] hover:underline underline-offset-4 flex items-center gap-1 transition-colors cursor-pointer min-h-[44px] px-2 shrink-0"
             aria-label="Clear all medicines from basket"
           >
             <RemoveIcon size={13} />
@@ -316,7 +298,7 @@ export function MedicineBasket({ onSeeTimeline }) {
                     role="group"
                     aria-label="From the Indian medicines catalogue"
                   >
-                    <div className="px-2.5 py-1.5 bg-[#ece7d5] border-b border-[#b7b09d] font-ibm-mono text-[10px] uppercase tracking-[0.08em] text-[#57534a] font-medium">
+                    <div className="px-2.5 py-1.5 bg-[#ece7d5] border-b border-[#b7b09d] font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#57534a] font-medium">
                       FROM THE INDIAN MEDICINES CATALOGUE
                     </div>
                     {catalogueResults.slice(0, 5).map((item, idx) => (
@@ -327,11 +309,11 @@ export function MedicineBasket({ onSeeTimeline }) {
                         className="w-full text-left p-2.5 bg-[#f8f6f0] hover:bg-[#f0ede1] border-b border-[#d5cfc0] last:border-b-0 transition-colors cursor-pointer flex items-center justify-between gap-2 min-h-[44px]"
                       >
                         <div className="min-w-0">
-                          <span className="font-newsreader text-[15px] font-semibold text-[#1a1a18] block truncate">
+                          <span className="font-newsreader text-[16px] font-semibold text-[#1a1a18] block truncate">
                             {item.name}
                           </span>
                           {item.therapeutic_class && (
-                            <span className="font-ibm-mono text-[10px] uppercase tracking-[0.06em] text-[#57534a] block truncate mt-0.5">
+                            <span className="font-ibm-mono text-[11px] text-[#57534a] block truncate mt-0.5">
                               {item.therapeutic_class}
                             </span>
                           )}
@@ -406,21 +388,21 @@ export function MedicineBasket({ onSeeTimeline }) {
               <button
                 type="button"
                 onClick={() => addMedicine('Aspirin', 'otc')}
-                className="ed-btn-outline text-[11px] py-1.5 px-2.5"
+                className="ed-btn-outline text-[11px] py-2 px-3 min-h-[44px]"
               >
                 + Aspirin
               </button>
               <button
                 type="button"
                 onClick={() => addMedicine('Ibuprofen', 'otc')}
-                className="ed-btn-outline text-[11px] py-1.5 px-2.5"
+                className="ed-btn-outline text-[11px] py-2 px-3 min-h-[44px]"
               >
                 + Ibuprofen
               </button>
               <button
                 type="button"
                 onClick={() => addMedicine('Paracetamol', 'otc')}
-                className="ed-btn-outline text-[11px] py-1.5 px-2.5"
+                className="ed-btn-outline text-[11px] py-2 px-3 min-h-[44px]"
               >
                 + Paracetamol
               </button>
@@ -456,13 +438,13 @@ export function MedicineBasket({ onSeeTimeline }) {
             tabIndex={0}
             aria-label={hasResults ? `Stomach Guardian stomach risk score: ${giScore} out of 100, Tier: ${giTier}. Open the full breakdown.` : 'Stomach Guardian stomach risk score: Not analyzed yet.'}
           >
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 <ShieldIcon size={16} className="text-[#8a5300] shrink-0" />
                 <span className="font-newsreader text-[16px] font-semibold text-[#1a1a18]">
                   Stomach Guardian
                 </span>
-                <span className="ed-tag text-[9px] px-1.5 py-0.5">Our score</span>
+                <span className="ed-tag text-[11px] px-1.5 py-0.5">Our score</span>
               </div>
 
               <div className="flex items-center gap-1.5 shrink-0">
@@ -478,8 +460,10 @@ export function MedicineBasket({ onSeeTimeline }) {
                   </>
                 ) : (
                   <>
-                    <span className="font-newsreader text-lg font-semibold text-[#1a1a18] tabular-nums">{giScore}</span>
-                    <span className="font-ibm-mono text-[11px] text-[#57534a]">/100</span>
+                    <span className="inline-flex items-baseline gap-0.5 leading-none tabular-nums">
+                      <span className="font-newsreader text-[22px] font-semibold text-[#1a1a18] leading-none">{giScore}</span>
+                      <span className="font-ibm-mono text-[11px] text-[#57534a] leading-none">/100</span>
+                    </span>
                     <span className={`ed-tag ${
                       giTier === 'high'
                         ? 'ed-tag-crit'
@@ -497,8 +481,11 @@ export function MedicineBasket({ onSeeTimeline }) {
             {/* Linear Progress Bar */}
             <div className="h-1.5 bg-[#ece7d5] border border-[#d5cfc0] overflow-hidden">
               <div
-                className="h-full"
-                style={{ width: hasResults ? `${Math.min(giScore, 100)}%` : '0%', backgroundColor: giFillColor }}
+                className="w-full h-full origin-left transition-transform duration-300"
+                style={{
+                  transform: `scaleX(${hasResults ? Math.min(giScore, 100) / 100 : 0})`,
+                  backgroundColor: giFillColor,
+                }}
               />
             </div>
 
@@ -540,7 +527,7 @@ export function MedicineBasket({ onSeeTimeline }) {
                     }, 50);
                   }
                 }}
-                className="font-ibm-mono text-[11px] uppercase tracking-[0.06em] font-medium underline underline-offset-4 cursor-pointer hover:text-[#1a1a18] transition-colors shrink-0"
+                className="font-ibm-mono text-[11px] uppercase tracking-[0.06em] font-medium underline underline-offset-4 cursor-pointer hover:text-[#1a1a18] transition-colors shrink-0 min-h-[44px] inline-flex items-center px-1"
               >
                 See timeline
               </span>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>MEDCHECK Animated Product Reel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="reel-root" class="reel-canvas">
+    <!-- Persistent Editorial Parchment Margin Frame & Registration Ticks -->
+    <div id="paper-chrome" class="paper-chrome">
+      <div class="reg-tick reg-tl"></div>
+      <div class="reg-tick reg-tr"></div>
+      <div class="reg-tick reg-bl"></div>
+      <div class="reg-tick reg-br"></div>
+
+      <!-- Running Folio Top Header -->
+      <header id="folio-header" class="folio-header">
+        <div class="folio-brand">
+          <span class="brand-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5L4 6V11.8C4 16.9 7.4 21.4 12 22.8C16.6 21.4 20 16.9 20 11.8V6L12 2.5Z" stroke="#1a1a18" stroke-width="1.75"/>
+              <path d="M12 8.2V15.8M8.2 12H15.8" stroke="#8b2500" stroke-width="1.9" stroke-linecap="square"/>
+            </svg>
+          </span>
+          <span class="folio-wordmark">MEDCHECK</span>
+          <span class="folio-tag">PRO</span>
+        </div>
+        <div class="folio-right">
+          <span id="folio-docket" class="folio-docket">02 / WHAT IT CHECKS</span>
+          <span id="folio-clock" class="folio-clock">00:05</span>
+        </div>
+        <div class="folio-progress-track">
+          <div id="folio-progress-fill" class="folio-progress-fill"></div>
+        </div>
+      </header>
+    </div>
+
+    <!-- 3D Perspective Stage -->
+    <main id="stage-3d" class="stage-3d">
+      <!-- SCENE 1: HOOK (0-5s) -->
+      <section id="scene-hook" class="scene scene-hook">
+        <div id="hook-card" class="hook-card">
+          <div class="hook-inner-frame">
+            <div id="hook-masthead" class="hook-masthead">
+              <span class="hook-shield">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2.5L4 6V11.8C4 16.9 7.4 21.4 12 22.8C16.6 21.4 20 16.9 20 11.8V6L12 2.5Z" stroke="#f8f6f0" stroke-width="1.6"/>
+                  <path d="M12 8.2V15.8M8.2 12H15.8" stroke="#f8f6f0" stroke-width="1.8" stroke-linecap="square"/>
+                </svg>
+              </span>
+              <span class="hook-brand-name">MEDCHECK</span>
+            </div>
+            <div id="hook-rule" class="hook-rule"></div>
+            <p class="hook-kicker">CLINICAL SAFETY LEDGER · INDIA</p>
+            <h1 class="hook-headline">
+              <span class="line-mask"><span id="hook-line-1" class="line-inner">Your medicines</span></span>
+              <span class="line-mask"><span id="hook-line-2" class="line-inner">can fight each other.</span></span>
+            </h1>
+
+            <div id="hook-stamp-wrap" class="hook-stamp-wrap">
+              <div id="hook-stamp" class="hook-stamp">
+                <div class="hook-stamp-inner">
+                  <span class="hook-stamp-sub">REGISTRY PROTOCOL</span>
+                  <span class="hook-stamp-main">EVERY COMBINATION, CHECKED.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hook-footer-meta">
+              <span>OPENFDA PRESCRIBING LABELS</span>
+              <span>CURATED INTERACTION RULES</span>
+              <span>CDSCO INDIA REGISTRY</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: WHAT IT CHECKS (5-13s) -->
+      <section id="scene-checks" class="scene scene-checks">
+        <div id="checks-landing-wrap" class="plate-wrap">
+          <div class="plate-stack-back back-2"></div>
+          <div class="plate-stack-back back-1"></div>
+          <div class="editorial-plate">
+            <div class="plate-chrome-bar">
+              <span>MEDCHECK.APP / REGISTRY HOME</span>
+              <span>LIVE CAPTURE</span>
+            </div>
+            <div class="crop-window crop-landing">
+              <img id="img-landing" src="../captured/landing_portrait.png" alt="MEDCHECK Landing Page" />
+            </div>
+          </div>
+        </div>
+
+        <div id="checks-ledger-wrap" class="checks-ledger-wrap">
+          <div class="plate-stack-back back-1"></div>
+          <div class="checks-ledger-card">
+            <div class="ledger-card-head">
+              <div>
+                <span class="ledger-kicker">ANALYSIS SCOPE</span>
+                <h2 class="ledger-title">Four checks from one basket</h2>
+              </div>
+              <span class="ledger-badge">LABEL BACKED</span>
+            </div>
+
+            <div class="ledger-rows">
+              <div id="chk-row-0" class="ledger-row">
+                <div class="ledger-row-rule" id="chk-rule-0"></div>
+                <span class="ledger-num">01</span>
+                <div class="ledger-text">
+                  <span class="ledger-main">Drug interactions.</span>
+                  <span class="ledger-sub">Every unique pair cross-checked against label rules.</span>
+                </div>
+                <span class="ledger-tag">PAIRS</span>
+              </div>
+
+              <div id="chk-row-1" class="ledger-row">
+                <div class="ledger-row-rule" id="chk-rule-1"></div>
+                <span class="ledger-num">02</span>
+                <div class="ledger-text">
+                  <span class="ledger-main">Side effects that add up.</span>
+                  <span class="ledger-sub">Flags overlapping bleeding, dizziness, or gut strain.</span>
+                </div>
+                <span class="ledger-tag">COMPOUNDED</span>
+              </div>
+
+              <div id="chk-row-2" class="ledger-row">
+                <div class="ledger-row-rule" id="chk-rule-2"></div>
+                <span class="ledger-num">03</span>
+                <div class="ledger-text">
+                  <span class="ledger-main">Food and timing clashes.</span>
+                  <span class="ledger-sub">24-hour schedule anchored to your wake time.</span>
+                </div>
+                <span class="ledger-tag">SCHEDULE</span>
+              </div>
+
+              <div id="chk-row-3" class="ledger-row">
+                <div class="ledger-row-rule" id="chk-rule-3"></div>
+                <span class="ledger-num">04</span>
+                <div class="ledger-text">
+                  <span class="ledger-main">Stomach safety score.</span>
+                  <span class="ledger-sub">Transparent 0 to 100 mucosal stress breakdown.</span>
+                </div>
+                <span class="ledger-tag">0 TO 100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: BUILD A REAL BASKET (13-25s) -->
+      <section id="scene-basket" class="scene scene-basket">
+        <!-- Phase 3A: Flying chips into Basket Ledger -->
+        <div id="basket-build-stage" class="basket-build-stage">
+          <div class="plate-stack-back back-1"></div>
+          <div class="basket-docket">
+            <div class="plate-chrome-bar">
+              <span>SAFETY DASHBOARD / /APP</span>
+              <span id="basket-count-badge">0 MEDICINES</span>
+            </div>
+
+            <div class="basket-shell">
+              <div class="basket-top-copy">
+                <span class="basket-eyebrow">STEP 01 · REGIMEN BASKET</span>
+                <h2 class="basket-heading">Medicine Basket</h2>
+              </div>
+
+              <div class="basket-search-bar">
+                <span class="basket-search-text" id="basket-search-typed">Search brand or generic name...</span>
+                <span class="basket-add-btn" id="basket-add-pill">+ ADD</span>
+              </div>
+
+              <div class="basket-slots">
+                <div id="slot-empty-hint" class="basket-empty-hint">
+                  Add Indian brands or generic names to scan every pair.
+                </div>
+                <div id="fly-chip-0" class="fly-chip"><img src="../captured/chip_dolo.png" alt="Dolo 650" /></div>
+                <div id="fly-chip-1" class="fly-chip"><img src="../captured/chip_ecosprin.png" alt="Ecosprin 75" /></div>
+                <div id="fly-chip-2" class="fly-chip"><img src="../captured/chip_telma.png" alt="Telma 40" /></div>
+                <div id="fly-chip-3" class="fly-chip"><img src="../captured/chip_glycomet.png" alt="Glycomet 500" /></div>
+              </div>
+
+              <div id="basket-analyze-btn" class="basket-analyze-btn">
+                <span>ANALYZE MEDICINE SAFETY</span>
+                <span class="btn-arrow">-&gt;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 3B: Real 4-drug results header + Interaction Network Web + Guardian 47/100 -->
+        <div id="basket-results-stage" class="basket-results-stage">
+          <div id="res4-summary-plate" class="sub-plate">
+            <div class="plate-stack-back back-1"></div>
+            <div class="editorial-plate plate-safe">
+              <img src="../captured/summary_4_narrow.png" alt="4 medicines safe summary" />
+            </div>
+          </div>
+
+          <div id="res4-network-plate" class="sub-plate">
+            <div class="plate-stack-back back-2"></div>
+            <div class="plate-stack-back back-1"></div>
+            <div class="editorial-plate">
+              <div class="plate-chrome-bar">
+                <span>PAIRWISE INTERACTION MAP · 6 PAIRS</span>
+                <span>LIVE OUTPUT</span>
+              </div>
+              <img src="../captured/network_4_full_narrow.png" alt="4 medicine network web" />
+            </div>
+          </div>
+
+          <div id="res4-guardian-strip" class="guardian-mini-strip">
+            <div class="guardian-mini-left">
+              <span class="mini-kicker">STOMACH GUARDIAN · 4 MEDICINES</span>
+              <span class="mini-note">Ecosprin 75 (75) + Glycomet 500 (60) + Telma 40 (45) + Dolo 650 (10)</span>
+            </div>
+            <div class="guardian-mini-right">
+              <span class="mini-score-amber">47</span>
+              <span class="mini-denom">/ 100</span>
+              <span class="ed-tag-caut">MODERATE</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: THE CATCH + STOMACH GUARDIAN WORKINGS (25-38s) -->
+      <section id="scene-catch" class="scene scene-catch">
+        <!-- Phase 4A: Warfarin added -> CRITICAL Ecosprin 75 + Warfarin -->
+        <div id="catch-pair-stage" class="catch-pair-stage">
+          <div id="warfarin-drop-plate" class="warfarin-drop-plate">
+            <div class="warfarin-drop-badge">5TH MEDICINE ADDED</div>
+            <img src="../captured/chip_warfarin.png" alt="Warfarin Rx chip" />
+          </div>
+
+          <div id="res5-summary-plate" class="sub-plate">
+            <div class="editorial-plate plate-crit">
+              <img src="../captured/summary_5_narrow.png" alt="5 medicines 2 interactions summary" />
+            </div>
+          </div>
+
+          <div id="res5-network-plate" class="sub-plate res5-net-box">
+            <div class="plate-stack-back back-1"></div>
+            <div class="editorial-plate">
+              <img src="../captured/network_5_full_narrow.png" alt="5 medicine interaction network" />
+            </div>
+          </div>
+
+          <div id="res5-critical-plate" class="sub-plate">
+            <div class="plate-stack-back back-2"></div>
+            <div class="plate-stack-back back-1"></div>
+            <div class="editorial-plate plate-crit">
+              <div class="plate-chrome-bar chrome-crit">
+                <span>CRITICAL PAIR DETECTED</span>
+                <span>SEVERITY: CRITICAL</span>
+              </div>
+              <img src="../captured/interaction_critical.png" alt="Ecosprin 75 plus Warfarin CRITICAL card" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 4B: Stomach Guardian Score Breakdown (78/100 HIGH) -->
+        <div id="guardian-modal-stage" class="guardian-modal-stage">
+          <div class="plate-stack-back back-2"></div>
+          <div class="plate-stack-back back-1"></div>
+          <div class="editorial-plate plate-crit">
+            <div class="plate-chrome-bar chrome-crit">
+              <span>STOMACH GUARDIAN · WORKINGS LEDGER</span>
+              <span>78 / 100 HIGH</span>
+            </div>
+            <div class="crop-window crop-guardian">
+              <img id="img-guardian" src="../captured/stomach_guardian_full.png" alt="Stomach Guardian score breakdown" />
+            </div>
+          </div>
+
+          <div id="guardian-math-callout" class="guardian-math-callout">
+            <div class="math-step">
+              <span class="math-lbl">5-DRUG AVERAGE</span>
+              <span class="math-val">48 pts</span>
+            </div>
+            <span class="math-op">+</span>
+            <div class="math-step math-step-crit">
+              <span class="math-lbl">BLEED SYNERGY</span>
+              <span class="math-val">+30 pts</span>
+            </div>
+            <span class="math-op">=</span>
+            <div class="math-step math-step-total">
+              <span class="math-lbl">TOTAL SCORE</span>
+              <span class="math-val">78 / 100 HIGH</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: THE DAY PLAN (38-46s) -->
+      <section id="scene-dayplan" class="scene scene-dayplan">
+        <div id="dayplan-timeline-wrap" class="sub-plate">
+          <div class="plate-stack-back back-2"></div>
+          <div class="plate-stack-back back-1"></div>
+          <div class="editorial-plate">
+            <div class="plate-chrome-bar">
+              <span>24-HOUR SCHEDULE · WAKE 07:00 AM</span>
+              <span>5 MEDICINES</span>
+            </div>
+            <div class="timeline-img-wrap">
+              <img src="../captured/timeline_5_narrow.png" alt="24-hour food and timing schedule" />
+              <div id="timeline-sweep-bar" class="timeline-sweep-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="dayplan-food-wrap" class="sub-plate">
+          <div class="plate-stack-back back-1"></div>
+          <div class="editorial-plate">
+            <div class="plate-chrome-bar">
+              <span>WARFARIN · FOOD &amp; ALCOHOL RULES</span>
+              <span>PROFILE TAB</span>
+            </div>
+            <div class="crop-window crop-food-rules">
+              <img src="../captured/warfarin_food_panel.png" alt="Warfarin food and alcohol rules" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 6: MADE FOR INDIA (46-55s) -->
+      <section id="scene-india" class="scene scene-india">
+        <!-- Beat 6A: Phenacetin CDSCO Ban -->
+        <div id="india-ban-stage" class="india-beat-stage">
+          <div class="search-query-strip strip-crit">
+            <span class="sq-label">ASSISTANT QUERY</span>
+            <span class="sq-value">Phenacetin</span>
+            <span class="ed-tag-crit">PROHIBITED</span>
+          </div>
+
+          <div class="plate-stack-back-wrap">
+            <div class="plate-stack-back back-2"></div>
+            <div class="plate-stack-back back-1"></div>
+            <div class="editorial-plate plate-crit">
+              <div class="plate-chrome-bar chrome-crit">
+                <span>CDSCO REGISTRY · SECTION 26A</span>
+                <span>STATUS: PROHIBITED</span>
+              </div>
+              <img src="../captured/assistant_phenacetin.png" alt="Phenacetin CDSCO ban notice" />
+            </div>
+          </div>
+
+          <div id="cdsco-status-stamp" class="cdsco-status-stamp">
+            <span>OFFICIAL STATUS: PROHIBITED</span>
+            <span>NOTIFICATION: GSR 578(E) 23.07.1983</span>
+          </div>
+        </div>
+
+        <!-- Beat 6B: Ascoril LS Syrup Indian Medicines Catalogue -->
+        <div id="india-cat-stage" class="india-beat-stage">
+          <div class="search-query-strip">
+            <span class="sq-label">ASSISTANT QUERY</span>
+            <span class="sq-value">Ascoril LS Syrup</span>
+            <span class="ed-tag-ink">CATALOGUE ONLY</span>
+          </div>
+
+          <div class="plate-stack-back-wrap">
+            <div class="plate-stack-back back-2"></div>
+            <div class="plate-stack-back back-1"></div>
+            <div class="editorial-plate">
+              <div class="plate-chrome-bar">
+                <span>INDIAN MEDICINES CATALOGUE</span>
+                <span>NO AI SUMMARY USED</span>
+              </div>
+              <div class="crop-window crop-ascoril">
+                <img id="img-ascoril" src="../captured/assistant_ascoril.png" alt="Ascoril LS Syrup catalogue answer" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 7: DOCTOR REPORT + END CARD (55-61s) -->
+      <section id="scene-close" class="scene scene-close">
+        <div id="close-report-stage" class="close-report-stage">
+          <div class="plate-stack-back back-2"></div>
+          <div class="plate-stack-back back-1"></div>
+          <div class="editorial-plate">
+            <div class="plate-chrome-bar">
+              <span>CLINICAL EXPORT · PRINT READY</span>
+              <span>DOCTOR REPORT</span>
+            </div>
+            <div class="crop-window crop-report">
+              <img id="img-report" src="../captured/doctor_report_full.png" alt="Doctor and Pharmacist Clinical Brief" />
+            </div>
+          </div>
+        </div>
+
+        <div id="close-endcard" class="close-endcard">
+          <div class="endcard-frame">
+            <div class="endcard-mark">
+              <span class="hook-shield">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2.5L4 6V11.8C4 16.9 7.4 21.4 12 22.8C16.6 21.4 20 16.9 20 11.8V6L12 2.5Z" stroke="#f8f6f0" stroke-width="1.6"/>
+                  <path d="M12 8.2V15.8M8.2 12H15.8" stroke="#f8f6f0" stroke-width="1.8" stroke-linecap="square"/>
+                </svg>
+              </span>
+              <span class="endcard-wordmark">MEDCHECK</span>
+            </div>
+
+            <h2 class="endcard-title">
+              <span>MEDCHECK.</span>
+              <span>Check before you take.</span>
+            </h2>
+
+            <div class="endcard-rule"></div>
+
+            <div class="endcard-url-box">
+              <span class="endcard-url-label">WEB APPLICATION</span>
+              <span class="endcard-url">medcheck-official.vercel.app</span>
+            </div>
+
+            <p class="endcard-disclaimer">
+              A safety information tool. Not a substitute for medical advice.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Plain-English Caption Ledger Strip (Scenes 2-7a) -->
+    <aside id="caption-strip" class="caption-strip">
+      <div class="caption-head">
+        <span id="caption-kicker" class="caption-kicker">02 / WHAT IT CHECKS</span>
+        <span id="caption-subtag" class="caption-subtag">EVIDENCE CITED</span>
+      </div>
+      <p id="caption-text" class="caption-text"></p>
+    </aside>
+  </div>
+
+  <script src="./reel.js"></script>
+</body>
+</html>

@@ -228,7 +228,7 @@ def get_fdc_info(name: str) -> Optional[Dict[str, Any]]:
             "is_fdc": True,
             "ingredients": ingredients,
             "primary_ingredient": ingredients[0],
-            "fdc_warning": "Combination product — all mapped active ingredients analyzed."
+            "fdc_warning": "Combination product: all mapped active ingredients analyzed."
         }
     return None
 

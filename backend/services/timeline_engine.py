@@ -213,15 +213,52 @@ def generate_food_conflicts_and_timeline(
             note=f"Avoid grapefruit and grapefruit juice entirely while taking {', '.join([m.capitalize() for m in has_grapefruit_meds])} due to CYP3A4 inhibition."
         ))
 
-    # 4. Lunch Window
-    timeline.append(TimelineSlot(
-        time=time_lunch,
-        title="Lunch & Mid-Day Dosing",
-        medicine=None,
-        action_type="meal",
-        icon="utensils",
-        note="If taking twice-daily antibiotic (e.g. Augmentin), take with lunch."
-    ))
+    # 4. Lunch Window (only include twice-daily antibiotic guidance when one is in the basket)
+    twice_daily_antibiotics = [
+        "amoxicillin/clavulanate",
+        "augmentin",
+        "amoxicillin",
+        "ciprofloxacin",
+        "clarithromycin",
+        "doxycycline",
+        "cefuroxime",
+        "cephalexin",
+        "minocycline",
+        "tetracycline",
+    ]
+    lunch_antibiotic_meds = [
+        m.capitalize()
+        for m in medicines
+        if any(has_active_ingredient(m, abx) for abx in twice_daily_antibiotics)
+    ]
+    if lunch_antibiotic_meds:
+        dairy_restricted_lower = {m.lower() for m in has_dairy_restricted_meds}
+        has_only_dairy_restricted = all(
+            m.lower() in dairy_restricted_lower for m in lunch_antibiotic_meds
+        )
+        lunch_note = (
+            f"Mid-day dose of twice-daily antibiotic ({', '.join(lunch_antibiotic_meds)}): "
+            "take with a dairy-free meal or plain water (space at least 2 hours from milk or calcium)."
+            if has_only_dairy_restricted
+            else f"Take twice-daily antibiotic ({', '.join(lunch_antibiotic_meds)}) with lunch to support absorption and reduce stomach upset."
+        )
+        timeline.append(TimelineSlot(
+            time=time_lunch,
+            title="Lunch & Mid-Day Dosing",
+            medicine=", ".join(lunch_antibiotic_meds),
+            action_type="med_with_food",
+            icon="utensils",
+            note=lunch_note,
+        ))
+    else:
+        timeline.append(TimelineSlot(
+            time=time_lunch,
+            title="Lunch Meal Window",
+            medicine=None,
+            action_type="meal",
+            icon="utensils",
+            note="Mid-day meal window; maintain steady hydration between scheduled doses.",
+        ))
 
     # 5. Dairy Restriction Window (if applicable)
     if has_dairy_restricted_meds:
@@ -237,13 +274,18 @@ def generate_food_conflicts_and_timeline(
 
     # 6. Dinner & Evening Meds
     evening_food_meds = [m for m in medicines if has_active_ingredient(m, "metformin") or has_active_ingredient(m, "atorvastatin") or has_active_ingredient(m, "warfarin")]
+    evening_med_names = [m.capitalize() for m in evening_food_meds]
     timeline.append(TimelineSlot(
         time=time_dinner,
-        title="Dinner Meal & Evening Dosing",
-        medicine=", ".join([m.capitalize() for m in evening_food_meds]) if evening_food_meds else None,
-        action_type="med_with_food" if evening_food_meds else "meal",
+        title="Dinner Meal & Evening Dosing" if evening_med_names else "Dinner Meal Window",
+        medicine=", ".join(evening_med_names) if evening_med_names else None,
+        action_type="med_with_food" if evening_med_names else "meal",
         icon="utensils",
-        note="Take evening medications with dinner to maximize tolerance and maintain stable overnight levels."
+        note=(
+            f"Take {', '.join(evening_med_names)} with dinner to maximize tolerance and maintain stable overnight levels."
+            if evening_med_names
+            else "Balanced evening meal to support overnight recovery and gastric comfort."
+        )
     ))
 
     # 7. Bedtime
