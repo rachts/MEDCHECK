@@ -660,6 +660,24 @@
   border-bottom-color: var(--terracotta);
 }
 
+.landing-page .ed-example-figure {
+  margin: 18px 0 0;
+}
+
+.landing-page .ed-example-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.landing-page .ed-example-figure figcaption {
+  margin-top: 8px;
+  color: var(--ink-muted);
+}
+
 /* 4. The Checker Ledger & Tabbed Docket */
 .landing-page .ed-checker-grid {
   display: grid;
@@ -841,7 +859,7 @@
 /* 5. Modes (Two side-by-side sheets) */
 .landing-page .ed-modes-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 24px;
 }
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { CompassIcon, HomeIcon } from './landing-icons';
@@ -9,8 +9,6 @@ import './app-editorial.css';
  * Catch-all route.
  */
 export function NotFound() {
-  const location = useLocation();
-
   return (
     <div className="ed-app min-h-screen flex flex-col bg-[#f8f6f0] text-[#1a1a18]">
       <Navbar />
@@ -29,16 +27,8 @@ export function NotFound() {
             This page doesn&apos;t exist
           </h1>
 
-          <p className="font-ibm-serif text-[16px] text-[#2d2b26] leading-relaxed mb-4 max-w-md">
-            No MEDCHECK page is registered at this address. It may have been mistyped,
-            or the link you followed may be out of date.
-          </p>
-
-          <p className="font-ibm-mono text-[11px] text-[#57534a] mb-8 break-all flex items-center justify-center gap-2 flex-wrap">
-            <span>Requested:</span>
-            <code className="font-ibm-mono text-xs bg-[#f0ede1] border border-[#b7b09d] px-2.5 py-0.5 text-[#1a1a18]">
-              {location.pathname}
-            </code>
+          <p className="font-ibm-serif text-[16px] text-[#2d2b26] leading-relaxed mb-8 max-w-md">
+            The link may be mistyped, or the page may have moved.
           </p>
 
           <div className="flex flex-col items-center gap-4">

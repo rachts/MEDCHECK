@@ -183,7 +183,7 @@ export function DrugExplorer() {
               Explore Before You Commit
             </h1>
             <p className="text-[16px] text-[#2d2b26] leading-relaxed font-ibm-serif max-w-2xl">
-              Inspect reported adverse reactions, food &amp; alcohol guidelines, and Stomach Guardian stomach safety indicators before adding to your regimen.
+              Inspect reported adverse reactions, food and alcohol guidelines, and stomach safety scores before adding to your regimen.
             </p>
           </div>
 
@@ -239,7 +239,7 @@ export function DrugExplorer() {
                     Side-by-Side Comparison ({compareList.length}/3)
                   </h2>
                   <p className="font-ibm-mono text-[11px] text-[#57534a]">
-                    Comparative pharmacology docket
+                    Side-by-side comparison
                   </p>
                 </div>
               </div>
@@ -471,7 +471,7 @@ export function DrugExplorer() {
               <div className="px-4 py-3 border-b border-[#b7b09d] bg-[#ece7d5] flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2.5 flex-wrap">
                   <span className="font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#1a1a18] font-medium">
-                    Catalog Ledger
+                    Catalogue results
                   </span>
                   <span className="font-ibm-mono text-[11px] text-[#57534a]">
                     {filteredResults.length} {filteredResults.length === 1 ? 'entry' : 'entries'}

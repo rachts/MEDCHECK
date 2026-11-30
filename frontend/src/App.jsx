@@ -7,6 +7,9 @@ import { DrugExplorer } from './pages/DrugExplorer';
 import { Assistant } from './pages/Assistant';
 import { MedicineDetail } from './pages/MedicineDetail';
 import { Auth } from './pages/Auth';
+import { HowItWorks } from './pages/HowItWorks';
+import { Privacy } from './pages/Privacy';
+import { Terms } from './pages/Terms';
 import { NotFound } from './pages/NotFound';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
@@ -22,6 +25,9 @@ export function App() {
             <Route path="/assistant" element={<Assistant />} />
             <Route path="/medicine/:name" element={<MedicineDetail />} />
             <Route path="/auth" element={<Auth />} />
+            <Route path="/how-it-works" element={<HowItWorks />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
             {/* An unknown path renders a 404 rather than redirecting to "/": a
                 silent bounce to the landing page is indistinguishable from a
                 broken app and hides the URL that was actually wrong. */}

@@ -19,31 +19,31 @@ const BRIEF_LEDGER_ITEMS = [
   {
     num: '01',
     title: 'OpenFDA label monographs',
-    desc: 'Prescribing label sections, boxed warnings, and adverse reactions parsed per active ingredient.',
+    desc: 'Boxed warnings and label sections.',
     Icon: BookIcon,
   },
   {
     num: '02',
     title: 'Curated interaction rules',
-    desc: 'Evidence-annotated drug pair rules cross-checked for mechanism, clinical impact, and guidance.',
+    desc: 'Pair rules with mechanism and guidance.',
     Icon: BalanceIcon,
   },
   {
     num: '03',
     title: 'Brand alias resolution',
-    desc: 'Indian and international brands including Crocin, Dolo, Ecosprin, and Omez mapped to generics.',
+    desc: 'Crocin, Dolo, Ecosprin mapped to generics.',
     Icon: PillIcon,
   },
   {
     num: '04',
     title: 'Severity and Stomach Guardian',
-    desc: 'Pairwise conflicts ranked alongside a combined stomach stress score from 0 to 100.',
+    desc: 'Ranked conflicts and stomach stress score.',
     Icon: ShieldCrossIcon,
   },
   {
     num: '05',
     title: '24-hour administration schedule',
-    desc: 'Food, alcohol, and dose-spacing guidance anchored to your daily wake time.',
+    desc: 'Food and timing from wake time.',
     Icon: ClockIcon,
   },
 ];
@@ -51,27 +51,27 @@ const BRIEF_LEDGER_ITEMS = [
 const WORKED_CASE_ROWS = [
   {
     pair: 'Warfarin + Aspirin',
+    drugs: ['Warfarin', 'Aspirin'],
     severityLabel: 'Critical',
     severityClass: 'sev-crit',
     mechanism:
-      'Warfarin depletes vitamin K clotting factors while aspirin irreversibly inhibits platelet COX-1, breaking dual pathways of normal hemostasis and raising major gastrointestinal bleeding risk.',
-    citation: 'OpenFDA Warfarin and Aspirin Drug Interactions; FDA Black Box Warning; CHEST Antithrombotic Guidelines',
+      'Warfarin makes blood clot more slowly. Aspirin stops platelets from sticking together. Together, bleeding gets much harder to stop, especially in the stomach.',
   },
   {
     pair: 'Warfarin + Ibuprofen',
+    drugs: ['Warfarin', 'Ibuprofen'],
     severityLabel: 'Critical',
     severityClass: 'sev-crit',
     mechanism:
-      'Ibuprofen displaces warfarin from plasma protein binding sites, inhibits CYP2C9 clearance, impairs platelet function, and erodes gastric mucosa, multiplying gastrointestinal bleeding 3- to 5-fold.',
-    citation: 'OpenFDA Warfarin Boxed Warning and NSAID Drug Interactions; Lexicomp Clinical Monograph',
+      'Ibuprofen makes warfarin stronger, irritates the stomach lining, and affects platelets too. The risk of serious bleeding rises roughly 3 to 5 times.',
   },
   {
     pair: 'Aspirin + Ibuprofen',
+    drugs: ['Aspirin', 'Ibuprofen'],
     severityLabel: 'Caution',
     severityClass: 'sev-caut',
     mechanism:
-      'Ibuprofen reversibly binds the platelet COX-1 catalytic channel and blocks low-dose aspirin from acetylating Serine 529, diminishing cardioprotection while adding stomach irritation.',
-    citation: 'OpenFDA Aspirin Drug Interactions; FDA Drug Safety Communication; Circulation Journal',
+      'Ibuprofen can block the protective effect aspirin has on the heart, and the two together irritate the stomach more than either one alone.',
   },
 ];
 
@@ -81,123 +81,101 @@ const CHECKER_CAPABILITIES = [
     num: '01',
     name: 'Labels',
     Icon: DocumentIcon,
-    desc: 'Resolves brand names and salts to canonical active ingredients, then pulls OpenFDA prescribing labels and local clinical monographs.',
-    docketCode: 'DOCKET 01 / LABEL INDEX',
-    docketTitle: 'Active ingredient and monograph resolution',
+    desc: 'Maps brands to generics and pulls OpenFDA labels.',
+    docketTitle: 'Ingredients and labels',
     rows: [
-      { field: 'Input parsing', value: 'Splits comma, semicolon, or line-delimited entries' },
-      { field: 'Brand mapping', value: 'Crocin and Dolo resolve to Paracetamol; Ecosprin resolves to Aspirin' },
-      { field: 'Combination check', value: 'Flags fixed-dose combinations for ingredient coverage' },
-      { field: 'Source record', value: 'Curated clinical index paired with OpenFDA label cache' },
+      { field: 'Input parsing', value: 'Splits comma, semicolon, line entries' },
+      { field: 'Brands', value: 'Crocin: Paracetamol; Ecosprin: Aspirin' },
+      { field: 'Combinations', value: 'Flags fixed-dose combinations' },
+      { field: 'Sources', value: 'Clinical index and OpenFDA cache' },
     ],
-    footerNote: 'Unverified compounds trigger an explicit partial-coverage warning.',
+    footerNote: 'Medicines we cannot verify are flagged, and the result says so.',
   },
   {
     id: 'interactions',
     num: '02',
     name: 'Interactions',
     Icon: BalanceIcon,
-    desc: 'Evaluates every unique pair in your medicine basket for pharmacokinetic and pharmacodynamic conflicts, citing the evidence basis.',
-    docketCode: 'DOCKET 02 / PAIRWISE MATRIX',
-    docketTitle: 'Pairwise drug-drug evaluation',
+    desc: 'Checks every medicine pair and cites the evidence.',
+    docketTitle: 'Pairwise checks',
     rows: [
-      { field: 'Warfarin + Aspirin', value: 'Critical: dual anticoagulant and antiplatelet bleeding hazard' },
-      { field: 'Warfarin + Ibuprofen', value: 'Critical: CYP2C9 inhibition, protein displacement, stomach lining injury' },
-      { field: 'Aspirin + Ibuprofen', value: 'Caution: competitive COX-1 blockade and additive irritation' },
-      { field: 'Duplicate guard', value: 'Detects shared active ingredients across distinct brands' },
+      { field: 'Warfarin + Aspirin', value: 'Critical: dual bleeding hazard' },
+      { field: 'Warfarin + Ibuprofen', value: 'Critical: CYP2C9, displacement, stomach injury' },
+      { field: 'Aspirin + Ibuprofen', value: 'Caution: COX-1 block, irritation' },
+      { field: 'Duplicates', value: 'Detects shared active ingredients' },
     ],
-    footerNote: 'Every flagged edge records mechanism, clinical impact, and rule confidence.',
   },
   {
     id: 'severity',
     num: '03',
     name: 'Severity',
     Icon: MedicalCrossIcon,
-    desc: 'Orders findings from Critical to Caution to Safe, separating life-threatening bleeding or toxicity hazards from timing adjustments.',
-    docketCode: 'DOCKET 03 / RISK RANKING',
-    docketTitle: 'Clinical severity stratification',
+    desc: 'Ranks findings Critical, Caution, or Safe.',
+    docketTitle: 'Severity ranking',
     rows: [
-      { field: 'Critical tier', value: 'Hemorrhage, lactic acidosis, rhabdomyolysis, or hyperkalemia risk' },
-      { field: 'Caution tier', value: 'Reduced efficacy, absorption block, or moderate organ strain' },
-      { field: 'Compounded effects', value: 'Aggregates shared bleeding, sedation, hypotension, and GI burden' },
-      { field: 'Action guidance', value: 'Surfaces physician monitoring or analgesic substitution notes' },
+      { field: 'Critical tier', value: 'Hemorrhage, lactic acidosis, rhabdomyolysis, hyperkalemia' },
+      { field: 'Caution tier', value: 'Lower efficacy, absorption block, organ strain' },
+      { field: 'Compounding', value: 'Bleeding, sedation, hypotension, GI burden' },
+      { field: 'Guidance', value: 'Monitoring or substitution notes' },
     ],
-    footerNote: 'Analysis safety boolean remains false whenever coverage is incomplete.',
+    footerNote: 'Safety stays false if coverage is incomplete.',
   },
   {
     id: 'stomach',
     num: '04',
     name: 'Stomach',
     Icon: ShieldIcon,
-    desc: 'Computes the Stomach Guardian stomach stress score from 0 to 100 across verified drugs, adding penalties for multi-NSAID and anticoagulant stacks.',
-    docketCode: 'DOCKET 04 / STOMACH GUARDIAN',
-    docketTitle: 'How the stomach stress score is worked out',
+    desc: 'Scores stomach stress from 0 to 100.',
+    docketTitle: 'Stomach score math',
     rows: [
-      { field: 'Base profiles', value: 'Warfarin 50, Aspirin 75, Ibuprofen 85 (mean baseline 70)' },
-      { field: 'Dual NSAID penalty', value: '+25 points for simultaneous COX-1 prostaglandin inhibition' },
-      { field: 'Bleed synergy', value: '+30 points when anticoagulants and NSAIDs co-occur' },
-      { field: 'PPI credit', value: '-20 points when a proton pump inhibitor is present (capped 5 to 100)' },
+      { field: 'Base profiles', value: 'Warfarin 50, Aspirin 75, Ibuprofen 85' },
+      { field: 'Dual NSAIDs', value: '+25 for two NSAIDs' },
+      { field: 'Bleed synergy', value: '+30 for anticoagulant plus NSAID' },
+      { field: 'PPI credit', value: '-20 for PPI (5 to 100)' },
     ],
-    footerNote: 'Case file combined outcome: 100 / 100 (High stomach stress).',
   },
   {
     id: 'schedule',
     num: '05',
     name: 'Schedule',
     Icon: ClockIcon,
-    desc: 'Builds a 24-hour food, beverage, and administration timeline anchored to your wake time so absorption clashes stay separated.',
-    docketCode: 'DOCKET 05 / 24-HOUR TIMELINE',
-    docketTitle: 'Food and dose spacing plan',
+    desc: 'Builds a 24-hour food and dose timeline.',
+    docketTitle: 'Food and spacing',
     rows: [
-      { field: 'Wake anchor', value: 'Calibrated to patient wake time (defaults to 07:00)' },
-      { field: 'Empty stomach', value: 'Levothyroxine and PPIs scheduled 30 to 60 minutes pre-meal' },
-      { field: 'With meals', value: 'NSAIDs and metformin anchored to meals to buffer gastric mucosa' },
-      { field: 'Window spacing', value: 'Immediate-release ibuprofen separated from low-dose aspirin' },
+      { field: 'Wake time', value: 'Uses wake time (default 07:00)' },
+      { field: 'Empty stomach', value: 'Levothyroxine, PPIs: 30 to 60 min pre-meal' },
+      { field: 'With meals', value: 'NSAIDs, metformin with meals' },
+      { field: 'Window spacing', value: 'Ibuprofen spaced from aspirin' },
     ],
-    footerNote: 'Alcohol and vitamin K stability warnings attach directly to affected slots.',
   },
   {
     id: 'report',
     num: '06',
     name: 'Report',
     Icon: BookIcon,
-    desc: 'Compiles all resolved drugs, pair severities, Stomach Guardian contributors, and personal notes into a print-ready doctor summary.',
-    docketCode: 'DOCKET 06 / CLINICAL SUMMARY',
-    docketTitle: 'Physician consultation export',
+    desc: 'Bundles medicines, risks, and notes.',
+    docketTitle: 'Doctor summary',
     rows: [
-      { field: 'Regimen ledger', value: 'Lists every generic, drug class, and coverage verification state' },
-      { field: 'Evidence table', value: 'Includes mechanism, action guidance, and OpenFDA / guideline basis' },
-      { field: 'Personal notes', value: 'Attaches your local symptom or dosage notes per medicine' },
-      { field: 'Data boundary', value: 'Formatted locally in your browser; nothing is transmitted externally' },
+      { field: 'Your medicines', value: 'Generics, drug class, coverage status' },
+      { field: 'Evidence', value: 'Mechanism, guidance, and label basis' },
+      { field: 'Notes', value: 'Local notes per medicine' },
+      { field: 'Privacy', value: 'Browser only; nothing sent' },
     ],
-    footerNote: 'Designed for direct review with a prescribing physician or pharmacist.',
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    q: 'What is MEDCHECK?',
-    a: 'MEDCHECK is an evidence-cited medication safety checker. It resolves brand and generic drug names to canonical active ingredients, evaluates pairwise drug interactions against OpenFDA prescribing labels and curated clinical rules, scores cumulative gastrointestinal stress with Stomach Guardian, and produces a 24-hour food and dose schedule.',
+    q: 'Is this free?',
+    a: 'Yes. No account, no card, no ads.',
   },
   {
-    q: 'How is it different from asking a general chatbot?',
-    a: 'A general chatbot predicts plausible prose from a prompt. MEDCHECK begins with structured OpenFDA label monographs and deterministic pharmacological rule tables, cites the underlying label or guideline source on every flagged pair, and states explicitly when label data for a medicine is incomplete.',
+    q: 'Does it work with Crocin?',
+    a: 'Yes: Crocin and Dolo are paracetamol, Ecosprin is aspirin, and MEDCHECK checks each under its real name.',
   },
   {
     q: 'Does it replace my doctor?',
-    a: 'No. MEDCHECK provides informational clinical pharmacology data, not a diagnosis or individualized medical advice. Always consult your prescribing physician or pharmacist before starting, stopping, or changing any medicine, and use the exported summary to support that conversation.',
-  },
-  {
-    q: 'Will it recognize Indian and international brand names?',
-    a: 'Yes. Select Indian and international brand aliases, including Crocin, Dolo, Ecosprin, Brufen, Combiflam, Pan 40, and Omez, are resolved to their generic active ingredients before interaction and gastrointestinal risk analysis runs.',
-  },
-  {
-    q: 'How is my data handled?',
-    a: 'Anonymous guest sessions require no signup, no payment card, no advertising trackers, and no data selling. Your active medicine basket and notes remain in your local browser storage unless you choose to register an account.',
-  },
-  {
-    q: 'What does it cost?',
-    a: 'Nothing. All features in the safety dashboard, Drug Explorer, and doctor report export are free to use because the underlying prescribing label records are public.',
+    a: 'No. Decisions stay with you and your doctor or pharmacist.',
   },
 ];
 
@@ -428,16 +406,14 @@ export function Landing() {
             <div className="ed-hero-main">
               <div className="ed-kicker ed-mono">
                 <DocumentIcon size={15} />
-                <span>Evidence-cited medication safety</span>
+                <span>Indian brands included: Crocin, Dolo, Ecosprin</span>
               </div>
 
               <h1 id="hero-heading">Medication safety, checked against the label.</h1>
 
               <p className="ed-lede">
-                MEDCHECK evaluates your regimen against OpenFDA prescribing labels and curated clinical rules to surface
-                drug interactions, side-effect compounding, food and timing conflicts, and Stomach Guardian stomach risk.
-                Enter prescription drugs, over-the-counter medicines, or common brands to review every pair before you
-                take them together.
+                MEDCHECK checks your medicines against OpenFDA prescribing labels and clinical rules: interactions, side
+                effects that add up, food and timing clashes, and stomach risk.
               </p>
 
               <div className="ed-scan-wrap">
@@ -580,7 +556,7 @@ export function Landing() {
                 )}
 
                 <p className="ed-scan-hint ed-meta" id="scanHint">
-                  Free to run · No account · No card · Anonymous guest session
+                  Free, no account required.
                 </p>
               </div>
             </div>
@@ -617,26 +593,22 @@ export function Landing() {
           </div>
         </section>
 
-        {/* 3. THE WORKED EXAMPLE (DOCKET) */}
+        {/* 3. THE WORKED EXAMPLE */}
         <section id="example" className="ed-section" aria-labelledby="example-heading">
           <div className="ed-wrap">
             <div className="ed-sec-head">
-              <div className="ed-mono">Section 01 · Worked Clinical Docket</div>
-              <h2 id="example-heading">Case file: Warfarin, Aspirin, Ibuprofen</h2>
-              <p>
-                A three-agent regimen combining an oral anticoagulant with two NSAIDs, evaluated against OpenFDA
-                prescribing labels and deterministic clinical rules.
-              </p>
+              <h2 id="example-heading">An example: Warfarin, Aspirin, Ibuprofen</h2>
+              <p>Three common medicines, checked pair by pair against their labels.</p>
             </div>
 
             <div className="ed-docket-wrap">
               <table className="ed-docket-table">
                 <thead>
                   <tr>
-                    <th scope="col">Pair / Assessment</th>
+                    <th scope="col">Pair</th>
                     <th scope="col">Severity</th>
-                    <th scope="col">Mechanism in plain words</th>
-                    <th scope="col">OpenFDA and clinical basis</th>
+                    <th scope="col">Mechanism</th>
+                    <th scope="col">Source</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -645,28 +617,62 @@ export function Landing() {
                       <td className="ed-docket-pair">{row.pair}</td>
                       <td className={row.severityClass}>{row.severityLabel}</td>
                       <td>{row.mechanism}</td>
-                      <td className="ed-docket-cite">{row.citation}</td>
+                      <td className="ed-docket-cite">
+                        FDA label:{' '}
+                        {row.drugs.map((drug, idx) => (
+                          <React.Fragment key={drug}>
+                            {idx > 0 && ', '}
+                            <a
+                              href={`https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=${drug.toLowerCase()}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="ed-text-link"
+                              style={{
+                                display: 'inline',
+                                minHeight: 'auto',
+                                padding: '0 0 1px',
+                                fontSize: 'inherit',
+                                letterSpacing: 'inherit',
+                                textTransform: 'none',
+                              }}
+                            >
+                              {drug}
+                            </a>
+                          </React.Fragment>
+                        ))}
+                      </td>
                     </tr>
                   ))}
                   <tr className="ed-docket-outcome">
                     <td className="ed-docket-pair">Stomach Guardian outcome</td>
                     <td className="sev-crit">High · 100 / 100</td>
                     <td>
-                      Each medicine starts with a stomach stress score of its own (Warfarin 50, Aspirin 75, Ibuprofen 85;
-                      average 70). Two NSAID painkillers together add +25, and a blood thinner taken with an NSAID adds
-                      +30 for bleeding risk. The total is capped at 100.
+                      Baseline 70 (Warfarin 50, Aspirin 75, Ibuprofen 85) plus +25 dual-NSAID and +30 bleed, capped at
+                      100.
                     </td>
                     <td className="ed-docket-cite">
-                      MEDCHECK Stomach Guardian scoring rules; OpenFDA label warnings on stomach bleeding and ulcers
+                      The labels&apos; warnings on stomach bleeding and ulcers
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
+            <figure className="ed-example-figure">
+              <img
+                src="/critical-interaction.png"
+                alt="MEDCHECK dashboard showing a critical interaction warning"
+              />
+              <figcaption className="ed-meta">
+                The same check, in the dashboard.
+              </figcaption>
+            </figure>
+
             <p className="ed-docket-cite" style={{ marginTop: '12px', marginBottom: 0 }}>
-              The Stomach Guardian score is MEDCHECK&apos;s own way of adding up stomach risk from the warnings on each
-              medicine&apos;s label. It is not a clinical standard or a medical measurement.
+              Stomach Guardian is MEDCHECK&apos;s label-based risk sum, not a medical measurement.
+            </p>
+            <p className="ed-docket-cite" style={{ marginTop: '4px', marginBottom: 0 }}>
+              If you&apos;re not sure about your own medicines, ask your pharmacist.
             </p>
 
             <div className="ed-docket-action">
@@ -674,21 +680,19 @@ export function Landing() {
                 Run this case in the dashboard
               </button>
               <span className="ed-meta" style={{ color: 'var(--ink-muted)' }}>
-                Preset: Sarah&apos;s Demo (sarah-demo) · 2 Critical · 1 Caution
+                A real run through the live checker, 30 Nov 2026, 9:31 pm: 2 Critical, 1 Caution, stomach stress 100
+                out of 100.
               </span>
             </div>
           </div>
         </section>
 
-        {/* 4. THE CHECKER (LEDGER + TABBED DOCKET) */}
+        {/* 4. THE CHECKER (FEATURES) */}
         <section id="checker" className="ed-section" aria-labelledby="checker-heading">
           <div className="ed-wrap">
             <div className="ed-sec-head">
-              <div className="ed-mono">Section 02 · Capabilities Ledger</div>
-              <h2 id="checker-heading">Six steps from drug name to clinical dossier</h2>
-              <p>
-                Select any numbered step in the ledger to inspect its underlying rule structure and output record.
-              </p>
+              <h2 id="checker-heading">What MEDCHECK checks</h2>
+              <p>Pick a step to see what it does.</p>
             </div>
 
             <div className="ed-checker-grid">
@@ -728,7 +732,7 @@ export function Landing() {
               >
                 <div key={currentTab.id} className="ed-specimen-body">
                   <div className="ed-specimen-header">
-                    <span className="ed-mono">{currentTab.docketCode}</span>
+                    <span className="ed-mono">{currentTab.name}</span>
                     <currentTab.Icon size={18} />
                   </div>
 
@@ -747,7 +751,7 @@ export function Landing() {
                     </table>
                   </div>
 
-                  <p className="ed-specimen-foot">{currentTab.footerNote}</p>
+                  {currentTab.footerNote && <p className="ed-specimen-foot">{currentTab.footerNote}</p>}
                 </div>
               </div>
             </div>
@@ -758,113 +762,96 @@ export function Landing() {
         <section id="modes" className="ed-section" aria-labelledby="modes-heading">
           <div className="ed-wrap">
             <div className="ed-sec-head">
-              <div className="ed-mono">Section 03 · Operating Modes</div>
               <h2 id="modes-heading">Guardian and Co-pilot</h2>
-              <p>Use automated regimen screening or step through every pharmacological record manually.</p>
+              <p>Two ways to use it.</p>
             </div>
 
             <div className="ed-modes-grid">
               <article className="ed-mode-sheet forest-top ed-mode-primary">
                 <div className="ed-mode-head">
-                  <span className="ed-mono" style={{ color: 'var(--forest)' }}>
-                    Mode 01 · Hands-off
-                  </span>
-                  <div className="ed-mode-badges">
-                    <span className="ed-tag safe">Start here</span>
-                    <ShieldIcon size={18} />
-                  </div>
+                  <span className="ed-tag safe">Start here</span>
+                  <ShieldIcon size={18} />
                 </div>
                 <h3>Guardian</h3>
                 <p className="ed-mode-lede">
-                  Built for patients and caregivers who want clear safety flags and an ordered daily schedule without
-                  parsing monographs by hand.
+                  Clear flags and a schedule without reading labels.
                 </p>
 
-                <ol className="ed-mode-steps">
-                  <li>
-                    <span className="step-num">01</span>
-                    <div>
-                      <strong>How it works</strong>
-                      Resolves generic ingredients, scores every pair against OpenFDA labels and curated rules, and
-                      calculates the Stomach Guardian composite score automatically.
-                    </div>
+                <ul
+                  style={{
+                    listStyle: 'none',
+                    margin: 0,
+                    padding: 0,
+                    borderTop: '1px solid var(--rule-mid)',
+                  }}
+                >
+                  <li
+                    style={{
+                      padding: '12px 0',
+                      borderBottom: '1px solid var(--rule)',
+                      fontSize: '0.92rem',
+                      lineHeight: 1.55,
+                    }}
+                  >
+                    Checks pairs and scores stomach stress automatically.
                   </li>
-                  <li>
-                    <span className="step-num">02</span>
-                    <div>
-                      <strong>Involvement</strong>
-                      Review the severity summary and inspect the generated 24-hour food and spacing plan before taking
-                      action.
-                    </div>
+                  <li
+                    style={{
+                      padding: '12px 0',
+                      borderBottom: '1px solid var(--rule)',
+                      fontSize: '0.92rem',
+                      lineHeight: 1.55,
+                    }}
+                  >
+                    Review flags and follow your timing plan.
                   </li>
-                  <li>
-                    <span className="step-num">03</span>
-                    <div>
-                      <strong>Control</strong>
-                      Your basket and wake time define the guardrails; nothing is altered, submitted, or shared without
-                      your explicit choice.
-                    </div>
+                  <li style={{ padding: '12px 0 0', fontSize: '0.92rem', lineHeight: 1.55 }}>
+                    Your basket and wake time stay private.
                   </li>
-                </ol>
+                </ul>
               </article>
 
               <article className="ed-mode-sheet">
                 <div className="ed-mode-head">
-                  <span className="ed-mono" style={{ color: 'var(--terracotta)' }}>
-                    Mode 02 · Hands-on
-                  </span>
+                  <h3 style={{ margin: 0 }}>Co-pilot</h3>
                   <BalanceIcon size={18} />
                 </div>
-                <h3>Co-pilot</h3>
                 <p className="ed-mode-lede">
-                  Built for clinicians, pharmacists, and attentive patients who want to inspect mechanisms, evidence
-                  sources, and coverage directly.
+                  Inspect mechanisms, sources, and coverage directly.
                 </p>
 
-                <ol className="ed-mode-steps">
-                  <li>
-                    <span className="step-num">01</span>
-                    <div>
-                      <strong>How it works</strong>
-                      Opens the interactive interaction matrix, side-effect compounding ledger, individual drug dossiers,
-                      and rule provenance side by side.
-                    </div>
+                <ul
+                  style={{
+                    listStyle: 'none',
+                    margin: '0 0 16px',
+                    padding: '14px 0',
+                    borderTop: '1px solid var(--rule-mid)',
+                    borderBottom: '1px solid var(--rule)',
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+                    gap: '10px 20px',
+                    fontSize: '0.92rem',
+                    lineHeight: 1.5,
+                  }}
+                >
+                  <li style={{ padding: '8px 10px', backgroundColor: 'var(--paper)', border: '1px solid var(--rule)' }}>
+                    The interaction matrix
                   </li>
-                  <li>
-                    <span className="step-num">02</span>
-                    <div>
-                      <strong>Involvement</strong>
-                      Examine underlying mechanisms, check partial-data flags, and compare timing windows or alternative
-                      analgesics directly in the workspace.
-                    </div>
+                  <li style={{ padding: '8px 10px', backgroundColor: 'var(--paper)', border: '1px solid var(--rule)' }}>
+                    How side effects add up
                   </li>
-                  <li>
-                    <span className="step-num">03</span>
-                    <div>
-                      <strong>Control</strong>
-                      Add or remove compounds freely, adjust wake timing, attach personal notes, and print the doctor
-                      summary on demand.
-                    </div>
+                  <li style={{ padding: '8px 10px', backgroundColor: 'var(--paper)', border: '1px solid var(--rule)' }}>
+                    A page for each medicine
                   </li>
-                </ol>
-              </article>
-            </div>
-          </div>
-        </section>
+                  <li style={{ padding: '8px 10px', backgroundColor: 'var(--paper)', border: '1px solid var(--rule)' }}>
+                    The sources behind every flag
+                  </li>
+                </ul>
 
-        {/* 6. FREE STATEMENT */}
-        <section id="access" className="ed-section" aria-labelledby="free-heading">
-          <div className="ed-wrap">
-            <div className="ed-free-ledger">
-              <div className="ed-mono">Public Access Ledger</div>
-              <h2 id="free-heading">Free. No account, no card, no advertising, no data selling.</h2>
-              <p>
-                Every analysis runs on public OpenFDA prescribing label data and curated pharmacological rules over
-                anonymous guest sessions.
-              </p>
-              <Link to="/app" className="ed-btn-outline">
-                Open the Safety Dashboard
-              </Link>
+                <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--ink-muted)', lineHeight: 1.55 }}>
+                  Edit medicines, add notes, print the doctor summary.
+                </p>
+              </article>
             </div>
           </div>
         </section>
@@ -873,9 +860,7 @@ export function Landing() {
         <section id="questions" className="ed-section" aria-labelledby="questions-heading">
           <div className="ed-wrap">
             <div className="ed-sec-head">
-              <div className="ed-mono">Section 04 · Questions</div>
               <h2 id="questions-heading">Common questions</h2>
-              <p>Direct answers on label sources, brand resolution, privacy, and clinical boundaries.</p>
             </div>
 
             <div className="ed-faq-list">
@@ -925,13 +910,16 @@ export function Landing() {
               <a href="#questions">Questions</a>
               <Link to="/app">Safety Dashboard</Link>
               <Link to="/explorer">Drug Explorer</Link>
+              <Link to="/how-it-works">How it works</Link>
+              <Link to="/privacy">Privacy</Link>
+              <Link to="/terms">Terms</Link>
             </nav>
           </div>
 
           <Disclaimer variant="footer" />
 
           <p className="ed-footer-meta">
-            MEDCHECK v2.0 · OpenFDA Prescribing Labels and Curated Pharmacological Rules
+            MEDCHECK
           </p>
         </div>
       </footer>

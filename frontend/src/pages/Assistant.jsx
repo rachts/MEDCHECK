@@ -283,7 +283,7 @@ function MedicineDocket({ entry }) {
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="inline-flex items-center gap-1.5 font-ibm-mono text-[11px] uppercase tracking-[0.07em] text-[#1a1a18] font-medium">
                 <ShieldIcon size={13} />
-                <span>Stomach Guardian Stomach Risk</span>
+                <span>Stomach Guardian score</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="font-newsreader text-base font-semibold tabular-nums text-[#1a1a18]">
@@ -387,7 +387,7 @@ function MedicineDocket({ entry }) {
           </div>
         ) : (
           <p className="font-ibm-serif text-xs text-[#57534a]">
-            No pairwise interaction rules are indexed for this medicine in the curated clinical rule table. Use the Safety Dashboard to check a specific medicine combination.
+            MEDCHECK has no interaction rules recorded for this medicine. Use the Safety Dashboard to check a specific combination.
           </p>
         )}
       </section>
@@ -557,17 +557,17 @@ export function Assistant() {
             Plain-Language Label Reader
           </h1>
           <p className="text-[16px] text-[#2d2b26] leading-relaxed font-ibm-serif max-w-2xl">
-            Enter the name of a medicine you are taking to read a plain-language summary alongside its complete label profile, grounded strictly in MEDCHECK clinical records.
+            Enter the name of a medicine you are taking to read a short summary alongside its full label profile, taken only from MEDCHECK&apos;s own records.
           </p>
         </header>
 
         {/* Ruled Conversation Ledger */}
-        <section aria-label="Medicine conversation ledger" className="flex flex-col gap-5">
+        <section aria-label="Medicine conversation" className="flex flex-col gap-5">
           {entries.length === 0 && !loading && !requestError && (
             <div className="ed-sheet p-4 sm:p-5 flex flex-col gap-2.5">
               <div className="pb-2 border-b border-[#d5cfc0]">
                 <span className="font-ibm-mono text-[11px] uppercase tracking-[0.08em] text-[#1a1a18] font-medium">
-                  Consultation Ledger
+                  Your questions
                 </span>
               </div>
               <p className="font-ibm-serif text-sm text-[#2d2b26] leading-relaxed">
@@ -861,7 +861,7 @@ export function Assistant() {
                           ? `Resolved from "${entry.queriedInput}"`
                           : entry.isFollowUp
                           ? 'Follow-up response'
-                          : 'Canonical label record'}
+                          : 'Label record'}
                       </p>
                     </div>
                   </div>
@@ -893,7 +893,7 @@ export function Assistant() {
                           : 'Plain-Language Summary'}
                       </span>
                       <span className="font-ibm-mono text-[11px] text-[#57534a]">
-                        Grounded strictly in label data
+                        From the label only
                       </span>
                     </div>
                     <FormattedAnswer text={entry.answer} />
@@ -924,7 +924,7 @@ export function Assistant() {
                 READING THE LABEL
               </span>
               <span className="font-ibm-serif text-xs text-[#57534a]">
-                Resolving canonical profile and label guidance
+                Finding the profile and label
               </span>
             </div>
           )}

@@ -284,7 +284,7 @@ export function AppInterface() {
                         to={`/medicine/${encodeURIComponent(medicines[0].name)}`}
                         className="ed-btn-outline"
                       >
-                        <span>Open Full Clinical Dossier</span>
+                        <span>Open full report</span>
                         <ArrowRightIcon size={14} />
                       </Link>
                     </div>
@@ -308,7 +308,7 @@ export function AppInterface() {
                       </div>
                     </div>
                     <p className="text-sm text-[#2d2b26] leading-relaxed">
-                      While no known interactions were detected among verified compounds, your basket contains unverified medicine(s) with limited pharmacological data. Consequently, full regimen safety cannot be certified.
+                      While no known interactions were detected among the medicines we could verify, your basket contains medicine(s) we could not verify, so full safety cannot be confirmed.
                     </p>
                     {limitedDataWarnings.length > 0 && (
                       <ul className="space-y-1.5 text-xs text-[#2d2b26] bg-[#f4eee0] p-3 border border-[#8a5300]">

@@ -17,21 +17,15 @@ export function Footer() {
           <span className="font-newsreader text-[22px] font-semibold text-[#1a1a18] tracking-[0.02em] leading-none">
             MEDCHECK
           </span>
-          <span className="font-ibm-mono text-[11px] font-medium uppercase tracking-[0.08em] py-0.5 px-1.5 bg-[#f8f6f0] text-[#57534a] border border-[#b7b09d]">
-            v2.0
-          </span>
         </div>
 
         {/* Center Clinical Copy */}
         <div className="text-center max-w-lg text-xs leading-relaxed text-[#57534a] font-ibm-serif">
-          © {new Date().getFullYear()} MEDCHECK. Built on OpenFDA drug label data &amp; curated pharmacological rules.
-          <p className="mt-1 font-ibm-serif italic text-[#57534a] text-xs">
-            Evidence-cited clinical safety intelligence.
-          </p>
+          © {new Date().getFullYear()} MEDCHECK.
         </div>
 
         {/* Navigation Links */}
-        <div className="flex gap-5 font-ibm-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#1a1a18]">
+        <div className="flex flex-wrap justify-center gap-5 font-ibm-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#1a1a18]">
           <Link
             to="/app"
             className="hover:text-[#8b2500] hover:underline underline-offset-4 transition-colors min-h-[44px] inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
@@ -49,6 +43,24 @@ export function Footer() {
             className="hover:text-[#8b2500] hover:underline underline-offset-4 transition-colors min-h-[44px] inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
           >
             Account
+          </Link>
+          <Link
+            to="/how-it-works"
+            className="hover:text-[#8b2500] hover:underline underline-offset-4 transition-colors min-h-[44px] inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
+          >
+            How it works
+          </Link>
+          <Link
+            to="/privacy"
+            className="hover:text-[#8b2500] hover:underline underline-offset-4 transition-colors min-h-[44px] inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
+          >
+            Privacy
+          </Link>
+          <Link
+            to="/terms"
+            className="hover:text-[#8b2500] hover:underline underline-offset-4 transition-colors min-h-[44px] inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b2500] focus-visible:outline-offset-2"
+          >
+            Terms
           </Link>
         </div>
       </div>
