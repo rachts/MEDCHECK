@@ -376,3 +376,9 @@ LANDING_REDESIGN_PROMPT_V2.md
 # ==============================================================================
 /reel/
 /reel-remotion/
+
+# Untracked working files (kept locally)
+/.env.example
+/CHANGELOG_CLINICAL.md
+/CONTRIBUTING.md
+/supabase/
