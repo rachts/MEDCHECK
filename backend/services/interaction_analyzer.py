@@ -208,6 +208,8 @@ async def analyze_drug_pair(
 
     if found_in_a or found_in_b:
         severity = Severity.HIGH if is_boxed_warning else Severity.MODERATE
+        # Label cross-referencing only confirms textual co-occurrence, not a curated
+        # pair-verified interaction, so ESTABLISHED confidence is reserved for KNOWN_CLINICAL_RULES.
         return InteractionItem(
             drug_a=drug_a,
             drug_b=drug_b,
@@ -215,8 +217,12 @@ async def analyze_drug_pair(
             explanation=f"Official FDA drug labeling for {drug_a} documents interaction considerations with {drug_b}.",
             mechanism=f"FDA Label Excerpt: {excerpt[:180]}..." if excerpt else "Documented in FDA drug interaction and warning sections.",
             action_guidance="Review dosage schedule and precautions with your healthcare provider or pharmacist.",
-            evidence_source="OpenFDA Drug Labeling Section" if not is_boxed_warning else "FDA Boxed Warning Section",
-            confidence=RuleConfidence.ESTABLISHED if is_boxed_warning else RuleConfidence.THEORETICAL,
+            evidence_source=(
+                "FDA Boxed Warning Section (textual co-occurrence, not pair-verified)"
+                if is_boxed_warning
+                else "OpenFDA Drug Labeling Section"
+            ),
+            confidence=RuleConfidence.THEORETICAL,
             last_reviewed=_label_review_date()
         )
 

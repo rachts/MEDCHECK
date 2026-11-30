@@ -62,6 +62,8 @@ class Settings(BaseSettings):
     # Frontend Auth page URL used when composing password reset links; a
     # deployment overrides this with its real /auth URL.
     PASSWORD_RESET_LINK_BASE: str = "http://localhost:5173/auth"
+    # Check new and reset passwords against HaveIBeenPwned Pwned Passwords (k-anonymity).
+    HIBP_BREACH_CHECK: bool = True
 
     # Transport security. Enable only when this process terminates TLS itself;
     # behind a TLS-terminating reverse proxy it would cause a redirect loop.
@@ -113,6 +115,34 @@ class Settings(BaseSettings):
                     val = val.rstrip("/")
                 cleaned.append(val)
         return cleaned
+
+    @property
+    def content_security_policy(self) -> str:
+        # Content-Security-Policy for API-served responses.
+        #
+        # script-src is pinned to 'self' with no 'unsafe-inline' / 'unsafe-eval', which is
+        # what actually blocks reflected-XSS execution. style-src retains 'unsafe-inline'
+        # because the React SPA applies severity colours and progress-bar widths through
+        # inline `style` attributes; removing it would break rendering without closing a
+        # script-execution path. object-src/base-uri/frame-ancestors/form-action are locked
+        # down so an injected <object>, <base> or form cannot be used as a pivot.
+        connect_sources = ["'self'"]
+        if self.ENV not in HARDENED_ENVIRONMENTS:
+            connect_sources.extend(["http://localhost:*", "http://127.0.0.1:*"])
+        connect_sources.append("https://api.fda.gov")
+        connect_src = " ".join(connect_sources)
+        return (
+            "default-src 'self'; "
+            "script-src 'self'; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            "font-src 'self' https://fonts.gstatic.com; "
+            f"connect-src {connect_src}; "
+            "img-src 'self' data: https:; "
+            "object-src 'none'; "
+            "base-uri 'self'; "
+            "frame-ancestors 'none'; "
+            "form-action 'self'"
+        )
 
 settings = Settings()
 

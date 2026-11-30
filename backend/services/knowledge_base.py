@@ -347,6 +347,7 @@ CURATED_MEDICINE_PROFILES: Dict[str, Dict[str, Any]] = {
                 "If taken with daily Aspirin, take Ibuprofen at least 8 hours before or 30 minutes after Aspirin."
             ]
         },
+        "stomach_health_score_rationale": "High GI stress (85): high ulcer risk, moderate bleeding and nausea risk, reflux aggravation, and diarrhea.",
         "lifestyle_warnings": [
             "Maintain optimal hydration to protect renal perfusion.",
             "Avoid concurrent use of other OTC pain relievers (Naproxen, Aspirin) without consult."
@@ -396,6 +397,7 @@ CURATED_MEDICINE_PROFILES: Dict[str, Dict[str, Any]] = {
                 "Do not discontinue cardioprotective baby aspirin without doctor guidance."
             ]
         },
+        "stomach_health_score_rationale": "High GI stress (75): high ulcer and bleeding risk with reflux aggravation, despite low nausea risk and no bowel shift.",
         "lifestyle_warnings": [
             "Inform dentists and surgeons of aspirin use prior to procedures.",
             "Do not give to children or teenagers recovering from viral infections (Reye's syndrome risk)."
@@ -444,6 +446,7 @@ CURATED_MEDICINE_PROFILES: Dict[str, Dict[str, Any]] = {
                 "Avoid co-administration with OTC NSAIDs (Advil, Aleve, Aspirin) without physician oversight."
             ]
         },
+        "stomach_health_score_rationale": "Moderate GI stress (50): low ulcer and nausea risk with no reflux or bowel shift, driven by high bleeding risk if an ulcer is present.",
         "lifestyle_warnings": [
             "Regular INR blood tests required.",
             "Wear a medical alert bracelet indicating anticoagulant therapy."
@@ -485,6 +488,7 @@ CURATED_MEDICINE_PROFILES: Dict[str, Dict[str, Any]] = {
                 "Never exceed 4,000mg/24hr (or 2,000mg in elderly/liver disease) to avoid hepatotoxicity."
             ]
         },
+        "stomach_health_score_rationale": "Gentle GI profile (10): low nausea and ulcer risk, no bleeding risk, no reflux aggravation, and no bowel shift.",
         "lifestyle_warnings": [
             "Check all multi-symptom cold/flu medications for hidden acetaminophen content."
         ]
@@ -526,6 +530,7 @@ CURATED_MEDICINE_PROFILES: Dict[str, Dict[str, Any]] = {
                 "Complete the full prescribed course even if symptoms improve."
             ]
         },
+        "stomach_health_score_rationale": "Moderate GI stress (45): moderate nausea risk and diarrhea, with low ulcer risk, no bleeding risk, and no reflux aggravation.",
         "lifestyle_warnings": [
             "Report severe, watery diarrhea or yellowing of the eyes/skin to your doctor immediately."
         ]
@@ -566,6 +571,7 @@ CURATED_MEDICINE_PROFILES: Dict[str, Dict[str, Any]] = {
                 "Never drink on an empty stomach."
             ]
         },
+        "stomach_health_score_rationale": "High GI stress (70): high bleeding risk, moderate ulcer and nausea risk, reflux aggravation, and diarrhea.",
         "lifestyle_warnings": [
             "Substance interaction risk."
         ]
@@ -606,6 +612,7 @@ CURATED_MEDICINE_PROFILES: Dict[str, Dict[str, Any]] = {
                 "Avoid large amounts of alcohol which increase liver toxicity risk."
             ]
         },
+        "stomach_health_score_rationale": "Gentle GI profile (15): low nausea and ulcer risk, no bleeding risk, and no reflux aggravation, with diarrhea noted.",
         "lifestyle_warnings": [
             "Report unexplained muscle pain, tenderness, or weakness to your doctor immediately."
         ]
@@ -654,6 +661,7 @@ CURATED_MEDICINE_PROFILES: Dict[str, Dict[str, Any]] = {
                 "Extended-release (ER) formulations greatly reduce diarrhea."
             ]
         },
+        "stomach_health_score_rationale": "Moderate GI stress (60): high nausea risk and diarrhea, despite low ulcer risk, no bleeding risk, and no reflux aggravation.",
         "lifestyle_warnings": [
             "Withhold metformin prior to iodinated radiocontrast imaging procedures."
         ]
@@ -694,6 +702,7 @@ CURATED_MEDICINE_PROFILES: Dict[str, Dict[str, Any]] = {
                 "Stay well hydrated to prevent sudden drops in blood pressure."
             ]
         },
+        "stomach_health_score_rationale": "Gentle GI profile (10): low nausea and ulcer risk, no bleeding risk, no reflux aggravation, and no bowel shift.",
         "lifestyle_warnings": [
             "Seek emergency care immediately if facial or throat swelling occurs."
         ]
@@ -734,6 +743,7 @@ CURATED_MEDICINE_PROFILES: Dict[str, Dict[str, Any]] = {
                 "Swallow capsule whole; do not chew or crush delayed-release granules."
             ]
         },
+        "stomach_health_score_rationale": "Gentle GI profile (5): acid-suppressing gastroprotective agent with low nausea and ulcer risk, no bleeding risk, no reflux aggravation, and no bowel shift.",
         "lifestyle_warnings": [
             "Use for the shortest duration necessary; consult doctor if heartburn persists beyond 14 days."
         ]
@@ -780,6 +790,7 @@ CURATED_MEDICINE_PROFILES: Dict[str, Dict[str, Any]] = {
                 "Take with a full 8 oz glass of pure water."
             ]
         },
+        "stomach_health_score_rationale": "Gentle GI profile (5): low nausea and ulcer risk, no bleeding risk, no reflux aggravation, and no bowel shift.",
         "lifestyle_warnings": [
             "Do not switch between generic and brand name thyroid preparations without TSH level check."
         ]
@@ -820,6 +831,7 @@ CURATED_MEDICINE_PROFILES: Dict[str, Dict[str, Any]] = {
                 "Complete full prescribed antibiotic regimen."
             ]
         },
+        "stomach_health_score_rationale": "Gentle GI profile (25): low nausea and ulcer risk, no bleeding risk, and no reflux aggravation, with diarrhea noted.",
         "lifestyle_warnings": [
             "Confirm absence of penicillin allergies before starting therapy."
         ]
@@ -869,6 +881,7 @@ CURATED_MEDICINE_PROFILES: Dict[str, Dict[str, Any]] = {
                 "Provides protective mucosal cushioning against NSAID-induced ulcers."
             ]
         },
+        "stomach_health_score_rationale": "Gentle GI profile (10): acid-suppressing gastroprotective agent with low nausea and ulcer risk, no bleeding risk, no reflux aggravation, and no bowel shift.",
         "lifestyle_warnings": [
             "Do not crush or chew delayed-release tablets.",
             "Long-term daily use (>1 year) may warrant monitoring of serum magnesium and vitamin B12."
@@ -918,6 +931,7 @@ CURATED_MEDICINE_PROFILES: Dict[str, Dict[str, Any]] = {
                 "Consider co-prescription of gastroprotective PPI (Pantoprazole, Omeprazole)."
             ]
         },
+        "stomach_health_score_rationale": "High GI stress (80): high ulcer and bleeding risk, moderate nausea risk, reflux aggravation, and diarrhea.",
         "lifestyle_warnings": [
             "Maintain adequate hydration to safeguard renal perfusion.",
             "Use lowest effective dose for shortest possible duration to minimize cardiovascular thrombotic and renal risk.",

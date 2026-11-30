@@ -113,6 +113,18 @@ def test_client_error_accepts_a_realistic_react_component_stack():
     assert resp.status_code == 200
 
 
+def test_client_error_docstring_documents_log_sink():
+    """SEC-005: log_client_error docstring must document the plain-text sink and HTML escaping rule."""
+    from routers.client_error import log_client_error
+
+    doc = log_client_error.__doc__ or ""
+    assert "Render's log viewer" in doc
+    assert (
+        "If these fields are ever rendered in an HTML log viewer, "
+        "they must be HTML-escaped at that sink."
+    ) in doc
+
+
 # ==============================================================================
 # POST /api/basket/analyze  (audit item 48)
 # ==============================================================================

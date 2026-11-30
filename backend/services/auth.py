@@ -1,4 +1,5 @@
 import os
+import time
 import hashlib
 import secrets
 import sqlite3
@@ -6,6 +7,7 @@ import uuid
 import logging
 import bcrypt
 import anyio
+import httpx
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Dict, Any
@@ -380,6 +382,103 @@ async def reset_password_with_token(token: str, new_password: str) -> bool:
     return await anyio.to_thread.run_sync(
         _sync_reset_password_with_token, token, new_password
     )
+
+
+GUEST_CLEANUP_INTERVAL_SECONDS = 3600
+_last_guest_cleanup_at: Optional[float] = None
+
+HIBP_RANGE_URL = "https://api.pwnedpasswords.com/range/"
+HIBP_TIMEOUT_SECONDS = 2.0
+
+
+def _sync_cleanup_stale_guests() -> int:
+    """Delete guest users older than 30 days and return the number of deleted rows."""
+    with closing(_get_sqlite_auth_conn()) as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            "DELETE FROM users WHERE is_guest = 1 AND created_at < datetime('now', '-30 days')"
+        )
+        deleted = cursor.rowcount if cursor.rowcount and cursor.rowcount > 0 else 0
+        conn.commit()
+    if deleted:
+        logger.info("Cleaned up %d stale guest account(s) older than 30 days.", deleted)
+    return deleted
+
+
+async def cleanup_stale_guests() -> int:
+    """Asynchronously delete guest user rows older than 30 days."""
+    return await anyio.to_thread.run_sync(_sync_cleanup_stale_guests)
+
+
+async def maybe_cleanup_stale_guests() -> int:
+    """Run stale guest cleanup at most once per hour per process, logging any failure."""
+    global _last_guest_cleanup_at
+    now = time.monotonic()
+    if (
+        _last_guest_cleanup_at is not None
+        and (now - _last_guest_cleanup_at) < GUEST_CLEANUP_INTERVAL_SECONDS
+    ):
+        return 0
+    _last_guest_cleanup_at = now
+    try:
+        return await cleanup_stale_guests()
+    except Exception as exc:
+        logger.warning("Stale guest cleanup failed (%s): %s", type(exc).__name__, exc)
+        return 0
+
+
+async def is_breached_password(password: str) -> bool:
+    """
+    Check a password against HaveIBeenPwned Pwned Passwords via k-anonymity.
+
+    Only the first 5 characters of the uppercase SHA-1 digest are sent over HTTPS
+    with a 2-second timeout. Fails open (logs a warning and returns False) on any
+    network error, timeout, or non-200 HTTP response. Never logs the password or
+    full hash.
+    """
+    if not settings.HIBP_BREACH_CHECK:
+        return False
+
+    sha1_hex = hashlib.sha1(password.encode("utf-8")).hexdigest().upper()
+    prefix, suffix = sha1_hex[:5], sha1_hex[5:]
+
+    try:
+        async with httpx.AsyncClient(timeout=HIBP_TIMEOUT_SECONDS) as client:
+            resp = await client.get(f"{HIBP_RANGE_URL}{prefix}")
+        if resp.status_code != 200:
+            logger.warning(
+                "HIBP breach check returned HTTP %d; failing open.",
+                resp.status_code,
+            )
+            return False
+        for line in resp.text.splitlines():
+            line = line.strip()
+            if not line or ":" not in line:
+                continue
+            candidate_suffix, _, count_str = line.partition(":")
+            if candidate_suffix.strip().upper() == suffix:
+                try:
+                    return int(count_str.strip()) > 0
+                except ValueError:
+                    return False
+        return False
+    except Exception as exc:
+        logger.warning(
+            "HIBP breach check failed (%s: %s); failing open.",
+            type(exc).__name__,
+            exc,
+        )
+        return False
+
+
+def extract_token_identity(token: str) -> Optional[str]:
+    """Decode-only helper: returns the token's user identifier ('uid' or 'sub'), or None."""
+    try:
+        payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])
+        return payload.get("uid") or payload.get("sub")
+    except Exception:
+        return None
+
 
 async def get_current_user(
     request: Request,

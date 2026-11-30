@@ -8,15 +8,25 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 from fastapi.testclient import TestClient
 from main import app
-import main as main_module
+import routers.chat as chat_router
 from config import settings
 from services.auth import create_access_token
 from services import groq_client
+from services.knowledge_base import (
+    CURATED_MEDICINE_PROFILES,
+    FDC_BRAND_MAPPINGS,
+    get_or_build_medicine_profile,
+)
 from services.medicine_chat import (
     AI_FALLBACK_DISCLAIMER,
     SYSTEM_PROMPT_INITIAL,
     SYSTEM_PROMPT_FOLLOWUP,
     SYSTEM_PROMPT_FALLBACK,
+    compose_medicine_context,
+    format_canonical_medicine_name,
+    format_fdc_display_name,
+    get_known_interactions_for_medicine,
+    resolve_medicine_for_chat,
 )
 from models import DrugLabelResult
 
@@ -204,8 +214,8 @@ def test_chat_unknown_fallback_profile_branch_triggers_ai_fallback():
         )
 
     with (
-        patch.object(main_module, "resolve_medicine_for_chat", return_value=("mysterycompound", "MysteryBrand")),
-        patch.object(main_module, "fetch_and_cache_single_drug", new=AsyncMock(return_value=missing_label)),
+        patch.object(chat_router, "resolve_medicine_for_chat", return_value=("mysterycompound", "MysteryBrand")),
+        patch.object(chat_router, "fetch_and_cache_single_drug", new=AsyncMock(return_value=missing_label)),
         patch.object(groq_client, "call_groq_api", new=fake_groq),
     ):
         resp_ok = client.post(
@@ -224,8 +234,8 @@ def test_chat_unknown_fallback_profile_branch_triggers_ai_fallback():
     assert "MysteryBrand" in ok_data["answer"]
 
     with (
-        patch.object(main_module, "resolve_medicine_for_chat", return_value=("mysterycompound", "MysteryBrand")),
-        patch.object(main_module, "fetch_and_cache_single_drug", new=AsyncMock(return_value=missing_label)),
+        patch.object(chat_router, "resolve_medicine_for_chat", return_value=("mysterycompound", "MysteryBrand")),
+        patch.object(chat_router, "fetch_and_cache_single_drug", new=AsyncMock(return_value=missing_label)),
         patch.object(groq_client, "call_groq_api", new=AsyncMock(return_value=None)),
     ):
         resp_fail = client.post(
@@ -356,7 +366,7 @@ def test_chat_follow_up_question_uses_same_grounded_data():
         captured["system_prompt"] = system_prompt
         return "Avoid excessive alcohol because it raises the risk of lactic acidosis."
 
-    with patch.object(main_module, "call_groq_api", new=fake_groq):
+    with patch.object(chat_router, "call_groq_api", new=fake_groq):
         resp = client.post(
             "/api/chat",
             json={"medicine": "Metformin", "question": "Can I drink alcohol with this?"},
@@ -435,3 +445,158 @@ async def test_groq_client_no_key_smoke_and_request_shape(monkeypatch):
     assert call_args.kwargs["json"]["model"] == "openai/gpt-oss-120b"
     assert call_args.kwargs["json"]["temperature"] == 0.1
     assert call_args.kwargs["json"]["max_tokens"] == 800
+
+
+@pytest.mark.parametrize("brand,expected_ingredients", list(FDC_BRAND_MAPPINGS.items()))
+def test_chat_resolution_surfaces_all_fdc_ingredients(brand: str, expected_ingredients: list):
+    """Every FDC brand must resolve without alias collapse and include a dedicated block per ingredient."""
+    resolved = resolve_medicine_for_chat(brand)
+    assert resolved is not None, f"Failed to resolve FDC brand {brand!r}"
+    canonical_key, profile_query = resolved
+    assert profile_query.lower() == brand.lower()
+
+    profile = get_or_build_medicine_profile(profile_query)
+    assert profile.is_fdc is True
+    assert profile.fdc_ingredients == expected_ingredients
+
+    canonical_display = format_fdc_display_name(profile.fdc_ingredients)
+    ingredient_profiles = [get_or_build_medicine_profile(ing) for ing in profile.fdc_ingredients]
+    known_interactions, boxed_warning = get_known_interactions_for_medicine(
+        canonical_key,
+        fdc_ingredients=profile.fdc_ingredients,
+    )
+    context = compose_medicine_context(
+        canonical_display=canonical_display,
+        profile=profile,
+        known_interactions=known_interactions,
+        boxed_warning=boxed_warning,
+        typed_medicine=brand,
+        ingredient_profiles=ingredient_profiles,
+    )
+
+    assert "Fixed-Dose Combination: Yes" in context
+    assert f"MEDICINE PROFILE: {canonical_display}" in context
+    assert f"Name Typed by Visitor: {brand}" in context
+    assert "INGREDIENT PROFILES (ALL ACTIVE INGREDIENTS):" in context
+
+    ingredients_section = context.split("INGREDIENT PROFILES (ALL ACTIVE INGREDIENTS):", 1)[1]
+    for ing in expected_ingredients:
+        ing_profile = get_or_build_medicine_profile(ing)
+        assert format_canonical_medicine_name(ing) in canonical_display
+        assert f"Ingredient: {ing_profile.name} (Generic: {ing_profile.generic_name})" in ingredients_section
+        assert ing_profile.description in ingredients_section
+        assert (
+            f"- Stomach Health Score: {ing_profile.gi_profile.stomach_health_score}/100 "
+            f"(Risk tier: {ing_profile.gi_profile.risk_tier.value})"
+        ) in ingredients_section
+        for se in ing_profile.side_effects:
+            assert (
+                f"- {se.effect} (frequency: {se.frequency.value}, rate: {se.frequency_percentage}, "
+                f"severity: {se.severity}, category: {se.category})"
+            ) in ingredients_section
+
+
+def test_combiflam_chat_context_includes_paracetamol_side_effects():
+    """Regression test: Combiflam context includes paracetamol's block, curated side effects, and overdose/dose risks."""
+    resolved = resolve_medicine_for_chat("Combiflam")
+    assert resolved == ("ibuprofen", "Combiflam")
+
+    profile = get_or_build_medicine_profile("Combiflam")
+    assert profile.is_fdc is True
+    assert profile.fdc_ingredients == ["ibuprofen", "paracetamol"]
+
+    canonical_display = format_fdc_display_name(profile.fdc_ingredients)
+    assert canonical_display == "Ibuprofen + Paracetamol"
+
+    ingredient_profiles = [get_or_build_medicine_profile(ing) for ing in profile.fdc_ingredients]
+    known_interactions, boxed_warning = get_known_interactions_for_medicine(
+        "ibuprofen",
+        fdc_ingredients=profile.fdc_ingredients,
+    )
+    context = compose_medicine_context(
+        canonical_display=canonical_display,
+        profile=profile,
+        known_interactions=known_interactions,
+        boxed_warning=boxed_warning,
+        typed_medicine="Combiflam",
+        ingredient_profiles=ingredient_profiles,
+    )
+
+    assert "MEDICINE PROFILE: Ibuprofen + Paracetamol" in context
+    assert "Name Typed by Visitor: Combiflam" in context
+    assert "Fixed-Dose Combination: Yes" in context
+
+    ingredients_section = context.split("INGREDIENT PROFILES (ALL ACTIVE INGREDIENTS):", 1)[1]
+    assert "Ingredient: Paracetamol (Acetaminophen) (Generic: paracetamol)" in ingredients_section
+    paracetamol_block = ingredients_section.split(
+        "Ingredient: Paracetamol (Acetaminophen) (Generic: paracetamol)", 1
+    )[1]
+
+    for se in CURATED_MEDICINE_PROFILES["paracetamol"]["side_effects"]:
+        assert (
+            f"- {se['effect']} (frequency: {se['frequency']}, rate: {se['frequency_percentage']}, "
+            f"severity: {se['severity']}, category: {se['category']})"
+        ) in paracetamol_block
+
+    assert "Hepatotoxicity & Acute Liver Failure (Overdose)" in paracetamol_block
+    assert "4,000mg/24hr" in paracetamol_block
+    assert "CYP2E1" in paracetamol_block
+
+
+def test_non_fdc_chat_context_remains_unchanged():
+    """Non-FDC medicines do not emit an ingredient profiles block and keep single-ingredient display framing."""
+    resolved = resolve_medicine_for_chat("Dolo 650")
+    assert resolved == ("paracetamol", "Dolo 650")
+    profile = get_or_build_medicine_profile("Dolo 650")
+    assert profile.is_fdc is False
+    known_interactions, boxed_warning = get_known_interactions_for_medicine("paracetamol")
+
+    ctx_default = compose_medicine_context(
+        canonical_display=format_canonical_medicine_name("paracetamol"),
+        profile=profile,
+        known_interactions=known_interactions,
+        boxed_warning=boxed_warning,
+        typed_medicine="Dolo 650",
+    )
+    ctx_none = compose_medicine_context(
+        canonical_display=format_canonical_medicine_name("paracetamol"),
+        profile=profile,
+        known_interactions=known_interactions,
+        boxed_warning=boxed_warning,
+        typed_medicine="Dolo 650",
+        ingredient_profiles=None,
+    )
+    assert ctx_default == ctx_none
+    assert "INGREDIENT PROFILES" not in ctx_default
+    assert "MEDICINE PROFILE: Paracetamol" in ctx_default
+
+
+def test_chat_endpoint_combiflam_uses_combination_display_and_ingredient_context():
+    """POST /api/chat on Combiflam frames medicine as 'Ibuprofen + Paracetamol' and sends Paracetamol risks to Groq."""
+    captured = {}
+
+    async def fake_groq(prompt: str, system_prompt: str = None):
+        captured["prompt"] = prompt
+        captured["system_prompt"] = system_prompt
+        return "What it is:\nCombiflam contains ibuprofen and paracetamol.\n\nFor your own treatment, please ask your doctor or pharmacist."
+
+    with patch.object(groq_client, "call_groq_api", new=fake_groq):
+        resp = client.post(
+            "/api/chat",
+            json={"medicine": "Combiflam", "question": None},
+            headers=make_auth_headers("fdc_combiflam"),
+        )
+
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["found"] is True
+    assert data["medicine"] == "Ibuprofen + Paracetamol"
+    assert data["profile"]["generic_name"] == "ibuprofen"
+    assert data["profile"]["is_fdc"] is True
+    assert data["profile"]["gi_profile"]["stomach_health_score"] == 85
+    assert data["profile"]["data_source"] == "curated_kb"
+    assert "Name Typed by Visitor: Combiflam" in captured["prompt"]
+    assert "MEDICINE PROFILE: Ibuprofen + Paracetamol" in captured["prompt"]
+    assert "INGREDIENT PROFILES (ALL ACTIVE INGREDIENTS):" in captured["prompt"]
+    assert "Hepatotoxicity & Acute Liver Failure (Overdose)" in captured["prompt"]
+    assert "Combiflam (generic name: Ibuprofen + Paracetamol)" in captured["prompt"]

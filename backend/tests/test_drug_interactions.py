@@ -5,7 +5,7 @@ import os
 # Add backend directory to sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from models import CheckRequest, InteractionItem, Severity
+from models import CheckRequest, InteractionItem, Severity, RuleConfidence
 from services.supabase_cache import get_canonical_pair
 from services.openfda import sanitize_for_openfda_query, extract_label_info
 from services.knowledge_base import (
@@ -192,6 +192,18 @@ def test_stomach_guardian_contributor_kinds_and_ledger_math():
         api_base = [c["score_impact"] for c in api_contributors if c["kind"] == "base" and c["tier"] != "unknown"]
         api_synergy = [c["score_impact"] for c in api_contributors if c["kind"] == "synergy"]
         assert min(100, (sum(api_base) // len(api_base)) + sum(api_synergy)) == payload["composite_gi_score"]
+
+
+def test_curated_profiles_have_stomach_health_score_rationale():
+    """Every profile in CURATED_MEDICINE_PROFILES must carry a non-empty stomach_health_score_rationale."""
+    from services.knowledge_base import CURATED_MEDICINE_PROFILES
+
+    assert len(CURATED_MEDICINE_PROFILES) > 0
+    for key, profile in CURATED_MEDICINE_PROFILES.items():
+        rationale = profile.get("stomach_health_score_rationale")
+        assert isinstance(rationale, str) and rationale.strip(), (
+            f"Curated profile {key!r} is missing a non-empty stomach_health_score_rationale"
+        )
 
 # =============================================================================
 # 5. Side Effect Amplification Tests
@@ -475,3 +487,19 @@ def test_phase3_clinical_engine_hardening():
         {"levothyroxine": get_or_build_medicine_profile("levothyroxine"), "pantoprazole": p_prof}
     )
     assert any("absorption spacing" in c.conflict_type.lower() or "gastric ph" in c.conflict_type.lower() for c in conflicts)
+
+
+@pytest.mark.asyncio
+async def test_label_boxed_warning_fallback_caps_confidence_to_theoretical():
+    """FDA label co-occurrence in a boxed warning must stay HIGH severity but THEORETICAL confidence."""
+    label_a = {
+        "found": True,
+        "raw_text_summary": "BOXED WARNING: Do not co-administer TestAlpha with TestBeta due to severe toxicity.",
+        "boxed_warnings": ["BOXED WARNING: Avoid concomitant use with TestBeta."],
+    }
+
+    result = await analyze_drug_pair("TestAlpha", "TestBeta", label_a=label_a, label_b=None)
+    assert result is not None
+    assert result.severity == Severity.HIGH
+    assert result.confidence == RuleConfidence.THEORETICAL
+    assert result.evidence_source == "FDA Boxed Warning Section (textual co-occurrence, not pair-verified)"

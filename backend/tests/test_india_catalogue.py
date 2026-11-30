@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 from config import settings
 from main import app
-import main as main_module
+import routers.chat as chat_router
 from models import DrugLabelResult
 from services import groq_client, india_catalogue
 from services.auth import create_access_token
@@ -361,7 +361,7 @@ def test_api_chat_catalogue_match_initial_and_followup(fixture_catalogue_db, mon
     # When a brand maps in COMMON_BRAND_MAPPINGS (Telma 40 -> telmisartan) and OpenFDA has no label,
     # the unresolved branch still attaches the Indian medicines catalogue match.
     missing_label = DrugLabelResult(generic_name="telmisartan", found=False, source="fallback")
-    with patch.object(main_module, "fetch_and_cache_single_drug", new=AsyncMock(return_value=missing_label)):
+    with patch.object(chat_router, "fetch_and_cache_single_drug", new=AsyncMock(return_value=missing_label)):
         telma_resp = client.post(
             "/api/chat",
             json={"medicine": "Telma 40", "question": None},

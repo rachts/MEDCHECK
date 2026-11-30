@@ -6,6 +6,21 @@ from services.clinical_rules import expand_aliases
 DEFAULT_GI_SCORE = 0
 DEFAULT_GI_TIER = "unknown"
 
+# Additive composite stress penalty when two or more NSAIDs are co-administered:
+# simultaneous inhibition of gastroprotective COX-1 prostaglandins multiplies
+# gastric mucosal stress and cumulative ulceration risk.
+MULTI_NSAID_SYNERGY_POINTS = 25
+
+# Additive composite stress penalty when an anticoagulant/antiplatelet is paired
+# with an NSAID: dual-pathway breakdown of hemostasis and gastric mucosal
+# defenses multiplies major upper stomach bleeding events 3 to 5 times.
+ANTICOAGULANT_NSAID_SYNERGY_POINTS = 30
+
+# Protective composite stress reduction when a verified PPI (e.g. omeprazole,
+# pantoprazole) is present: suppressing stomach acid lowers stomach lining
+# damage and helps protect against NSAID-induced ulcers.
+PPI_PROTECTIVE_CREDIT = -20
+
 
 def _read_gi_profile(profile: Optional[MedicineProfileResponse]) -> Tuple[int, str]:
     """
@@ -122,10 +137,10 @@ def calculate_composite_gi_score(
 
     # Multi-NSAID Compounding Penalty (+25 pts)
     if nsaid_count >= 2:
-        composite += 25
+        composite += MULTI_NSAID_SYNERGY_POINTS
         contributors.append({
             "drug": "Dual NSAID Compounding Penalty",
-            "score_impact": 25,
+            "score_impact": MULTI_NSAID_SYNERGY_POINTS,
             "tier": "high",
             "mechanism_short": "Simultaneous inhibition of gastroprotective COX-1 prostaglandins multiplies ulcer risk",
             "kind": "synergy",
@@ -133,10 +148,10 @@ def calculate_composite_gi_score(
 
     # Anticoagulant + NSAID Synergistic Hemorrhagic Hazard (+30 pts)
     if anticoagulant_count > 0 and nsaid_count > 0:
-        composite += 30
+        composite += ANTICOAGULANT_NSAID_SYNERGY_POINTS
         contributors.append({
             "drug": "Anticoagulant + NSAID Synergistic Bleeding Hazard",
-            "score_impact": 30,
+            "score_impact": ANTICOAGULANT_NSAID_SYNERGY_POINTS,
             "tier": "high",
             "mechanism_short": "Breakdown of clotting and the stomach lining's defences multiplies major upper stomach bleeding events 3 to 5 times",
             "kind": "synergy",
@@ -144,10 +159,10 @@ def calculate_composite_gi_score(
 
     # PPI Protective Mitigation Credit (-20 pts)
     if ppi_present:
-        composite = max(10, composite - 20)
+        composite = max(10, composite + PPI_PROTECTIVE_CREDIT)
         contributors.append({
             "drug": "PPI Gastro-Protection Credit",
-            "score_impact": -20,
+            "score_impact": PPI_PROTECTIVE_CREDIT,
             "tier": "gentle",
             "mechanism_short": "Stomach acid reduction lowers stomach lining damage",
             "kind": "synergy",

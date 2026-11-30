@@ -281,3 +281,73 @@ def test_reset_password_rejects_unknown_token():
     )
     assert resp.status_code == 400
     assert resp.json()["detail"] == EXPECTED_INVALID_DETAIL
+
+
+@pytest.mark.asyncio
+async def test_reset_password_rejects_breached_password_without_consuming_token(monkeypatch):
+    """Breached password at /api/auth/reset-password returns 400 and leaves token usable."""
+    from unittest.mock import AsyncMock
+    from services import auth as auth_service
+
+    uname = f"dr_reset_breach_{uuid.uuid4().hex[:8]}"
+    await create_user(uname, "InitialPass123!")
+    raw_token = await create_password_reset(uname)
+    assert raw_token is not None
+
+    monkeypatch.setattr(auth_service, "is_breached_password", AsyncMock(return_value=True))
+    breached_resp = client.post(
+        "/api/auth/reset-password",
+        json={"token": raw_token, "new_password": "Password1"},
+    )
+    assert breached_resp.status_code == 400
+    assert (
+        breached_resp.json()["detail"]
+        == "This password has appeared in a known data breach. Please choose a different password."
+    )
+
+    # Token must remain unused so the user can retry with an unbreached password.
+    monkeypatch.setattr(auth_service, "is_breached_password", AsyncMock(return_value=False))
+    ok_resp = client.post(
+        "/api/auth/reset-password",
+        json={"token": raw_token, "new_password": "UnbreachedPass99!"},
+    )
+    assert ok_resp.status_code == 200
+    assert ok_resp.json() == EXPECTED_SUCCESS_BODY
+
+
+@pytest.mark.asyncio
+async def test_reset_password_fail_open_and_setting_disabled(monkeypatch):
+    """Reset-password fails open on helper exception and skips check when HIBP_BREACH_CHECK=False."""
+    from unittest.mock import AsyncMock
+    from services import auth as auth_service
+
+    uname1 = f"dr_reset_err_{uuid.uuid4().hex[:8]}"
+    await create_user(uname1, "InitialPass123!")
+    tok1 = await create_password_reset(uname1)
+    assert tok1 is not None
+
+    monkeypatch.setattr(
+        auth_service,
+        "is_breached_password",
+        AsyncMock(side_effect=RuntimeError("network down")),
+    )
+    err_resp = client.post(
+        "/api/auth/reset-password",
+        json={"token": tok1, "new_password": "ValidNextPass1!"},
+    )
+    assert err_resp.status_code == 200
+
+    uname2 = f"dr_reset_off_{uuid.uuid4().hex[:8]}"
+    await create_user(uname2, "InitialPass123!")
+    tok2 = await create_password_reset(uname2)
+    assert tok2 is not None
+
+    monkeypatch.setattr(settings, "HIBP_BREACH_CHECK", False)
+    mock_breach = AsyncMock(return_value=True)
+    monkeypatch.setattr(auth_service, "is_breached_password", mock_breach)
+    off_resp = client.post(
+        "/api/auth/reset-password",
+        json={"token": tok2, "new_password": "Password1"},
+    )
+    assert off_resp.status_code == 200
+    assert mock_breach.await_count == 0

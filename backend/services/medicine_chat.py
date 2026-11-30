@@ -2,6 +2,7 @@ from typing import Optional, Tuple, List
 from models import (
     CatalogueProduct,
     MedicineProfileResponse,
+    SideEffectDetail,
     ChatKnownInteraction,
     IndiaBanInfo,
     Severity,
@@ -122,6 +123,16 @@ def format_canonical_medicine_name(canonical_key: str) -> str:
     return " ".join(word.capitalize() for word in cleaned.split())
 
 
+def format_fdc_display_name(ingredients: List[str]) -> str:
+    """Formats FDC active ingredients as title-cased names joined with ' + '."""
+    formatted = [
+        format_canonical_medicine_name(ing)
+        for ing in (ingredients or [])
+        if ing and str(ing).strip()
+    ]
+    return " + ".join(part for part in formatted if part)
+
+
 def resolve_medicine_for_chat(raw_medicine: str) -> Optional[Tuple[str, str]]:
     """
     Resolves a visitor-supplied medicine string through MEDCHECK's canonicalisation
@@ -136,12 +147,26 @@ def resolve_medicine_for_chat(raw_medicine: str) -> Optional[Tuple[str, str]]:
     q_lower = cleaned.lower()
     known_generics = set(CURATED_MEDICINE_PROFILES.keys()) | set(COMMON_BRAND_MAPPINGS.values())
 
-    # 1. Exact brand/dosage/generic normalisation (e.g. 'Dolo 650' -> 'paracetamol', 'Pan 40' -> 'pantoprazole')
+    # 1. FDC check (e.g. combination products) before single-ingredient alias return
+    # so a combination brand is never silently collapsed to one ingredient by an alias.
+    fdc = get_fdc_info(cleaned)
+    if fdc and fdc.get("primary_ingredient"):
+        primary = resolve_canonical_name(fdc["primary_ingredient"])
+        if primary in known_generics:
+            return primary, cleaned
+        for ing in fdc.get("ingredients", []):
+            canon_ing = resolve_canonical_name(ing)
+            if canon_ing in known_generics:
+                return canon_ing, cleaned
+        if primary:
+            return primary, cleaned
+
+    # 2. Exact brand/dosage/generic normalisation (e.g. 'Dolo 650' -> 'paracetamol', 'Pan 40' -> 'pantoprazole')
     canonical = resolve_canonical_name(cleaned)
     if canonical in known_generics:
         return canonical, cleaned
 
-    # 2. Synonym table match (e.g. 'acetaminophen' -> 'paracetamol', 'acetylsalicylic acid' -> 'aspirin')
+    # 3. Synonym table match (e.g. 'acetaminophen' -> 'paracetamol', 'acetylsalicylic acid' -> 'aspirin')
     for syn_set in SYNONYM_SETS:
         if q_lower in syn_set or canonical in syn_set:
             for candidate in syn_set:
@@ -150,13 +175,6 @@ def resolve_medicine_for_chat(raw_medicine: str) -> Optional[Tuple[str, str]]:
             for candidate in syn_set:
                 if candidate in COMMON_BRAND_MAPPINGS.values():
                     return candidate, cleaned
-
-    # 3. FDC check (e.g. combination products)
-    fdc = get_fdc_info(cleaned)
-    if fdc and fdc.get("primary_ingredient"):
-        primary = resolve_canonical_name(fdc["primary_ingredient"])
-        if primary in known_generics:
-            return primary, cleaned
 
     # Combination inputs ("A + B") or general ban-list questions must not collapse
     # to a single drug via substring matching in the search index.
@@ -287,6 +305,45 @@ def resolve_ban_ingredients(
     return [norm] if norm else []
 
 
+def _format_side_effect_line(se: SideEffectDetail) -> str:
+    return (
+        f"- {se.effect} (frequency: {se.frequency.value}, rate: {se.frequency_percentage}, "
+        f"severity: {se.severity}, category: {se.category})"
+    )
+
+
+def _append_ingredient_profile_block(
+    lines: List[str],
+    ing_profile: MedicineProfileResponse,
+    primary_generic: str,
+) -> None:
+    """Appends one compact ingredient dossier block inside INGREDIENT PROFILES."""
+    ing_gi = ing_profile.gi_profile
+    lines.append("")
+    lines.append(f"Ingredient: {ing_profile.name} (Generic: {ing_profile.generic_name})")
+    lines.append(
+        f"Description: {ing_profile.description or 'No overview description available in the label profile.'}"
+    )
+    lines.append("Side Effects:")
+    if ing_profile.side_effects:
+        for se in ing_profile.side_effects:
+            lines.append(_format_side_effect_line(se))
+    else:
+        lines.append("- None indexed in the available profile.")
+    lines.append(
+        f"- Stomach Health Score: {ing_gi.stomach_health_score}/100 (Risk tier: {ing_gi.risk_tier.value})"
+    )
+    if ing_profile.data_source != "unknown_fallback" and ing_profile.generic_name != primary_generic:
+        if ing_profile.food_interactions:
+            lines.append("Food and Alcohol Rules:")
+            for fi in ing_profile.food_interactions:
+                lines.append(f"- [{fi.severity.upper()}] {fi.title}: {fi.description}")
+        for rec in ing_gi.recommendations:
+            lines.append(f"- Administration / GI guidance: {rec}")
+        for warn in ing_profile.lifestyle_warnings:
+            lines.append(f"- Precaution: {warn}")
+
+
 def compose_medicine_context(
     canonical_display: str,
     profile: MedicineProfileResponse,
@@ -295,10 +352,11 @@ def compose_medicine_context(
     label_interaction_notes: Optional[List[str]] = None,
     typed_medicine: Optional[str] = None,
     india_ban: Optional[IndiaBanInfo] = None,
+    ingredient_profiles: Optional[List[MedicineProfileResponse]] = None,
 ) -> str:
     """
-    Serializes the medicine profile, boxed warning (if present), and known interactions
-    into a strictly grounded plain-text dossier for Groq.
+    Serializes the medicine profile, boxed warning (if present), known interactions,
+    and optional per-ingredient FDC profiles into a strictly grounded plain-text dossier for Groq.
     """
     lines: List[str] = [
         f"MEDICINE PROFILE: {canonical_display}",
@@ -349,10 +407,7 @@ def compose_medicine_context(
     lines.append("SIDE EFFECTS:")
     if profile.side_effects:
         for se in profile.side_effects:
-            lines.append(
-                f"- {se.effect} (frequency: {se.frequency.value}, rate: {se.frequency_percentage}, "
-                f"severity: {se.severity}, category: {se.category})"
-            )
+            lines.append(_format_side_effect_line(se))
     else:
         lines.append("- None indexed in the available profile.")
 
@@ -397,6 +452,16 @@ def compose_medicine_context(
             lines.append(f"- FDA label interaction excerpt: {note}")
     else:
         lines.append("- No specific interaction pairs indexed in the curated clinical rule table.")
+
+    if ingredient_profiles:
+        lines.append("")
+        lines.append("INGREDIENT PROFILES (ALL ACTIVE INGREDIENTS):")
+        for ing_profile in ingredient_profiles:
+            _append_ingredient_profile_block(
+                lines,
+                ing_profile,
+                primary_generic=profile.generic_name,
+            )
 
     return "\n".join(lines)
 

@@ -92,3 +92,24 @@ def test_unknown_drug_gi_tier_and_average_exclusion():
     assert mixed_score == 75, f"Unknown drug improperly dragged score down to {mixed_score}"
     assert mixed_tier == "high", f"Expected 'high' tier, got '{mixed_tier}'"
     assert any(c["tier"] == "unknown" for c in mixed_contributors)
+
+
+def test_typo_does_not_fuzzy_match_and_falls_back_to_unknown():
+    """Deliberate typos must fall back to unknown_fallback instead of fuzzy-matching a curated drug."""
+    from services.gi_engine import calculate_composite_gi_score
+
+    profile = get_or_build_medicine_profile("ibuprofin")
+    assert profile.data_source == "unknown_fallback"
+    assert profile.drug_type.value == "unknown"
+    assert profile.gi_profile.risk_tier.value == "unknown"
+    assert profile.gi_profile.stomach_health_score == 0
+
+    mixed_drugs = ["aspirin", "ibuprofin"]
+    mixed_profiles = {d: get_or_build_medicine_profile(d) for d in mixed_drugs}
+    mixed_score, mixed_tier, mixed_contributors, _ = calculate_composite_gi_score(
+        mixed_drugs, mixed_profiles
+    )
+
+    assert mixed_score == 75, f"Typo drug improperly dragged score down to {mixed_score}"
+    assert mixed_tier == "high", f"Expected 'high' tier, got '{mixed_tier}'"
+    assert any(c["tier"] == "unknown" for c in mixed_contributors)

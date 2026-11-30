@@ -7,10 +7,20 @@ import uuid
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from fastapi.testclient import TestClient
-from main import app
+from main import app, limiter
 from services.auth import create_access_token
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def reset_auth_rate_limits():
+    """Keep auth tests isolated from rate-limit counters across test cases."""
+    if hasattr(limiter, "reset"):
+        limiter.reset()
+    elif hasattr(limiter, "_storage") and hasattr(limiter._storage, "reset"):
+        limiter._storage.reset()
+    yield
 
 def test_unauthorized_access_to_protected_endpoints():
     """Verify that clinical endpoints strictly return 401 Unauthorized without Bearer token."""
@@ -324,3 +334,281 @@ def test_forged_jwt_falls_back_to_ip_rate_limit_key():
     key = rate_limit_key(Request(scope))
     assert "victim_uid" not in key
     assert key == "ip_198.51.100.99"
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_key_matches_auth_identity():
+    """Verify rate_limit_key resolves the exact same user identity as get_current_user."""
+    from fastapi.security import HTTPAuthorizationCredentials
+    from starlette.requests import Request
+    from main import rate_limit_key
+    from services.auth import SESSION_COOKIE_NAME, create_access_token, get_current_user
+
+    # 1. Token carrying both uid and sub (Bearer header)
+    token_with_uid = create_access_token({"sub": "dr_match", "uid": "uid_match_789"})
+    bearer_req = Request({
+        "type": "http",
+        "method": "POST",
+        "path": "/api/check",
+        "headers": [(b"authorization", f"Bearer {token_with_uid}".encode())],
+        "client": ("127.0.0.1", 1234),
+    })
+    auth_user = await get_current_user(
+        bearer_req,
+        HTTPAuthorizationCredentials(scheme="Bearer", credentials=token_with_uid),
+    )
+    assert rate_limit_key(bearer_req) == f"usr_{auth_user['id']}"
+
+    # 2. Token carrying only sub (session cookie)
+    token_sub_only = create_access_token({"sub": "dr_sub_only"})
+    cookie_req = Request({
+        "type": "http",
+        "method": "POST",
+        "path": "/api/check",
+        "headers": [(b"cookie", f"{SESSION_COOKIE_NAME}={token_sub_only}".encode())],
+        "client": ("127.0.0.1", 1234),
+    })
+    cookie_user = await get_current_user(cookie_req, None)
+    assert rate_limit_key(cookie_req) == f"usr_{cookie_user['id']}"
+
+
+# ==============================================================================
+# SEC-003: Stale guest account cleanup
+# ==============================================================================
+
+@pytest.mark.asyncio
+async def test_cleanup_stale_guests_deletes_only_old_guests(tmp_path, monkeypatch, caplog):
+    """
+    Insert a guest row from 31 days ago, a guest row from today, and a registered
+    row from 90 days ago; cleanup must delete only the 31-day-old guest.
+    """
+    import logging
+    from contextlib import closing
+    from config import settings
+    from services import auth as auth_service
+
+    db_path = str(tmp_path / "guest_cleanup.db")
+    monkeypatch.setattr(settings, "SQLITE_DB_PATH", db_path)
+    auth_service._init_users_table()
+
+    with closing(auth_service._get_sqlite_auth_conn()) as conn:
+        conn.execute(
+            """
+            INSERT INTO users (id, username, email, hashed_password, is_guest, created_at)
+            VALUES (?, ?, ?, ?, 1, datetime('now', '-31 days'))
+            """,
+            ("guest-old", "guest_old_31d", None, "hash1"),
+        )
+        conn.execute(
+            """
+            INSERT INTO users (id, username, email, hashed_password, is_guest, created_at)
+            VALUES (?, ?, ?, ?, 1, datetime('now'))
+            """,
+            ("guest-today", "guest_today", None, "hash2"),
+        )
+        conn.execute(
+            """
+            INSERT INTO users (id, username, email, hashed_password, is_guest, created_at)
+            VALUES (?, ?, ?, ?, 0, datetime('now', '-90 days'))
+            """,
+            ("reg-old", "dr_veteran", "vet@hospital.org", "hash3"),
+        )
+        conn.commit()
+
+    with caplog.at_level(logging.INFO, logger="auth_service"):
+        deleted = await auth_service.cleanup_stale_guests()
+
+    assert deleted == 1
+    assert any("1 stale guest" in rec.getMessage() for rec in caplog.records)
+
+    with closing(auth_service._get_sqlite_auth_conn()) as conn:
+        remaining_ids = {
+            row[0] for row in conn.execute("SELECT id FROM users").fetchall()
+        }
+
+    assert remaining_ids == {"guest-today", "reg-old"}
+
+    # Second run finds nothing to delete and logs nothing at info level.
+    caplog.clear()
+    with caplog.at_level(logging.INFO, logger="auth_service"):
+        deleted_again = await auth_service.cleanup_stale_guests()
+    assert deleted_again == 0
+    assert not any("stale guest" in rec.getMessage() for rec in caplog.records)
+
+
+def test_guest_endpoint_throttles_cleanup_and_ignores_cleanup_errors(monkeypatch, caplog):
+    """POST /api/auth/guest throttles cleanup to once per hour and never fails if cleanup errors."""
+    import logging
+    from unittest.mock import AsyncMock
+    from services import auth as auth_service
+
+    monkeypatch.setattr(auth_service, "_last_guest_cleanup_at", None)
+    mock_cleanup = AsyncMock(return_value=2)
+    monkeypatch.setattr(auth_service, "cleanup_stale_guests", mock_cleanup)
+
+    first = client.post("/api/auth/guest")
+    assert first.status_code == 200
+    assert mock_cleanup.await_count == 1
+
+    # Immediate second guest request within the same hour skips cleanup.
+    second = client.post("/api/auth/guest")
+    assert second.status_code == 200
+    assert mock_cleanup.await_count == 1
+
+    # Once more than an hour has elapsed, cleanup runs again.
+    monkeypatch.setattr(
+        auth_service,
+        "_last_guest_cleanup_at",
+        auth_service._last_guest_cleanup_at - 3601,
+    )
+    failing_cleanup = AsyncMock(side_effect=RuntimeError("sqlite locked"))
+    monkeypatch.setattr(auth_service, "cleanup_stale_guests", failing_cleanup)
+
+    with caplog.at_level(logging.WARNING, logger="auth_service"):
+        third = client.post("/api/auth/guest")
+
+    assert third.status_code == 200
+    assert third.json()["is_guest"] is True
+    assert failing_cleanup.await_count == 1
+    assert any("Stale guest cleanup failed" in rec.getMessage() for rec in caplog.records)
+
+
+# ==============================================================================
+# SEC-004: HIBP k-anonymity breached-password check
+# ==============================================================================
+
+@pytest.mark.asyncio
+async def test_is_breached_password_k_anonymity_and_fail_open(monkeypatch, caplog):
+    """Verify SHA-1 prefix query, count > 0 parsing, and fail-open on error/non-200."""
+    import hashlib
+    import logging
+    import httpx
+    from unittest.mock import AsyncMock, MagicMock
+    from services import auth as auth_service
+
+    sample_pwd = "Password1"
+    digest = hashlib.sha1(sample_pwd.encode("utf-8")).hexdigest().upper()
+    prefix, suffix = digest[:5], digest[5:]
+    seen_urls = []
+    seen_timeouts = []
+
+    def _make_mock_client(status_code=200, text="", exc=None):
+        class _FakeAsyncClient:
+            def __init__(self, timeout=None, **kwargs):
+                seen_timeouts.append(timeout)
+
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, exc_type, exc_val, exc_tb):
+                return False
+
+            async def get(self, url, **kwargs):
+                seen_urls.append(url)
+                if exc is not None:
+                    raise exc
+                resp = MagicMock()
+                resp.status_code = status_code
+                resp.text = text
+                return resp
+
+        return _FakeAsyncClient
+
+    # 1. Breached match (count > 0)
+    monkeypatch.setattr(
+        httpx,
+        "AsyncClient",
+        _make_mock_client(200, f"00000000000000000000000000000000000:1\r\n{suffix}:37\r\n"),
+    )
+    assert await auth_service.is_breached_password(sample_pwd) is True
+    assert seen_urls == [f"https://api.pwnedpasswords.com/range/{prefix}"]
+    assert seen_timeouts == [2.0]
+    assert suffix not in seen_urls[0]
+
+    # 2. Padded zero count is NOT considered breached
+    monkeypatch.setattr(httpx, "AsyncClient", _make_mock_client(200, f"{suffix}:0\r\n"))
+    assert await auth_service.is_breached_password(sample_pwd) is False
+
+    # 3. Non-200 status fails open and logs warning without leaking password/hash
+    caplog.clear()
+    monkeypatch.setattr(httpx, "AsyncClient", _make_mock_client(503, "Service Unavailable"))
+    with caplog.at_level(logging.WARNING, logger="auth_service"):
+        assert await auth_service.is_breached_password(sample_pwd) is False
+    assert any("HTTP 503" in rec.getMessage() for rec in caplog.records)
+    assert sample_pwd not in caplog.text
+    assert digest not in caplog.text
+
+    # 4. Network timeout fails open and logs warning without leaking password/hash
+    caplog.clear()
+    monkeypatch.setattr(
+        httpx,
+        "AsyncClient",
+        _make_mock_client(exc=httpx.ReadTimeout("timed out")),
+    )
+    with caplog.at_level(logging.WARNING, logger="auth_service"):
+        assert await auth_service.is_breached_password(sample_pwd) is False
+    assert any("failing open" in rec.getMessage() for rec in caplog.records)
+    assert sample_pwd not in caplog.text
+    assert digest not in caplog.text
+
+
+def test_register_rejects_breached_password_with_400_and_exact_detail(monkeypatch):
+    """Breached password at /api/auth/register returns 400 and does not create user."""
+    from unittest.mock import AsyncMock
+    from services import auth as auth_service
+
+    monkeypatch.setattr(auth_service, "is_breached_password", AsyncMock(return_value=True))
+    uname = f"dr_breach_{uuid.uuid4().hex[:8]}"
+
+    resp = client.post(
+        "/api/auth/register",
+        json={"username": uname, "password": "Password1"},
+    )
+    assert resp.status_code == 400
+    assert (
+        resp.json()["detail"]
+        == "This password has appeared in a known data breach. Please choose a different password."
+    )
+    assert auth_service._sync_get_user_by_username(uname) is None
+
+
+def test_register_allows_signup_when_breach_helper_raises(monkeypatch, caplog):
+    """If the breach-check helper raises an exception, registration fails open and succeeds."""
+    import logging
+    from unittest.mock import AsyncMock
+    from services import auth as auth_service
+
+    monkeypatch.setattr(
+        auth_service,
+        "is_breached_password",
+        AsyncMock(side_effect=RuntimeError("HIBP outage")),
+    )
+    uname = f"dr_failopen_{uuid.uuid4().hex[:8]}"
+
+    with caplog.at_level(logging.WARNING, logger="medcheck_api"):
+        resp = client.post(
+            "/api/auth/register",
+            json={"username": uname, "password": "SafeFailOpen1!"},
+        )
+    assert resp.status_code == 200
+    assert resp.json()["username"] == uname
+    assert any("failing open" in rec.getMessage() for rec in caplog.records)
+
+
+def test_register_skips_breach_check_when_setting_disabled(monkeypatch):
+    """Disabling HIBP_BREACH_CHECK skips the breach-check helper completely."""
+    from unittest.mock import AsyncMock
+    from config import settings
+    from services import auth as auth_service
+
+    monkeypatch.setattr(settings, "HIBP_BREACH_CHECK", False)
+    mock_breach = AsyncMock(return_value=True)
+    monkeypatch.setattr(auth_service, "is_breached_password", mock_breach)
+    uname = f"dr_disabled_{uuid.uuid4().hex[:8]}"
+
+    resp = client.post(
+        "/api/auth/register",
+        json={"username": uname, "password": "Password1"},
+    )
+    assert resp.status_code == 200
+    assert mock_breach.await_count == 0

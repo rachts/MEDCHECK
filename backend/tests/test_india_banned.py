@@ -359,9 +359,9 @@ def test_api_medicine_profile_fallback_for_non_curated_and_regression_probes():
             }
         return None
 
-    with patch("main.get_cached_drug_detail", new=AsyncMock(return_value=None)), \
-         patch("main.save_drug_detail_to_cache", new=AsyncMock(return_value=None)), \
-         patch("main.fetch_drug_label", new=fake_openfda_label):
+    with patch("services.drug_lookup.get_cached_drug_detail", new=AsyncMock(return_value=None)), \
+         patch("services.drug_lookup.save_drug_detail_to_cache", new=AsyncMock(return_value=None)), \
+         patch("services.drug_lookup.fetch_drug_label", new=fake_openfda_label):
         # 1. Phenacetin (OpenFDA-built profile with unrelated generic_name)
         phen_resp = client.get("/api/medicine/Phenacetin/profile", headers=headers)
         assert phen_resp.status_code == 200
@@ -460,8 +460,8 @@ def test_api_medicine_profile_fallback_for_non_curated_and_regression_probes():
         assert "quashed" in quashed_ban["status"].lower()
 
     # Phenacetin also works when OpenFDA finds nothing (unknown_fallback)
-    with patch("main.get_cached_drug_detail", new=AsyncMock(return_value=None)), \
-         patch("main.fetch_drug_label", new=AsyncMock(return_value=None)):
+    with patch("services.drug_lookup.get_cached_drug_detail", new=AsyncMock(return_value=None)), \
+         patch("services.drug_lookup.fetch_drug_label", new=AsyncMock(return_value=None)):
         phen_unk = client.get("/api/medicine/Phenacetin/profile", headers=headers)
         assert phen_unk.status_code == 200
         phen_unk_data = phen_unk.json()
