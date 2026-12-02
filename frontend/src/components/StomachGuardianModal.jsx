@@ -92,7 +92,7 @@ export function StomachGuardianModal() {
                 id="stomach-modal-title"
                 className="font-newsreader text-[22px] font-semibold text-[#1a1a18] leading-tight"
               >
-                Stomach Guardian Score Breakdown
+                Stomach score breakdown
               </h2>
               <p id="stomach-modal-subtitle" className="font-ibm-mono text-[11px] text-[#57534a] mt-0.5">
                 Your stomach stress score, explained
@@ -103,7 +103,7 @@ export function StomachGuardianModal() {
           <button
             type="button"
             onClick={closeModal}
-            aria-label="Close Stomach Guardian score breakdown"
+            aria-label="Close stomach score breakdown"
             className="w-11 h-11 border border-[#b7b09d] bg-[#f8f6f0] text-[#1a1a18] hover:border-[#1a1a18] hover:bg-[#ece7d5] flex items-center justify-center transition-colors cursor-pointer shrink-0"
           >
             <CloseIcon size={15} />
@@ -262,7 +262,7 @@ export function StomachGuardianModal() {
                     <div className="p-3.5 flex items-center justify-between gap-3 bg-[#ece7d5] border-t-2 border-t-[#1a1a18]">
                       <div className="min-w-0">
                         <span className="font-newsreader font-semibold text-[16px] text-[#1a1a18] block">
-                          Total Stomach Guardian Score
+                          Total stomach score
                         </span>
                         {isCappedAt100 && (
                           <span className="font-ibm-mono text-[11px] text-[#8b2500] block mt-0.5">

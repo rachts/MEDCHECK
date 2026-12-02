@@ -39,7 +39,7 @@ logger = logging.getLogger("medcheck_api")
 # 3. Create FastAPI Application
 app = FastAPI(
     title="MEDCHECK Clinical Intelligence API",
-    description="Production-styled architecture medicine safety API with deep individual pharmacology profiling, Stomach Guardian heuristic mucosal scoring, and pairwise interaction checking.",
+    description="Production-styled architecture medicine safety API with deep individual pharmacology profiling, stomach score calculation, and pairwise interaction checking.",
     version="2.0.0"
 )
 

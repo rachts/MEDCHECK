@@ -64,14 +64,9 @@ export function Navbar() {
         >
           <ShieldCrossIcon size={18} />
         </span>
-        <div className="flex items-center gap-2">
-          <span className="font-newsreader text-[22px] font-semibold tracking-[0.02em] text-[#1a1a18] leading-none">
-            MEDCHECK
-          </span>
-          <span className="font-ibm-mono text-[11px] font-medium uppercase tracking-[0.08em] py-0.5 px-1.5 border border-[#b7b09d] bg-[#f0ede1] text-[#57534a]">
-            PRO
-          </span>
-        </div>
+        <span className="font-newsreader text-[22px] font-semibold tracking-[0.02em] text-[#1a1a18] leading-none">
+          MEDCHECK
+        </span>
       </Link>
 
       {/* Center Nav Links (Desktop & Tablet) */}

@@ -36,7 +36,7 @@ const BRIEF_LEDGER_ITEMS = [
   },
   {
     num: '04',
-    title: 'Severity and Stomach Guardian',
+    title: 'Severity and stomach score',
     desc: 'Ranked conflicts and stomach stress score.',
     Icon: ShieldCrossIcon,
   },
@@ -100,7 +100,7 @@ const CHECKER_CAPABILITIES = [
     docketTitle: 'Pairwise checks',
     rows: [
       { field: 'Warfarin + Aspirin', value: 'Critical: dual bleeding hazard' },
-      { field: 'Warfarin + Ibuprofen', value: 'Critical: CYP2C9, displacement, stomach injury' },
+      { field: 'Warfarin + Ibuprofen', value: 'Critical: changes how warfarin is processed, pushes it off blood proteins, and injures the stomach.' },
       { field: 'Aspirin + Ibuprofen', value: 'Caution: COX-1 block, irritation' },
       { field: 'Duplicates', value: 'Detects shared active ingredients' },
     ],
@@ -482,7 +482,7 @@ export function Landing() {
                             {scanData.cautCount} caution
                           </span>
                           <span>
-                            Stomach Guardian{' '}
+                            Stomach score{' '}
                             {scanData.giScore !== null
                               ? `${scanData.giScore}/100${scanData.giTier ? ` (${scanData.giTier})` : ''}`
                               : 'Unavailable'}
@@ -644,7 +644,7 @@ export function Landing() {
                     </tr>
                   ))}
                   <tr className="ed-docket-outcome">
-                    <td className="ed-docket-pair">Stomach Guardian outcome</td>
+                    <td className="ed-docket-pair">Stomach score outcome</td>
                     <td className="sev-crit">High · 100 / 100</td>
                     <td>
                       Baseline 70 (Warfarin 50, Aspirin 75, Ibuprofen 85) plus +25 dual-NSAID and +30 bleed, capped at
@@ -662,6 +662,8 @@ export function Landing() {
               <img
                 src="/critical-interaction.png"
                 alt="MEDCHECK dashboard showing a critical interaction warning"
+                loading="lazy"
+                decoding="async"
               />
               <figcaption className="ed-meta">
                 The same check, in the dashboard.
@@ -669,7 +671,7 @@ export function Landing() {
             </figure>
 
             <p className="ed-docket-cite" style={{ marginTop: '12px', marginBottom: 0 }}>
-              Stomach Guardian is MEDCHECK&apos;s label-based risk sum, not a medical measurement.
+              The stomach score is MEDCHECK&apos;s label-based risk sum, not a medical measurement.
             </p>
             <p className="ed-docket-cite" style={{ marginTop: '4px', marginBottom: 0 }}>
               If you&apos;re not sure about your own medicines, ask your pharmacist.
@@ -758,11 +760,11 @@ export function Landing() {
           </div>
         </section>
 
-        {/* 5. MODES: GUARDIAN AND CO-PILOT */}
+        {/* 5. MODES: QUICK CHECK AND DETAILED VIEW */}
         <section id="modes" className="ed-section" aria-labelledby="modes-heading">
           <div className="ed-wrap">
             <div className="ed-sec-head">
-              <h2 id="modes-heading">Guardian and Co-pilot</h2>
+              <h2 id="modes-heading">Quick check and Detailed view</h2>
               <p>Two ways to use it.</p>
             </div>
 
@@ -772,7 +774,7 @@ export function Landing() {
                   <span className="ed-tag safe">Start here</span>
                   <ShieldIcon size={18} />
                 </div>
-                <h3>Guardian</h3>
+                <h3>Quick check</h3>
                 <p className="ed-mode-lede">
                   Clear flags and a schedule without reading labels.
                 </p>
@@ -813,7 +815,7 @@ export function Landing() {
 
               <article className="ed-mode-sheet">
                 <div className="ed-mode-head">
-                  <h3 style={{ margin: 0 }}>Co-pilot</h3>
+                  <h3 style={{ margin: 0 }}>Detailed view</h3>
                   <BalanceIcon size={18} />
                 </div>
                 <p className="ed-mode-lede">

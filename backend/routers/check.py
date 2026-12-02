@@ -365,7 +365,7 @@ async def check_medicines_basket(
     """
     Full clinical intelligence pipeline for a basket of medicines:
     - Parallelized pairwise drug-drug interactions with concurrency throttling
-    - Composite Stomach Guardian GI Risk Score & Compounded Anticoagulant+NSAID Risk
+    - Composite Stomach Score & Compounded Anticoagulant+NSAID Risk
     - Side Effect Amplification Detection (Bleeding, Sedation, Hypotension, Hyperkalemia, Hepatic)
     - Food Conflict & Dynamic 24-Hour Patient Schedule
     - Complete Individual Drug Intelligence Profiles

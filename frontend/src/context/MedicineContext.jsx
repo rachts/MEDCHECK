@@ -434,7 +434,7 @@ export function MedicineProvider({ children }) {
       if (checkRequestRef.current === requestId) setLoadingStage('Evaluating pairwise interaction matrix...');
     }, 350);
     const t2 = setTimeout(() => {
-      if (checkRequestRef.current === requestId) setLoadingStage('Calculating Stomach Guardian GI score...');
+      if (checkRequestRef.current === requestId) setLoadingStage('Calculating stomach score...');
     }, 700);
     const t3 = setTimeout(() => {
       if (checkRequestRef.current === requestId) setLoadingStage('Generating 24-hour food & dose timeline...');

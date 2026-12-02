@@ -854,6 +854,7 @@
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--ink-muted);
+  text-wrap: pretty;
 }
 
 /* 5. Modes (Two side-by-side sheets) */
@@ -1137,6 +1138,13 @@
   font-family: var(--font-serif);
   font-size: 0.9rem;
   color: var(--ink-body);
+}
+
+.landing-page .ed-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin: -6px 0;
 }
 
 .landing-page .ed-footer-links a:hover {

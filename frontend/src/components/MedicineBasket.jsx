@@ -424,7 +424,7 @@ export function MedicineBasket({ onSeeTimeline }) {
       {/* Basket Footer */}
       {medicines.length > 0 && (
         <div className="flex flex-col gap-3.5 pt-3.5 border-t border-[#b7b09d]">
-          {/* Stomach Guardian Score Card */}
+          {/* Stomach Score Card */}
           <div
             onClick={() => setStomachModalOpen(true)}
             onKeyDown={(e) => {
@@ -436,13 +436,13 @@ export function MedicineBasket({ onSeeTimeline }) {
             className="bg-[#f8f6f0] border border-[#b7b09d] hover:border-[#1a1a18] p-3.5 flex flex-col gap-2.5 transition-colors cursor-pointer"
             role="button"
             tabIndex={0}
-            aria-label={hasResults ? `Stomach Guardian stomach risk score: ${giScore} out of 100, Tier: ${giTier}. Open the full breakdown.` : 'Stomach Guardian stomach risk score: Not analyzed yet.'}
+            aria-label={hasResults ? `Stomach score: ${giScore} out of 100, Tier: ${giTier}. Open the full breakdown.` : 'Stomach score: Not analyzed yet.'}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 <ShieldIcon size={16} className="text-[#8a5300] shrink-0" />
                 <span className="font-newsreader text-[16px] font-semibold text-[#1a1a18]">
-                  Stomach Guardian
+                  Stomach score
                 </span>
                 <span className="ed-tag text-[11px] px-1.5 py-0.5">Our score</span>
               </div>
