@@ -3,7 +3,7 @@
 # Multi-stage lightweight Python container with security hardening
 # ==============================================================================
 
-FROM python:3.11-slim as builder
+FROM python:3.13-slim as builder
 
 WORKDIR /build
 
@@ -15,7 +15,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --user -r requirements.txt
 
 # Final runtime image
-FROM python:3.11-slim as runtime
+FROM python:3.13-slim as runtime
 
 WORKDIR /app
 
